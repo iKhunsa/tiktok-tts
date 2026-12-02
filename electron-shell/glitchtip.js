@@ -95,6 +95,7 @@ const EVENTO_A_TIPO = {
   'canales.desconexion.fallida': 'error_conexion_plataforma',
   'canales.tiktok.conexion_fallida': 'error_conexion_tiktok',
   'canales.tiktok.error': 'error_conexion_tiktok',
+  'canales.tiktok.frame_no_decodificable': 'error_tiktok_frame',
   'canales.tiktok.timeout_conexion': 'error_conexion_tiktok',
   'canales.tiktok.reconexion_fallida': 'error_reconexion_agotada',
   'canales.twitch.reconexion_fallida': 'error_conexion_twitch',
@@ -202,6 +203,7 @@ const WARN_PROMOVIDOS = new Set([
   'canales.obs.reconexion_agotada',
   'canales.tiktok.reconexion_fallida',
   'canales.tiktok.error',
+  'canales.tiktok.frame_no_decodificable',
   'canales.tiktok.timeout_conexion',
   'canales.youtube.chat_estancado',
   'canales.youtube.error',
@@ -460,6 +462,15 @@ function reportarIssue(e, logger) {
     evento: e.event,
     origen: esRenderer ? (src.startsWith('overlay:') ? 'overlay' : 'ventana') : 'backend',
   };
+
+  // Ficha del frame ilegible de TikTok (tiktok-live-client): context completo
+  // mas dos tags para poder agrupar y contar en el panel.
+  const frame = e.data && e.data.frame;
+  if (frame) {
+    contexts.frame = frame;
+    tags.frame_socket_chat = frame.isWebcastSocket ? 'si' : 'no';
+    tags.frame_tipo = String(frame.payloadType || 'ilegible').slice(0, 40);
+  }
 
   // Fase 5 — contexto extra para issues del subsistema MCP. Solo NOMBRES de
   // args, nunca valores (misma regla que aptabase config_changed).

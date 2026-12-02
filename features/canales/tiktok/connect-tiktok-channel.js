@@ -111,6 +111,22 @@ function logTransition(deps, entry, level, event, message, extra = {}) {
 }
 
 /**
+ * La primera carga de la pagina del live a veces se corta (ERR_ABORTED) con el
+ * directo activo y entra al siguiente intento: se reintenta una vez antes de
+ * responderle error al clic de "Conectar" (GlitchTip #160). El timer que
+ * runAttempt ya habia agendado se cancela para no tener dos intentos a la vez.
+ */
+async function runFirstAttempt(deps, cleanUsername) {
+  const outcome = await runAttempt(deps, cleanUsername);
+  if (outcome.code !== 'ERR_ABORTED') return outcome;
+  const entry = deps.state.tiktokChannels.get(cleanUsername);
+  if (!entry) return outcome;
+  clearTimeout(entry.timer);
+  entry.timer = null;
+  return runAttempt(deps, cleanUsername);
+}
+
+/**
  * Crea la conexion TikTok y engancha los handlers de evento. Cada handler SOLO
  * publica al bus el dato crudo de la plataforma — este dominio no conoce
  * Chat/Overlay/Moderacion, ellos deciden que hacer con canal:mensaje-crudo /
@@ -284,6 +300,14 @@ function setupTikTokConnection(deps, cleanUsername) {
   conn.on('error', (err) => {
     if (logIgnoredIfStale('error')) return;
     const { message, stack, code } = readTikTokError(err);
+    // Frame ilegible: evento propio (issue aparte en GlitchTip) con la ficha que adjunta el paquete.
+    if (err && err.frame) {
+      logger.log(
+        'warn', 'canales', 'canales/tiktok/connect-tiktok-channel.js#setupTikTokConnection', 'canales.tiktok.frame_no_decodificable',
+        `Frame de TikTok ilegible en ${cleanUsername}: ${message}`, { channel: cleanUsername, error: message, frame: err.frame }
+      );
+      return;
+    }
     logger.log(
       'warn', 'canales', 'canales/tiktok/connect-tiktok-channel.js#setupTikTokConnection', 'canales.tiktok.error',
       `Error de conexion TikTok ${cleanUsername}: ${message}`, { channel: cleanUsername, error: message, code, stack }
@@ -631,7 +655,7 @@ async function connectTiktokChannel(deps, channel) {
       giftComboTimers: new Map(),
     });
 
-    const outcome = await runAttempt(deps, cleanUsername);
+    const outcome = await runFirstAttempt(deps, cleanUsername);
     if (outcome.kind === 'live' || outcome.kind === 'discarded') return cleanUsername;
 
     // El primer intento no logro datos validos: el supervisor YA programo el
