@@ -407,3 +407,37 @@ test('roomChanged (la pagina salto a otro directo) dispara una recuperacion y re
     }
   );
 });
+
+class FakeAbortedError extends Error {
+  constructor() { super("ERR_ABORTED (-3) loading 'https://www.tiktok.com/@ana/live'"); this.code = 'ERR_ABORTED'; }
+}
+
+test('ERR_ABORTED en el primer intento: reintenta en el mismo clic y no devuelve error', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  await withFakeTiktok(
+    (_i, idx) => (idx === 0 ? Promise.reject(new FakeAbortedError()) : { roomInfo: { status: 2 } }),
+    async ({ connectTiktokChannel }, instances) => {
+      const { deps } = makeDeps();
+      assert.equal(await connectTiktokChannel(deps, 'ana'), 'ana');
+      assert.equal(instances.length, 2);
+
+      t.mock.timers.tick(nextRetryDelayMs(1));
+      await flush();
+      assert.equal(instances.length, 2, 'el timer del primer fallo quedo cancelado');
+      assert.equal(deps.state.tiktokChannels.get('ana').techState, 'connected');
+    }
+  );
+});
+
+test('ERR_ABORTED dos veces seguidas: ahi si responde error y el supervisor sigue', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  await withFakeTiktok(
+    () => Promise.reject(new FakeAbortedError()),
+    async ({ connectTiktokChannel }, instances) => {
+      const { deps } = makeDeps();
+      await assert.rejects(connectTiktokChannel(deps, 'ana'), { code: 'ERR_ABORTED' });
+      assert.equal(instances.length, 2);
+      assert.ok(deps.state.tiktokChannels.get('ana').timer, 'queda un reintento agendado');
+    }
+  );
+});
