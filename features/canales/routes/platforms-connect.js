@@ -13,7 +13,7 @@ function platformsConnect(deps) {
       if (err.statusCode === 400) return res.status(400).json({ error: err.message });
       deps.logger.log(
         'error', 'canales', 'canales/routes/platforms-connect.js#platformsConnect', 'canales.conexion.fallida',
-        `Error al conectar plataforma ${platform}: ${err.message}`, { platform, channel, error: err.message, code: err.code, stack: err.stack }
+        `Error al conectar plataforma ${platform}: ${err.message}`, { platform, channel, error: err.message, code: err.code, tiktokStatusCode: err.tiktokStatusCode, stack: err.stack }
       );
       const body = platform === 'tiktok' ? tiktokConnectErrorMessage(err) : { error: err.message };
       res.status(err.statusCode || 500).json(body);

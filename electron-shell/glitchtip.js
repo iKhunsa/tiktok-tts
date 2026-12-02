@@ -23,6 +23,7 @@ const { app } = require('electron');
 const { marcarInstalacion: marcarInstalacionCompartida } = require('./install-marker');
 const { sanear } = require('../core/sanear');
 const { resolveConfigValue } = require('./resolve-config-value');
+const { isCanalSinDirecto } = require('../features/canales/tiktok/tiktok-connect-error-message');
 
 let Sentry = null;
 try {
@@ -193,6 +194,7 @@ const ERRORES_CONEXION_ESPERADOS = [
 
 function esErrorConexionEsperado(e) {
   if (!e.event.startsWith('canales.')) return false;
+  if (e.data && isCanalSinDirecto(e.data)) return true;
   const txt = String((e.data && e.data.error) || e.message || '').toLowerCase();
   return ERRORES_CONEXION_ESPERADOS.some((p) => txt.includes(p));
 }
