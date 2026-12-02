@@ -5,6 +5,8 @@ const { tiktokSessionPartition } = require('./tiktok-session-partition');
 const { armWatchdog, clearWatchdog, WATCHDOG_TIMEOUT_MS } = require('../stale-watchdog');
 const { assertNoConexionEnCurso } = require('../connecting-lock');
 const { nextRetryDelayMs, nextWaitingLiveDelayMs, RECOVERY_VISIBLE_THRESHOLD_MS } = require('./tiktok-supervisor-schedule');
+const { isDiagnosticsEnabled } = require('./diagnostics-flag');
+const { attachDiagnosticsLog } = require('./diagnostics-log');
 
 const CONNECT_TIMEOUT_MS = 30000;
 
@@ -47,6 +49,7 @@ function teardownConnResources(entry) {
     for (const timer of entry.giftComboTimers.values()) clearTimeout(timer);
     entry.giftComboTimers.clear();
   }
+  if (entry.flushDiagnostics) entry.flushDiagnostics(entry.diagnosticsEndReason);
   entry.conn.removeAllListeners();
   try { entry.conn.disconnect(); } catch (_) { /* best-effort */ }
 }
@@ -146,7 +149,7 @@ function setupTikTokConnection(deps, cleanUsername) {
   // Require perezoso (mismo patron que tmi.js en connect-twitch.js): quien no
   // conecta TikTok nunca carga el cliente (~5 MB RSS medidos bajo node).
   const { TikTokLiveClient } = require('@tiklivetts/tiktok-live-client');
-  const conn = new TikTokLiveClient(cleanUsername, { partition: tiktokSessionPartition() });
+  const conn = new TikTokLiveClient(cleanUsername, { partition: tiktokSessionPartition(), diagnostics: isDiagnosticsEnabled() });
   const entry = {
     conn,
     username: cleanUsername,
@@ -169,6 +172,7 @@ function setupTikTokConnection(deps, cleanUsername) {
     giftComboTimers: new Map(), // `${giftId}:${uniqueId}` -> Timeout
   };
   state.tiktokChannels.set(cleanUsername, entry);
+  entry.flushDiagnostics = attachDiagnosticsLog(conn, logger);
 
   const staleKey = watchdogKey(cleanUsername);
 
@@ -394,6 +398,7 @@ function triggerRecovery(deps, cleanUsername, causa) {
   if (!entry || entry.techState !== 'connected') return; // ya hay una recuperacion en curso o el canal no existe mas
   logTransition(deps, entry, 'warn', 'canales.tiktok.conexion_perdida',
     `TikTok ${cleanUsername} perdio la conexion (${causa}), recuperando`, { causa });
+  entry.diagnosticsEndReason = causa;
   entry.techState = 'recovering';
   entry.recoveringSince = Date.now();
   entry.recoveryVisible = false;

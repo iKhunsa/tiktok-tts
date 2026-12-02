@@ -32,6 +32,8 @@ const { startUiohook, stopUiohook, isUiohookActive, registerUiohookShortcut } = 
 const { GLOBAL_SHORTCUT } = require('./features/clips/global-shortcut');
 const telemetryRuntime = require('./features/telemetria/runtime');
 const glitchtip = require('./electron-shell/glitchtip');
+const { startHostSignals } = require('./electron-shell/host-signals');
+const { isDiagnosticsEnabled } = require('./features/canales/tiktok/diagnostics-flag');
 const aptabase = require('./electron-shell/aptabase');
 const { hasAcceptedTerms } = require('./electron-shell/terms-acceptance');
 const { resolveConfigValue } = require('./electron-shell/resolve-config-value');
@@ -245,6 +247,11 @@ app.whenReady().then(() => {
     if (telemetryRuntime.enabled) glitchtip.setTelemetryIdentity(telemetryRuntime.identity);
 
     startUiohook(logger, bus);
+
+    if (logger && isDiagnosticsEnabled()) {
+      const { powerMonitor, net } = require('electron');
+      startHostSignals({ app, powerMonitor, net, logger });
+    }
 
     ipcHandles = attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut });
 

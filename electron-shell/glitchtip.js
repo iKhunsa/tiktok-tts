@@ -246,6 +246,12 @@ const WARN_PROMOVIDOS = new Set([
   'moderacion.rust.no_disponible', // solo se loguea con rustGuardEnabled=true
 ]);
 
+// Diagnostico de conexion (agregados sin PII): va a la seccion Logs aunque sea
+// info, no ocupa breadcrumbs y nunca genera issue.
+function esEventoDiagnostico(evento) {
+  return evento.startsWith('canales.tiktok.diag_') || evento === 'electron_shell.equipo.estado';
+}
+
 // Cola del log de sesión como texto (para meterla en el context del issue —
 // GlitchTip no guarda attachments). Lectura directa del tail, saneada.
 function colaLog(logger, maxBytes = 12 * 1024) {
@@ -546,8 +552,10 @@ function attach(bus, logger) {
 
       const nivel = SENTRY_NIVEL[e.level] || 'info';
 
+      const esDiagnostico = esEventoDiagnostico(e.event);
+
       // Fase 1 — breadcrumb (salvo ruido de alta frecuencia)
-      if (!RUIDO_BREADCRUMB.has(e.event)) {
+      if (!esDiagnostico && !RUIDO_BREADCRUMB.has(e.event)) {
         Sentry.addBreadcrumb({
           category: e.domain || 'app',
           message: `${e.event} — ${sanearMensajeEvento(e)}`.slice(0, 300),
@@ -556,8 +564,8 @@ function attach(bus, logger) {
         });
       }
 
-      // Fase 7 — sección Logs: warn y arriba
-      if ((e.level === 'warn' || e.level === 'error' || e.level === 'fatal') && Sentry.logger) {
+      // Fase 7 — sección Logs: warn y arriba, mas el diagnostico de conexion
+      if ((esDiagnostico || e.level === 'warn' || e.level === 'error' || e.level === 'fatal') && Sentry.logger) {
         const fn = Sentry.logger[nivel] || Sentry.logger.warn;
         try {
           fn(sanearMensajeEvento(e), {
@@ -616,6 +624,7 @@ module.exports = {
   setTelemetryIdentity,
   shutdown,
   esErrorConexionEsperado, // export para tests (bug 07)
+  esEventoDiagnostico,     // export para tests
   recortarData,            // export para tests (scrub de PII en breadcrumbs/Logs)
   sanearMensajeEvento,     // idem
   get enabled() { return estado.enabled; },
