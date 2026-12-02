@@ -41,7 +41,7 @@ function addChannel(deps) {
     } catch (err) {
       deps.logger.log(
         'error', 'canales', 'canales/routes/add-channel.js#addChannel', 'canales.conexion.fallida',
-        `Error al agregar canal ${platform}: ${err.message}`, { platform, channel, error: err.message, code: err.code, stack: err.stack }
+        `Error al agregar canal ${platform}: ${err.message}`, { platform, channel, error: err.message, code: err.code, tiktokStatusCode: err.tiktokStatusCode, stack: err.stack }
       );
       const body = platform === 'tiktok' ? tiktokConnectErrorMessage(err) : { error: err.message };
       res.status(err.statusCode || 500).json(body);

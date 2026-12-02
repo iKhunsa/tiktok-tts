@@ -15,14 +15,23 @@
 // directo termino ni que hubo un error de la aplicacion. AUTH_REQUIRED =
 // TikTok pide iniciar sesion: `authRequired` le dice al cliente que ofrezca
 // el boton de login (el ERR_ABORTED crudo queda solo en los logs).
+// room/enter responde 30003 cuando el canal no esta transmitiendo (visto en
+// rachas de horas hasta que arranca el directo, GlitchTip #160). No esta
+// documentado por TikTok: solo cambia el mensaje y el reporte, no los reintentos.
+const TIKTOK_STATUS_SIN_DIRECTO = 30003;
+
+function isCanalSinDirecto({ code, tiktokStatusCode }) {
+  return code === 'NOT_LIVE' || tiktokStatusCode === TIKTOK_STATUS_SIN_DIRECTO;
+}
+
 function tiktokConnectErrorMessage(err) {
   if (err.code === 'AUTH_REQUIRED') {
     return { error: 'TikTok pide iniciar sesión para ver este live.', errorKey: 'errors.tiktokAuthRequired', authRequired: true };
   }
-  if (err.code === 'NOT_LIVE') {
+  if (isCanalSinDirecto(err)) {
     return { error: 'Este canal no está en vivo. Esperaremos su próximo live.', errorKey: 'errors.tiktokEsperandoProximoLive' };
   }
   return { error: 'No pudimos comprobar si el usuario está en vivo. Intentá nuevamente', errorKey: 'errors.tiktokEstadoDesconocido' };
 }
 
-module.exports = { tiktokConnectErrorMessage };
+module.exports = { tiktokConnectErrorMessage, isCanalSinDirecto };
