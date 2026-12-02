@@ -23,6 +23,7 @@ const { app } = require('electron');
 const { marcarInstalacion: marcarInstalacionCompartida } = require('./install-marker');
 const { sanear } = require('../core/sanear');
 const { resolveConfigValue } = require('./resolve-config-value');
+const { clasificar, esRuido } = require('./glitchtip-clasificar');
 const { isCanalSinDirecto } = require('../features/canales/tiktok/tiktok-connect-error-message');
 
 let Sentry = null;
@@ -43,7 +44,7 @@ const estado = {
   obsConectado: false,
   issuesEnviados: 0,
   capAvisado: false,
-  issuesPorTipo: new Map(),        // fingerprint → cuántos van esta sesión
+  issuesPorTipo: new Map(),        // causa → cuántos van esta sesión
   erroresRecientes: [],            // timestamps para detectar "sesión problemática"
   sesionProblematicaAvisada: false,
 };
@@ -79,8 +80,8 @@ function resolverDsn(userDataDir) {
   });
 }
 
-// event de core/logger.js → errorType legible en español. Se usa como
-// fingerprint: agrupa el issue por este nombre en el panel de GlitchTip.
+// event de core/logger.js → categoría (tag `categoria`). El título y la
+// agrupación del issue salen de glitchtip-clasificar.js.
 const EVENTO_A_TIPO = {
   'core.http.puerto_en_uso': 'error_arranque',
   'core.http.error_listen': 'error_arranque',
@@ -392,7 +393,7 @@ function reportarIssue(e, logger) {
 
   // Canal guardado que no está en vivo: esperado, no es issue (sigue en Logs
   // y breadcrumbs, que ya se registraron aguas arriba en el handler de log:entry).
-  if (esErrorConexionEsperado(e)) return;
+  if (esErrorConexionEsperado(e) || esRuido(e)) return;
 
   if (estado.issuesEnviados >= CAP_ISSUES_SESION) {
     if (!estado.capAvisado) {
@@ -414,30 +415,27 @@ function reportarIssue(e, logger) {
   const esRenderer = esErrorVentana || e.domain === 'interfaz';
   const src = esRenderer ? String((e.data && e.data.source) || 'principal') : null;
   if (esErrorVentana && src.startsWith('overlay:')) tipo = 'error_overlay';
+  const issue = clasificar(e);
+  const claveCap = issue.fingerprint.join('|');
 
-  // Techo por fingerprint: una racha de la misma causa raíz (Google TTS
-  // devolviendo vacío, un dominio que no monta y reintenta, etc.) no debe
-  // llenar el panel ni agotar el cap de sesión. GlitchTip igual agrupa todos
-  // los eventos de un mismo issue — perdemos conteo fino, no el issue.
-  const vistos = (estado.issuesPorTipo.get(tipo) || 0) + 1;
-  estado.issuesPorTipo.set(tipo, vistos);
+  // Techo por causa: una racha de la misma falla no debe llenar el panel ni
+  // agotar el cap de sesión, y no debe tapar a las demás causas.
+  const vistos = (estado.issuesPorTipo.get(claveCap) || 0) + 1;
+  estado.issuesPorTipo.set(claveCap, vistos);
   if (vistos > CAP_ISSUES_POR_TIPO) {
     if (vistos === CAP_ISSUES_POR_TIPO + 1 && logger) logger.log(
       'warn', 'electron-shell', 'electron-shell/glitchtip.js#reportarIssue', 'glitchtip.cap_tipo',
-      `Cap de ${CAP_ISSUES_POR_TIPO} issues alcanzado para "${tipo}" — se silencian los siguientes esta sesión`,
+      `Cap de ${CAP_ISSUES_POR_TIPO} issues alcanzado para "${issue.nombre}: ${issue.mensaje}" — se silencian los siguientes esta sesión`,
       { tipo }
     );
     return;
   }
 
-  const mensaje = e.event.startsWith('canales.')
-    ? `[${e.event}] ${(e.data && e.data.error) || 'fallo de conexión'}`
-    : `[${e.event}] ${e.message}`;
-
-  const err = new Error(sanear(mensaje));
-  err.name = tipo;
+  const err = new Error(issue.mensaje);
+  err.name = issue.nombre;
   const stack = e.stack || (e.data && e.data.stack);
-  if (stack) err.stack = `${tipo}: ${sanear(mensaje)}\n${sanear(String(stack))}`;
+  if (stack) err.stack = `${issue.nombre}: ${issue.mensaje}
+${sanear(String(stack))}`;
 
   // Fase 4 — logs locales de la UI que vinieron con el error del renderer.
   if (esRenderer && Array.isArray(e.data && e.data.recientes)) {
@@ -453,7 +451,7 @@ function reportarIssue(e, logger) {
   }
 
   const contexts = {
-    detalle: { funcion: e.function || null, fuente: src || null },
+    detalle: { funcion: e.function || null, fuente: src || null, texto: sanearMensajeEvento(e), error: sanear(String((e.data && e.data.error) || '')) },
     estado_app: estadoApp(),
   };
   const cola = colaLog(logger);
@@ -462,6 +460,11 @@ function reportarIssue(e, logger) {
   const tags = {
     dominio: e.domain || 'desconocido',
     evento: e.event,
+    categoria: tipo,
+    area: issue.area,
+    causa: issue.causa,
+    gravedad: issue.gravedad,
+    origen_falla: issue.origen,
     origen: esRenderer ? (src.startsWith('overlay:') ? 'overlay' : 'ventana') : 'backend',
   };
 
@@ -489,7 +492,7 @@ function reportarIssue(e, logger) {
   Sentry.captureException(err, {
     level: e.level === 'fatal' ? 'fatal' : (esWarnPromovido ? 'warning' : 'error'),
     tags,
-    fingerprint: [tipo],
+    fingerprint: issue.fingerprint,
     contexts,
   });
   estado.issuesEnviados++;
