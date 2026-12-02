@@ -5,9 +5,9 @@ const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 
 const html = readFileSync(resolve(__dirname, '../interfaz/index.html'), 'utf8');
-const sectionStart = html.indexOf('<div class="settings-section" id="settingsSectionShortcuts">');
+const sectionStart = html.lastIndexOf('<div', html.indexOf('id="settingsSectionShortcuts"'));
 // El panel de moderacion del chat se mudo a Moderacion: lo que sigue a Atajos es el gate por donacion.
-const sectionEnd = html.indexOf('<div class="settings-section" id="giftGatePanel"', sectionStart);
+const sectionEnd = html.lastIndexOf('<div', html.indexOf('id="giftGatePanel"'));
 const shortcutsSection = html.slice(sectionStart, sectionEnd);
 
 test('la sección conserva sus contratos y no duplica ids', () => {
@@ -77,6 +77,7 @@ test('las pestañas cambian panel y admiten navegación con flechas', async () =
     getAttribute(name) { return this.attributes[name]; },
     setAttribute(name, value) { this.attributes[name] = value; },
     focus() { this.focused = true; },
+    scrollIntoView() {},
   });
   const tabs = [
     makeTab('tts', 'panel-tts', true),
@@ -90,7 +91,8 @@ test('las pestañas cambian panel y admiten navegación con flechas', async () =
   ];
   const originalDocument = global.document;
   global.document = {
-    querySelectorAll(selector) { return selector.includes('tabpanel') ? panels : tabs; },
+    querySelector() { return { querySelectorAll: () => tabs }; },
+    getElementById(id) { return panels.find((panel) => panel.id === id); },
   };
 
   try {
