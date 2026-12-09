@@ -1388,6 +1388,7 @@
     "obsConnectFailed": "无法连接到 OBS",
     "tiktokNoEnVivo": "该用户不在直播中",
     "tiktokEstadoDesconocido": "无法确认该用户是否在直播，请重试",
+    "tiktokUsernameInvalido": "这不是你的 TikTok @用户名。请输入你的用户名（不含空格），而不是昵称。",
     "tiktokEsperandoProximoLive": "该频道不在直播中，我们会等待下一次直播。",
     "tiktokAuthRequired": "TikTok 要求登录才能观看此直播。",
     "tiktokLoginFailed": "无法打开 TikTok 登录。",

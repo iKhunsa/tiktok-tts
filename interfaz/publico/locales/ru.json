@@ -1388,6 +1388,7 @@
     "obsConnectFailed": "Не удалось подключиться к OBS",
     "tiktokNoEnVivo": "Пользователь сейчас не в эфире",
     "tiktokEstadoDesconocido": "Не удалось проверить, в эфире ли пользователь. Попробуйте ещё раз",
+    "tiktokUsernameInvalido": "Это не твой @юзернейм TikTok. Введи свой хэндл (без пробелов), а не отображаемое имя.",
     "tiktokEsperandoProximoLive": "Этот канал сейчас не в эфире. Мы подождём следующий эфир.",
     "tiktokAuthRequired": "TikTok требует войти, чтобы смотреть эту трансляцию.",
     "tiktokLoginFailed": "Не удалось открыть вход в TikTok.",

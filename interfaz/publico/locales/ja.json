@@ -1388,6 +1388,7 @@
     "obsConnectFailed": "OBSに接続できませんでした",
     "tiktokNoEnVivo": "このユーザーはライブ配信していません",
     "tiktokEstadoDesconocido": "ライブ配信中かどうか確認できませんでした。もう一度お試しください",
+    "tiktokUsernameInvalido": "それはTikTokの@ユーザー名ではありません。表示名ではなく、ユーザー名（スペースなし）を入力してください。",
     "tiktokEsperandoProximoLive": "このチャンネルは配信中ではありません。次のライブをお待ちします。",
     "tiktokAuthRequired": "このライブを見るにはTikTokへのログインが必要です。",
     "tiktokLoginFailed": "TikTokのログインを開けませんでした。",

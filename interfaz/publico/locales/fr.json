@@ -1388,6 +1388,7 @@
     "obsConnectFailed": "Impossible de se connecter à OBS",
     "tiktokNoEnVivo": "L'utilisateur n'est pas en direct",
     "tiktokEstadoDesconocido": "Impossible de vérifier si l'utilisateur est en direct. Réessayez",
+    "tiktokUsernameInvalido": "Ce n'est pas ton @identifiant TikTok. Saisis ton identifiant (sans espaces), pas ton nom affiché.",
     "tiktokEsperandoProximoLive": "Cette chaîne n'est pas en direct. Nous attendrons son prochain live.",
     "tiktokAuthRequired": "TikTok demande une connexion pour voir ce live.",
     "tiktokLoginFailed": "Impossible d'ouvrir la connexion TikTok.",
