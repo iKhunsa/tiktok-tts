@@ -11,7 +11,7 @@ const { autenticarConLoopback } = require('./oauth-loopback');
 const { resolveConfigValue } = require('./resolve-config-value');
 
 const PUERTO = 17624;
-const SCOPE = 'user:read chat:write events:subscribe';
+const SCOPE = 'user:read channel:read chat:write events:subscribe';
 
 // Publico, bakeado igual que oauth-config.json#googleClientId (ver
 // google-auth.js). Mismo client_id que KICK_CLIENT_ID en servicio-cuentas.
