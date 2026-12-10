@@ -51,6 +51,7 @@ mount('overlay', './features/overlay');
 mount('movil', './features/movil');
 mount('sonido', './features/sonido');
 mount('bot', './features/bot');
+mount('temporada', './features/temporada');
 mount('clips', './features/clips');
 mount('avanzado', './features/avanzado');
 mount('donar', './features/donar');

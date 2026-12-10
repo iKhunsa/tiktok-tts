@@ -8,15 +8,18 @@ const { createMusicState } = require('../features/sonido/musica/state');
 
 function fakeDeps({ musicState, search, config }) {
   const broadcasts = [];
+  const busEvents = [];
   const bus = {
     emit(event, ...args) {
       if (event === 'config:get') { args[0]({ playlistEnabled: true, playlistShuffle: false, ...config }); return; }
       if (event === 'ws:broadcast') { broadcasts.push(args[0]); return; }
+      busEvents.push({ event, payload: args[0] });
       // sonido:musica-estado y otros: ignorar
     },
   };
   return {
     broadcasts,
+    busEvents,
     deps: {
       musicState,
       bus,
@@ -38,6 +41,29 @@ function waitFor(pred, timeoutMs = 2000) {
     tick();
   });
 }
+
+test('una pista de la cola (pedida por chat, !p) emite musica:pista-reproduciendo para /temporada (M09)', () => {
+  const musicState = createMusicState();
+  musicState.queue = [{ videoId: 'abc', title: 'tema', requestedBy: 'fulanito' }];
+  const { busEvents, deps } = fakeDeps({ musicState, search: async () => null });
+
+  advanceMusicQueue(deps);
+
+  const emitido = busEvents.find((e) => e.event === 'musica:pista-reproduciendo');
+  assert.ok(emitido, 'deberia emitir musica:pista-reproduciendo');
+  assert.equal(emitido.payload.track.requestedBy, 'fulanito');
+});
+
+test('una pista de la playlist automatica (sin pedido de chat) NO emite musica:pista-reproduciendo', async () => {
+  const musicState = createMusicState();
+  musicState.playlistResolved = [{ videoId: 'abc', title: 'tema', raw: 'tema' }];
+  const { busEvents, deps } = fakeDeps({ musicState, search: async () => null });
+
+  advanceMusicQueue(deps);
+  await new Promise((r) => setTimeout(r, 10));
+
+  assert.ok(!busEvents.some((e) => e.event === 'musica:pista-reproduciendo'));
+});
 
 test('playlist entera irresoluble (yt-dlp nunca resuelve) frena en idle, no loopea', async () => {
   const musicState = createMusicState();

@@ -17,6 +17,10 @@ function advanceMusicQueue(deps) {
     musicState.playlistResolveFails = 0;
     musicState.currentTrack = musicState.queue.shift();
     bus.emit('ws:broadcast', { type: 'music-now-playing', track: musicState.currentTrack, queue: [...musicState.queue] });
+    // Solo esta rama viene de handle-request.js (!p): las de playlist de abajo
+    // ponen requestedBy:null a proposito. Señal para temporada/ (M09, "canciones
+    // reproducidas mediante chat") -- nunca para las de playlist automatica.
+    bus.emit('musica:pista-reproduciendo', { track: musicState.currentTrack });
   } else if (config.playlistEnabled && musicState.playlistResolved.length > 0) {
     musicState.playlistActive = true;
     const entry = musicState.playlistResolved[musicState.playlistIndex];

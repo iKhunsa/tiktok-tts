@@ -21,7 +21,9 @@ const REGISTRA_TOOL = /mcpRegistry\.registerTool\s*\(|mcp\.registerTool\s*\(/;
 // gifs e imagenes son las bibliotecas de medios del editor de canvas ("Mis GIFs", "Mis sonidos" y las imagenes subidas):
 // sus rutas de escritura importan una URL o suben un archivo que la persona elige a mano en la interfaz; no hay una accion
 // que un agente deba disparar solo.
-const EXENTOS = new Set(['chat', 'reporte-bug', 'sugerencias', 'gifs', 'imagenes']);
+// temporada: POST /api/temporada/overlay-usado es el eco de que la persona eligio "Usar" una skin en la tienda de
+// Winter Season (campos-overlay/index.js#aplicarSkin) -- progreso de una mision, no una accion que un agente deba fingir.
+const EXENTOS = new Set(['chat', 'reporte-bug', 'sugerencias', 'gifs', 'imagenes', 'temporada']);
 
 function check() {
   const problemas = [];
