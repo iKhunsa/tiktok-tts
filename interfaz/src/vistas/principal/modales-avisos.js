@@ -36,7 +36,30 @@ export function closeDonationsModal(e) {
   document.getElementById('donationsModal').classList.remove('show');
 }
 
-export function openBugReportModal() { document.getElementById('bugReportModal').classList.add('show'); }
+const CORREO_SOPORTE = 'info@tiklivetts.es';
+let _entroAlDiscord = false; // no se puede verificar la membresia: se exige al menos abrir la invitacion
+
+export function openBugReportModal() {
+  document.getElementById('bugReportForm').hidden = false;
+  document.getElementById('bugReportDone').hidden = true;
+  document.getElementById('bugReportDiscordLink').onclick = () => {
+    _entroAlDiscord = true;
+  };
+  document.getElementById('bugReportModal').classList.add('show');
+}
+
+/** Pantalla final: que paso con el envio y como mandarnos por correo el log que quedo en Descargas. */
+function mostrarReporteTerminado({ enviado, email, logFile }) {
+  document.getElementById('bugReportDoneStatus').textContent = enviado
+    ? t('bugReport.doneSent', { email })
+    : t('bugReport.doneFailed');
+  document.getElementById('bugReportDoneLog').textContent = logFile
+    ? t('bugReport.doneLog', { archivo: logFile, correo: CORREO_SOPORTE })
+    : t('bugReport.doneNoLog', { correo: CORREO_SOPORTE });
+  document.getElementById('bugReportMailLink').href = `mailto:${CORREO_SOPORTE}?subject=${encodeURIComponent('TikLiveTTS - log')}`;
+  document.getElementById('bugReportForm').hidden = true;
+  document.getElementById('bugReportDone').hidden = false;
+}
 export function closeBugReportModal(e) {
   if (e && e.target.id !== 'bugReportModal') return;
   document.getElementById('bugReportModal').classList.remove('show');
@@ -51,8 +74,13 @@ export async function submitBugReport() {
   const extra = document.getElementById('bugReportExtra').value.trim();
 
   if (!document.getElementById('bugReportEmail').reportValidity()) return;
-  if ((!discordNick && !email) || !description) {
+  if (!discordNick || !email || !description) {
     showToast(t('bugReport.errorRequired'));
+    return;
+  }
+  if (!_entroAlDiscord) {
+    showToast(t('bugReport.errorDiscord'));
+    document.getElementById('bugReportDiscordLink').focus();
     return;
   }
 
@@ -71,11 +99,13 @@ export async function submitBugReport() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ discordNick, email: email || undefined, description, extra: extra || undefined, appVersion: appVersion || undefined }),
     });
-    if (!res.ok) throw new Error('report-bug failed');
-    showToast(t('bugReport.sent'));
-    document.getElementById('bugReportDescription').value = '';
-    document.getElementById('bugReportExtra').value = '';
-    closeBugReportModal();
+    const { logFile } = await res.json().catch(() => ({}));
+    if (!res.ok && !logFile) throw new Error('report-bug failed');
+    if (res.ok) {
+      document.getElementById('bugReportDescription').value = '';
+      document.getElementById('bugReportExtra').value = '';
+    }
+    mostrarReporteTerminado({ enviado: res.ok, email, logFile });
   } catch (e) {
     showToast(t('bugReport.errorSend'));
   } finally {

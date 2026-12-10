@@ -23,6 +23,7 @@ export function switchView(name, { desdeHistorial = false } = {}) {
   // Si se estaba capturando un atajo del soundpad, cancelarlo: si no, el
   // listener global de keydown queda pegado y se come todas las teclas.
   spCancelCapture();
+  document.querySelector('#pluginStoreDetailBody iframe')?.remove(); // video de la tienda: no sigue sonando
   document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
   document.querySelectorAll('.sidebar-item').forEach((b) => b.classList.remove('active'));
   const view = document.getElementById('view-' + name);

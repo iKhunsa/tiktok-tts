@@ -8,7 +8,6 @@
 
 const mcpRegistry = require('../../core/contracts/mcp-registry');
 
-const PORT = process.env.PORT || 3000;
 
 // Prefijos de eventos de bus que dev_bus_emit puede disparar. Deja afuera lo
 // que rompe el server (ws:mensaje-entrante, shutdown, etc.).
@@ -20,7 +19,7 @@ const BUS_EMIT_PERMITIDO = [
 async function selfCall(path, body) {
   const opts = { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json' } };
   if (body) opts.body = JSON.stringify(body);
-  const r = await fetch(`http://127.0.0.1:${PORT}${path}`, opts);
+  const r = await fetch(`http://127.0.0.1:${process.env.PORT || 3000}${path}`, opts);
   const text = await r.text();
   let json;
   try { json = JSON.parse(text); } catch (_) { json = { raw: text.slice(0, 500) }; }

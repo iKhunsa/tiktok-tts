@@ -29,7 +29,7 @@ import { t, tErr } from '../../nucleo/i18n/i18n.js';
 import { iniciarI18nApp, pickLanguage, setLanguage } from './i18n-app.js';
 import { switchView } from './vistas-router.js';
 import { iniciarBarraTitulo } from './barra-titulo/index.js';
-import { iniciarTemporada } from '../../componentes/temporada/index.js';
+import { iniciarTemporada, entradaTemporadaCerrada } from '../../componentes/temporada/index.js';
 import { abrirCuentaDesdeSidebar, cargarSesion, almacenSesion, appBloqueada } from '../../nucleo/estado/sesion.js';
 import { aplicarBloqueoVista } from '../../nucleo/estado/vista-bloqueada.js';
 import { iniciarCuenta } from './cuenta/index.js';
@@ -39,9 +39,11 @@ import { initModerationPopup } from './moderacion-popup/index.js';
 import { reproducirEventoActivo } from '../../componentes/eventos/index.js';
 import { iniciarBotonEfectosEvento } from './efectos-evento.js';
 import { iniciarAvisoConexionFallida } from './aviso-conexion-fallida.js';
+import { avisarPuertoAlternativo } from './aviso-puerto-alternativo.js';
 import { iniciarAvisoCodigoDescuento } from './aviso-codigo-descuento.js';
 import { iniciarBannerPro } from './banner-pro.js';
 import { iniciarRotacionAnuncio } from './anuncio-rotativo.js';
+import { iniciarBannerLateral } from './banner-lateral.js';
 import { copyToClipboard } from './utils-app.js';
 import {
   buildOverlayUrl, updateOverlayUrl, onCfgChange, copyCfgUrl,
@@ -49,6 +51,7 @@ import {
   testTopLikers, testTopDonors, testViewers,
 } from './configurador-overlays.js';
 import { iniciarCamposOverlay } from './campos-overlay/index.js';
+import { iniciarCarta } from '../../componentes/carta/index.js';
 import { iniciarComprasTemporada } from './aplicar-compras-temporada.js';
 import { initTecladoBindings } from './teclado-keys-ui.js';
 import { iniciarEpik } from './epik/seccion.js';
@@ -197,7 +200,7 @@ function aplicarBloqueoApp() {
   }
   _estabaBloqueada = bloq;
   // Evento de temporada (Halloween...): una vez por carga, ya desbloqueada la app.
-  if (!bloq) reproducirEventoActivo();
+  if (!bloq) entradaTemporadaCerrada.then(reproducirEventoActivo); // no detras del video ni de la bienvenida
   // Vistas Pro enteras (Sonidos/Bot/MCP/Panel movil/Clips): re-evaluar el aviso
   // visual cada vez que cambia la sesion (login, pago, degradado) sin
   // re-fetchear su estado.
@@ -219,6 +222,7 @@ function mostrarVersionApp() {
 
 function iniciarArranque() {
   iniciarRotacionAnuncio('chatAdSlot', 20000);
+  iniciarBannerLateral();
   iniciarCerrarConEscape();
   iniciarBannerPro();
   iniciarCapturaErroresCliente();
@@ -259,6 +263,7 @@ function iniciarArranque() {
   initModerationPopup();
   iniciarBotonEfectosEvento();
   iniciarAvisoConexionFallida();
+  avisarPuertoAlternativo();
   iniciarAvisoCodigoDescuento();
   // Puente para interfaz/publico/plugin-store/ (scripts clasicos, sin import
   // ES) -- mismo patron que window.refreshPluginStoreTexts/__langReady.
@@ -267,7 +272,7 @@ function iniciarArranque() {
   almacenSesion.subscribe(aplicarBloqueoApp);
   // Con la sesion ya leida: la cuenta decide si ya vio el anuncio de temporada, y el onboarding arranca solo si la
   // app esta desbloqueada (tras login/registro la app se recarga y pasa por aqui con la sesion iniciada).
-  cargarSesion().then(() => { iniciarTemporada(); iniciarComprasTemporada(); arrancarAvisosOnboarding(); });
+  cargarSesion().then(() => { iniciarTemporada(); iniciarComprasTemporada(); iniciarCarta(entradaTemporadaCerrada); entradaTemporadaCerrada.then(arrancarAvisosOnboarding); });
   renderShortcutDisplay();
   if (window.electronAPI?.registerTtsShortcut) {
     for (const action of TTS_SHORTCUT_ACTIONS_KEYS) {

@@ -20,7 +20,7 @@ process.env.TIKTOK_USER_DATA_PATH = app.getPath('userData');
 
 const { ensureSingleInstance } = require('./electron-shell/single-instance');
 const { crearAbridorEpik } = require('./electron-shell/abrir-epik');
-const { createWindow, showMainWindow, waitForServer, PORT } = require('./electron-shell/window');
+const { createWindow, showMainWindow, waitForServer, puertoActual } = require('./electron-shell/window');
 const { createTray, buildTrayMenu, showStartupError } = require('./electron-shell/tray');
 const { setupAutoUpdater, installUpdate } = require('./electron-shell/updater');
 const { attachIpcBridge } = require('./electron-shell/ipc-bridge');
@@ -192,7 +192,7 @@ app.whenReady().then(() => {
       },
     });
 
-    abridorEpik = crearAbridorEpik({ port: PORT, logger });
+    abridorEpik = crearAbridorEpik({ port: puertoActual(), logger });
     abridorEpik.conectar(mainWindow);
     abridorEpik.desdeArgumentos(process.argv); // la app se abrio con doble clic en un .epik
 
@@ -200,7 +200,7 @@ app.whenReady().then(() => {
     portalViewIpcHandles = attachPortalViewIpc({ controller: portalView });
     // El buscador de GIFs comparte la sesion de Portal View: por cuenta, igual que el.
     const crearGifBrowser = (accountId) => {
-      gifBrowser = createGifBrowserController({ mainWindow, logger, accountId, port: PORT });
+      gifBrowser = createGifBrowserController({ mainWindow, logger, accountId, port: puertoActual() });
       gifBrowserIpcHandles = attachGifBrowserIpc({ controller: gifBrowser });
     };
     crearGifBrowser(getActiveAccount());
@@ -274,7 +274,7 @@ app.whenReady().then(() => {
       );
     }
   }, () => {
-    showStartupError(new Error(`El servidor local no respondio en http://127.0.0.1:${PORT}`));
+    showStartupError(new Error(`El servidor local no respondio en http://127.0.0.1:${puertoActual()}`));
   });
 });
 

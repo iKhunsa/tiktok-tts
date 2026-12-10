@@ -18,6 +18,7 @@ function getStatus(configStore, { wss, bus }) {
     res.json({
       app: 'tiktok-tts',
       connected,
+      puertoAlternativo: process.env.PUERTO_ALTERNATIVO === '1',
       wsClients: wss ? wss.clients.size : 0,
       uptime: Math.floor(process.uptime()),
       memoryMB: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),

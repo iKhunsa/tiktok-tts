@@ -3,6 +3,7 @@
 // ── Grid de la Tienda de plugins (vista tipo "All apps") ─────────────────
 function showPluginGrid() {
   _pluginStoreDetailId = null;
+  document.querySelector('#pluginStoreDetailBody iframe')?.remove(); // que el video no siga sonando
   const grid = document.getElementById('pluginStoreGrid');
   const detail = document.getElementById('pluginStoreDetail');
   const header = document.getElementById('pluginStoreHeader');

@@ -2,11 +2,12 @@
 
 const { ipcMain } = require('electron');
 const { registerUiohookShortcut, unregisterUiohookShortcut, isUiohookActive } = require('./uiohook');
-const { TITLEBAR_OVERLAY, TITLEBAR_OVERLAY_DIMMED } = require('./titlebar');
+const { TITLEBAR_OVERLAY, TITLEBAR_OVERLAY_DIMMED, TITLEBAR_OVERLAY_ESCENA } = require('./titlebar');
 const { autenticarConGoogle } = require('./google-auth');
 const { autenticarConTwitch } = require('./twitch-auth');
 const { autenticarConKick } = require('./kick-auth');
 const { conLogOAuth } = require('./log-oauth');
+const { verificarFollowTiktok } = require('./verificar-follow-tiktok');
 
 const FORBIDDEN_SHORTCUTS = new Set(['Alt+F4', 'Ctrl+C', 'Cmd+C', 'Ctrl+V', 'Cmd+V', 'Ctrl+Alt+Del', 'Ctrl+Shift+Esc', 'Cmd+Shift+Esc']);
 const SPECIAL_PAUSE_SHORTCUTS = new Set(['MediaPlayPause', 'F8', 'F9', 'F10', 'F11', 'F12']);
@@ -72,10 +73,12 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
   ipcMain.handle('auth:twitch', () => conLogOAuth(logger, 'twitch', autenticarConTwitch));
   ipcMain.handle('auth:kick', () => conLogOAuth(logger, 'kick', autenticarConKick));
 
-  ipcMain.on('titlebar:dim', (_event, dimmed) => {
+  ipcMain.handle('temporada:follow-tiktok', () => verificarFollowTiktok(logger));
+
+  ipcMain.on('titlebar:dim', (_event, modo) => {
     const win = getMainWindow();
     if (!win || win.isDestroyed()) return;
-    try { win.setTitleBarOverlay(dimmed === true ? TITLEBAR_OVERLAY_DIMMED : TITLEBAR_OVERLAY); } catch (_) { /* plataforma sin overlay: sin efecto */ }
+    try { win.setTitleBarOverlay({ true: TITLEBAR_OVERLAY_DIMMED, escena: TITLEBAR_OVERLAY_ESCENA }[modo] || TITLEBAR_OVERLAY); } catch (_) { /* plataforma sin overlay: sin efecto */ }
   });
 
   // Arranque con Windows. Empaquetado: mismo nombre de valor (Run del registro)

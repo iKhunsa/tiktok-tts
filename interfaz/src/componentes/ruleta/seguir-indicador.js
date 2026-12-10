@@ -10,9 +10,10 @@ const anguloActual = (elemento) => {
 
 /**
  * Mientras la ruleta gira, el indicador recibe un golpe cada vez que pasa una casilla: a toda velocidad se queda
- * doblado y al frenar se oye (se ve) cada paso. Devuelve la funcion que deja de seguirla.
+ * doblado y al frenar se oye (se ve) cada paso. `alPasarCasilla` se llama en cada paso (el sonido del clic).
+ * Devuelve la funcion que deja de seguirla.
  */
-export function seguirIndicador(disco, flecha, total) {
+export function seguirIndicador(disco, flecha, total, alPasarCasilla = () => {}) {
   let anterior = casillaBajoIndicador(anguloActual(disco), total);
   let golpe = null;
   let cuadro = window.requestAnimationFrame(function revisar() {
@@ -21,6 +22,7 @@ export function seguirIndicador(disco, flecha, total) {
       anterior = casilla;
       golpe?.cancel();
       golpe = flecha.animate(GOLPE, REBOTE);
+      alPasarCasilla();
     }
     cuadro = window.requestAnimationFrame(revisar);
   });

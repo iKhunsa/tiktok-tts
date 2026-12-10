@@ -71,6 +71,11 @@
       <span class="titlebar-season-label" data-i18n="temporada.winter.nombre">Winter Season</span>
       <span class="titlebar-season-punto" hidden></span>
     </button>
+    <button id="titlebarLetter" class="titlebar-btn" hidden data-i18n-title="carta.abrir" data-i18n-aria-label="carta.abrir"><img class="icon-inline" src="icons/mail.svg" alt=""></button>
+    <button id="titlebarReport" class="titlebar-btn titlebar-news titlebar-report" hidden data-i18n-title="bugReport.title" data-i18n-aria-label="bugReport.title">
+      <img class="icon-inline" src="icons/warning.svg" alt="">
+      <span class="titlebar-news-label" data-i18n="bugReport.title">Reportar un problema</span>
+    </button>
     <button id="titlebarNews" class="titlebar-btn titlebar-news" data-i18n-title="titlebar.news" data-i18n-aria-label="titlebar.news">
       <img class="icon-inline" src="icons/newspaper.svg" alt="">
       <span class="titlebar-news-label" data-i18n="titlebar.news">Novedades</span>
@@ -144,15 +149,16 @@
       </button>
     </nav>
 
-    <a href="https://www.tiktok.com/@tiklivetts" target="_blank" rel="noopener" class="tiktok-banner">
-      <img class="tb-fondo" src="asset/ads/tiktok/fondo.webp" alt="" decoding="async">
-      <img class="tb-gato" src="asset/ads/tiktok/gato.webp" alt="" decoding="async">
-      <img class="tb-logo" src="asset/ads/tiktok/logo.webp" alt="Síguenos en TikTok" decoding="async">
-    </a>
-
-    <a href="https://discord.com/invite/mwY859tcQK" target="_blank" rel="noopener" class="community-banner">
-      <img src="community-banner.png" width="1521" height="720" loading="lazy" decoding="async" alt="Comunidad TikLiveTTS — Discord oficial">
-    </a>
+    <div class="banner-lateral" id="bannerLateral">
+      <a href="https://discord.com/invite/mwY859tcQK" target="_blank" rel="noopener" class="community-banner">
+        <img src="community-banner.png" width="1521" height="720" loading="lazy" decoding="async" alt="Comunidad TikLiveTTS — Discord oficial">
+      </a>
+      <a href="https://www.tiktok.com/@tiklivetts" target="_blank" rel="noopener" class="tiktok-banner">
+        <img class="tb-fondo" src="asset/ads/tiktok/fondo.webp" alt="" decoding="async">
+        <img class="tb-gato" src="asset/ads/tiktok/gato.webp" alt="" decoding="async">
+        <img class="tb-logo" src="asset/ads/tiktok/logo.webp" alt="Síguenos en TikTok" decoding="async">
+      </a>
+    </div>
 
     <div class="sidebar-footer">
       <button id="sidebarPortalViewBtn" class="sidebar-footer-btn" onclick="togglePortalView()"><img class="icon-inline" src="icons/public.svg" alt=""> <span data-i18n="footer.portalView">Navegador</span></button>
@@ -1540,15 +1546,15 @@
     <button class="modal-close" onclick="closeBugReportModal()"><img class="icon-inline" src="icons/close.svg" alt=""></button>
     <h2 class="fm-title" data-i18n="bugReport.title">Reportar un problema</h2>
 
-    <div class="fm-form">
+    <div class="fm-form" id="bugReportForm">
       <div class="fm-row">
         <div class="fm-field">
           <label for="bugReportDiscordNick" data-i18n="bugReport.discordNickLabel">Tu nick de Discord</label>
-          <input type="text" id="bugReportDiscordNick" maxlength="40" autocomplete="off" data-i18n-placeholder="ideas.discordPlaceholder" placeholder="usuario" />
+          <input type="text" id="bugReportDiscordNick" required maxlength="40" autocomplete="off" data-i18n-placeholder="ideas.discordPlaceholder" placeholder="usuario" />
         </div>
         <div class="fm-field">
           <label for="bugReportEmail" data-i18n="ideas.emailLabel">Tu email</label>
-          <input type="email" id="bugReportEmail" maxlength="254" autocomplete="email" data-i18n-placeholder="ideas.emailPlaceholder" placeholder="tu@email.com" />
+          <input type="email" id="bugReportEmail" required maxlength="254" autocomplete="email" data-i18n-placeholder="ideas.emailPlaceholder" placeholder="tu@email.com" />
         </div>
       </div>
 
@@ -1562,10 +1568,18 @@
         <textarea id="bugReportExtra" rows="3" data-i18n-placeholder="bugReport.extraPlaceholder" placeholder="Mensajes de error, cuándo pasó, etc."></textarea>
       </div>
 
-      <p class="fm-hint fm-hint--sm" data-i18n="ideas.replyNote">Te responderemos por email, o por Discord si estás en nuestro servidor.</p>
+      <p class="fm-hint fm-hint--sm" data-i18n="bugReport.discordStep"></p>
       <div class="fm-actions">
-        <a class="fm-btn fm-btn--link" href="https://discord.com/invite/mwY859tcQK" target="_blank" rel="noopener"><img class="icon-inline" src="icons/discord.svg" alt=""><span data-i18n="discordInvite.cta">Unirme al Discord</span></a>
+        <a class="fm-btn fm-btn--link" id="bugReportDiscordLink" href="https://discord.com/invite/mwY859tcQK" target="_blank" rel="noopener"><img class="icon-inline" src="icons/discord.svg" alt=""><span data-i18n="discordInvite.cta">Unirme al Discord</span></a>
         <button class="fm-btn fm-btn--primary" id="bugReportSubmitBtn" onclick="submitBugReport()"><span data-i18n="bugReport.submit">Enviar reporte</span></button>
+      </div>
+    </div>
+
+    <div class="fm-form" id="bugReportDone" role="status" hidden>
+      <p class="fm-desc" id="bugReportDoneStatus"></p>
+      <p class="fm-desc" id="bugReportDoneLog"></p>
+      <div class="fm-actions">
+        <a class="fm-btn fm-btn--primary" id="bugReportMailLink" target="_blank" rel="noopener" data-i18n="bugReport.openEmail"></a>
       </div>
     </div>
   </div>

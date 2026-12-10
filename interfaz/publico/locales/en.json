@@ -28,9 +28,16 @@
     "submit": "Send report",
     "sending": "Sending...",
     "sent": "Report sent, thanks!",
-    "errorRequired": "Fill in your Discord or email and tell us what happened",
+    "errorRequired": "Fill in your Discord, your email and tell us what happened",
     "errorSend": "Couldn't send the report, try again",
-    "tourDone": "Got it"
+    "tourDone": "Got it",
+    "discordStep": "To send the report you need to join our Discord so we can identify you.",
+    "errorDiscord": "First join our Discord with the “Join the Discord” button",
+    "doneSent": "Report sent. Check your email ({email}), including spam: we will reply there.",
+    "doneFailed": "We could not send the report automatically.",
+    "doneLog": "We saved the log “{archivo}” in your Downloads folder. Send us that copy from your app to {correo} so we can help you.",
+    "doneNoLog": "We could not save the log. Write to us at {correo} so we can help you.",
+    "openEmail": "Open my email"
   },
   "ideas": {
     "sidebarEntry": "Suggest an idea",
@@ -983,6 +990,9 @@
     "likeOne": "{user} gave {count} like",
     "likeFew": "{user} gave {count} likes",
     "share": "{user} is sharing the live"
+  },
+  "puertoAlternativo": {
+    "aviso": "Port 3000 was busy, so the app is using {puerto}. Copy your overlay and alert URLs into OBS again."
   },
   "toast": {
     "portalTabLimit": "Maximum 6 tabs in the browser",
@@ -2575,6 +2585,7 @@
   },
   "temporada": {
     "ahoraNo": "Not now",
+    "saltar": "Skip",
     "proximamente": "Coming soon",
     "siguiente": "Next section",
     "pestana": {
@@ -2734,5 +2745,20 @@
     "noExtras": "No extra languages",
     "unavailable": "This filter is not available for this voice",
     "together": "Filters can be used together. If they block a message, it is not read. Word-based detection is not perfect."
+  },
+  "carta": {
+    "abrir": "Christmas letter",
+    "tocar": "Tap the envelope to open it",
+    "titulo": "A Christmas together 🎄",
+    "saludo": "Dear TikLiveTTS community,",
+    "p1": "Thank you for being part of our story. Thank you for every stream, every message and every suggestion and, above all, for trusting a small app born from the dream of making streamers' lives a little easier.",
+    "p2": "We know that behind every broadcast there is a person with dreams and many hours of hard work. Whether you stream to one, ten or a thousand people, every stream brings you closer to what you want to build.",
+    "p3": "You are building your community and we are building ours, and we are so happy to have you in it. We still have a lot to learn, improve and create, and we want to keep joining you on your adventures, in your best moments and in every new beginning.",
+    "p4": "This Christmas we wish you lots of happiness and wonderful moments with your loved ones. May you never lose the excitement of doing what you love.",
+    "p5": "Thank you for letting us be a small part of your great story.",
+    "feliz": "Merry Christmas and happy streaming!",
+    "despedida": "With much love,",
+    "firma": "The TikLiveTTS team and Michi 🐈‍⬛❤️",
+    "cerrar": "Close"
   }
 }

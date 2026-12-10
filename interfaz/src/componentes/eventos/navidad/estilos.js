@@ -16,5 +16,6 @@ export const ESTILOS_NAVIDAD = `
   /* Se mece como si volara, de lado respecto a la marcha. */
   .nv-vaiven { animation: nv-mece 0.9s ease-in-out infinite alternate; }
   @keyframes nv-mece { from { transform: translate(calc(-1 * var(--mx)), calc(-1 * var(--my))); } to { transform: translate(var(--mx), var(--my)); } }
+  .nv-vaiven > .nv-trineo-hoja { pointer-events: auto; cursor: pointer; } /* la capa no captura clics; Santa si */
   .nv-vaiven > .nv-trineo-hoja { image-rendering: auto; } /* se muestra reducido: sin suavizado el borde parpadea */
 `;

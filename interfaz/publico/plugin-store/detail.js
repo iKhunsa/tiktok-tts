@@ -81,6 +81,14 @@ function renderPluginDetail(id) {
 }
 
 function renderPluginMedia(tool) {
+  // Si la funcion Pro tiene video demo, va en lugar de la imagen.
+  const videoId = window.videosDemo?.[tool.demo || tool.proFeature];
+  if (videoId) {
+    return `
+    <div class="store-detail-media">
+      <iframe src="https://www.youtube.com/embed/${videoId}?modestbranding=1&rel=0&iv_load_policy=3" title="${t(tool.labelKey)}" allow="fullscreen" allowfullscreen></iframe>
+    </div>`;
+  }
   const src = tool.media || '';
   const isVideo = /\.(mp4|webm|mov)$/i.test(src);
   if (!src) {

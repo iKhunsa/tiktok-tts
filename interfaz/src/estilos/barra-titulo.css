@@ -71,6 +71,12 @@ body.reduce-motion #titlebarRefresh.is-loading .icon-inline { animation: none; }
 .titlebar-news.is-expanded .icon-inline { opacity: 1; }
 .titlebar-news.is-expanded .titlebar-news-label { max-width: 110px; opacity: 1; }
 
+/* Reportar (solo en login/registro): compacto hasta que le pasan por encima o recibe el foco. */
+.titlebar-report[hidden] { display: none; }
+.titlebar-report:is(:hover, :focus-visible) { padding: 0 10px 0 7px; color: var(--text); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.titlebar-report:is(:hover, :focus-visible) .icon-inline { opacity: 1; }
+.titlebar-report:is(:hover, :focus-visible) .titlebar-news-label { max-width: 220px; opacity: 1; }
+
 /* Modal de novedades */
 .news-modal-content { max-width: 620px; }
 .news-list { margin-top: 16px; }

@@ -35,10 +35,11 @@ const TRACKABLE_EVENTS = new Set([
 
 contextBridge.exposeInMainWorld('electronAPI', {
   getAppVersion: () => ipcRenderer.invoke('get-app-version'),
-  dimTitleBar: (dimmed) => ipcRenderer.send('titlebar:dim', dimmed === true),
+  dimTitleBar: (modo) => ipcRenderer.send('titlebar:dim', modo === 'escena' ? modo : modo === true),
   authGoogle: () => ipcRenderer.invoke('auth:google'),
   authTwitch: () => ipcRenderer.invoke('auth:twitch'),
   authKick: () => ipcRenderer.invoke('auth:kick'),
+  verificarFollowTiktok: () => ipcRenderer.invoke('temporada:follow-tiktok'),
   trackEvent: (name, payload) => {
     if (!TRACKABLE_EVENTS.has(name)) return;
     // Solo se reenvía payload cuando es un string corto (idioma, origen, vista...).

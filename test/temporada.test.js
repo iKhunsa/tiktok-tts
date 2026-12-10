@@ -27,6 +27,14 @@ test('una temporada se puede forzar por id fuera de fechas, y un id desconocido 
   assert.equal(temporadaForzada(''), null);
 });
 
+test('el video de entrada de cada temporada existe', async () => {
+  const { TEMPORADAS } = await cargar();
+  const { existsSync } = require('node:fs');
+  for (const { id, intro } of TEMPORADAS.filter((temporada) => temporada.intro)) {
+    assert.ok(existsSync(path.join(__dirname, '..', 'interfaz', 'publico', intro)), `${id}: falta ${intro}`);
+  }
+});
+
 test('cada temporada del catalogo tiene lo que el contenedor necesita', async () => {
   const { TEMPORADAS } = await cargar();
   for (const temporada of TEMPORADAS) {
@@ -41,7 +49,7 @@ test('los textos de cada temporada y de sus pestanas existen en todos los idioma
   const carpeta = path.join(__dirname, '..', 'interfaz', 'publico', 'locales');
   for (const archivo of fs.readdirSync(carpeta).filter((nombre) => nombre.endsWith('.json'))) {
     const { temporada } = JSON.parse(fs.readFileSync(path.join(carpeta, archivo), 'utf8'));
-    for (const clave of ['ahoraNo', 'proximamente', 'siguiente']) assert.ok(temporada[clave], `${archivo}: falta temporada.${clave}`);
+    for (const clave of ['ahoraNo', 'saltar', 'proximamente', 'siguiente']) assert.ok(temporada[clave], `${archivo}: falta temporada.${clave}`);
     for (const clave of ['titulo', 'volver']) assert.ok(temporada.banco[clave], `${archivo}: falta temporada.banco.${clave}`);
     for (const clave of ['titulo', 'entendido']) assert.ok(temporada.guia[clave], `${archivo}: falta temporada.guia.${clave}`);
     for (const { id, pestanas } of TEMPORADAS) {

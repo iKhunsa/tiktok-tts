@@ -98,7 +98,7 @@ test('catalogo: cada evento tiene su contrato y sus recursos existen; navidad sa
   assert.equal(elegirEvento(EVENTOS, dia(11, 28), 'navidad')?.id, 'navidad');
 });
 
-test('generarRuta: sale en los cuatro sentidos y siempre entra y sale por completo de la ventana', async () => {
+test('generarRuta: solo cruza a los lados (nunca en vertical) y entra y sale por completo de la ventana', async () => {
   const { generarRuta, SENTIDOS } = await modulo('navidad/ruta-trineo.js');
   const vista = { width: 1280, height: 800 };
   const trineo = { ancho: 216, alto: 102 };
@@ -109,16 +109,12 @@ test('generarRuta: sale en los cuatro sentidos y siempre entra y sale por comple
   for (let i = 0; i < 60; i++) {
     const { sentido, desde, hasta } = generarRuta(vista, trineo, azar);
     vistos.add(sentido);
-    // Caja que ocupa en pantalla: girado 90 grados intercambia ancho y alto alrededor de su centro.
-    const horizontal = sentido === 'derecha' || sentido === 'izquierda';
     for (const punto of [desde, hasta]) {
-      const fuera = horizontal
-        ? punto.x + trineo.ancho <= 0 || punto.x >= vista.width
-        : punto.y + trineo.alto / 2 + trineo.ancho / 2 <= 0 || punto.y + trineo.alto / 2 - trineo.ancho / 2 >= vista.height;
-      assert.ok(fuera, `${sentido}: ${JSON.stringify(punto)} deberia estar fuera`);
+      assert.ok(punto.x + trineo.ancho <= 0 || punto.x >= vista.width, `${sentido}: ${JSON.stringify(punto)} deberia estar fuera`);
+      assert.ok(punto.y >= 0 && punto.y + trineo.alto <= vista.height, 'altura dentro de la ventana');
     }
-    const avance = { derecha: hasta.x - desde.x, izquierda: desde.x - hasta.x, abajo: hasta.y - desde.y, arriba: desde.y - hasta.y };
-    assert.ok(avance[sentido] > 0, sentido);
+    assert.ok((sentido === 'derecha' ? hasta.x - desde.x : desde.x - hasta.x) > 0, sentido);
+    assert.ok(Math.abs(hasta.y - desde.y) < Math.abs(hasta.x - desde.x), 'mas horizontal que vertical');
   }
   assert.deepEqual([...vistos].sort(), [...SENTIDOS].sort());
 });

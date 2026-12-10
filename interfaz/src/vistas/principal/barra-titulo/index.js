@@ -2,7 +2,8 @@ import { switchView, historialVistas } from '../vistas-router.js';
 import { novedadVigente } from '../novedades/vigencia.js';
 import { abrirNovedades, iniciarModalNovedades } from '../novedades/modal.js';
 import { leerEstadoUi } from '../../../nucleo/estado/estado-ui.js';
-import { openDiscordModal } from '../modales-avisos.js';
+import { openDiscordModal, openBugReportModal } from '../modales-avisos.js';
+import { almacenSesion, appBloqueada } from '../../../nucleo/estado/sesion.js';
 
 function irA(vista) {
   if (vista) switchView(vista, { desdeHistorial: true });
@@ -37,17 +38,27 @@ function iniciarBotonNovedades() {
     .catch(() => {});
 }
 
+// Solo en login/registro: con sesión, reportar sigue en el menú lateral.
+function iniciarBotonReportar() {
+  const boton = document.getElementById('titlebarReport');
+  const sincronizar = () => { boton.hidden = !appBloqueada(); };
+  boton.addEventListener('click', openBugReportModal);
+  almacenSesion.subscribe(sincronizar);
+  sincronizar();
+}
+
 // Los botones min/max/cerrar son nativos y el scrim del modal no los cubre:
 // el main les baja el contraste mientras haya algún modal abierto. childList:
 // los popups que se crean al vuelo (Mi cuenta, planes, Pro) entran ya con .show.
 function iniciarAtenuadoDeControles() {
   if (!window.electronAPI?.dimTitleBar) return;
-  let atenuado = false;
+  let actual = false;
   new MutationObserver(() => {
-    const hayModal = !!document.querySelector('.modal-overlay.show');
-    if (hayModal === atenuado) return;
-    atenuado = hayModal;
-    window.electronAPI.dimTitleBar(hayModal);
+    const hayEscena = !!document.querySelector('.temporada-intro, .temporada-anuncio, .carta');
+    const modo = hayEscena ? 'escena' : !!document.querySelector('.modal-overlay.show');
+    if (modo === actual) return;
+    actual = modo;
+    window.electronAPI.dimTitleBar(modo);
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
 }
 
@@ -76,5 +87,6 @@ export function iniciarBarraTitulo() {
   iniciarModalNovedades();
   iniciarBotonNovedades();
   iniciarBotonRefrescar();
+  iniciarBotonReportar();
   document.getElementById('titlebarDiscord').addEventListener('click', () => openDiscordModal('titlebar'));
 }

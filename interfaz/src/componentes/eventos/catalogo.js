@@ -1,7 +1,8 @@
 /**
  * Catalogo de eventos. Agregar un evento = carpeta nueva + una linea aqui.
  * Contrato: { id, ventana: {desde:'MM-DD', hasta:'MM-DD'}, recursos: [urls],
- *             sonidos: [{src, volumen 0-1}] (opcional), duracionMs, montar(capa, anclas) -> (limpiar?),
+ *             sonidos: [{src, volumen 0-1}] (opcional), duracionMs, montar(capa, anclas, controles) -> (limpiar?),
+ *             apagar() (opcional: corta lo que sobreviva a la escena al desactivar los efectos),
  *             apagado (opcional: true lo saca de la fecha, solo se ve forzado) }  // anclas: ver anclas.js
  */
 import { halloween } from './halloween/index.js';

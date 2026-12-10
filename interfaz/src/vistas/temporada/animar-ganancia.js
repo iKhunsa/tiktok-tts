@@ -1,8 +1,11 @@
 import { sinMovimiento } from '../../componentes/ruleta/sin-movimiento.js';
+import { reproducirSonidoUi } from '../../componentes/sonido-ui.js';
 
 const VUELO_MS = 900;
 const ENTRE_MONEDAS_MS = 45;
 const MAX_MONEDAS = 18;
+// Un solo clip para toda la lluvia (no uno por moneda: 18 en 45 ms sonarian a ametralladora).
+const SONIDO_MONEDAS = { src: 'audio/ui/moneda.mp3', volumen: 0.6 };
 
 const centro = (elemento) => {
   const caja = elemento.getBoundingClientRect();
@@ -64,6 +67,7 @@ export function animarGanancia(saldo, cantidad, origen) {
     mostrarAbono(saldo, cantidad);
     return;
   }
+  reproducirSonidoUi(SONIDO_MONEDAS);
   const icono = saldo.querySelector('.temporada-moneda');
   const total = Math.min(MAX_MONEDAS, 6 + Math.round(cantidad / 20));
   for (let i = 0; i < total; i++) {
