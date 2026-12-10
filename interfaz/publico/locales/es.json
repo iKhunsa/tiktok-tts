@@ -1418,6 +1418,7 @@
     "obsConnectFailed": "No se pudo conectar a OBS",
     "tiktokNoEnVivo": "El usuario no está en vivo",
     "tiktokEstadoDesconocido": "No pudimos comprobar si el usuario está en vivo. Intentá nuevamente",
+    "tiktokUsernameInvalido": "Ese no es tu @usuario de TikTok. Escribí tu handle (sin espacios), no tu nombre para mostrar.",
     "tiktokEsperandoProximoLive": "Este canal no está en vivo. Esperaremos su próximo live.",
     "tiktokAuthRequired": "TikTok pide iniciar sesión para ver este live.",
     "tiktokLoginFailed": "No se pudo abrir el inicio de sesión de TikTok.",

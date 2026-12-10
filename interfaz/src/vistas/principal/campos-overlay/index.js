@@ -100,6 +100,11 @@ export function aplicarSkin(skin) {
     guardarCambio(overlay, 'skin', skin);
     sincronizarCamposOverlay(overlay);
   });
+  // Señal para la mision "Skin Hunter" de Winter Season (M06, overlays
+  // distintos usados) -- best-effort, nunca bloquea la UI si falla.
+  fetch('/api/temporada/overlay-usado', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ skin }),
+  }).catch(() => {});
 }
 
 export function renderizarCamposOverlay(overlay) {

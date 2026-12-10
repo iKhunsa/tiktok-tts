@@ -3,6 +3,7 @@
 const mcpRegistry = require('../../core/contracts/mcp-registry');
 const entitlementsContract = require('../../core/contracts/entitlements');
 const liveCheckContract = require('../../core/contracts/live-check');
+const temporadaContract = require('../../core/contracts/temporada');
 const { crearSubsEnabledCache } = require('../../core/subs-enabled-cache');
 const { resolverUrl } = require('./config-servicio');
 const { crearCliente } = require('./cliente-servicio');
@@ -77,6 +78,20 @@ module.exports = {
     liveCheckContract.twitchEnVivo = async (login) => {
       const r = await cliente.twitchEnVivo(login);
       return r.ok && r.body && typeof r.body.live === 'boolean' ? r.body.live : null;
+    };
+
+    // Best-effort: sin sesion es no-op; una falla de red nunca se propaga
+    // (/temporada no debe frenar ni el stream ni el hilo que detecto el
+    // evento de juego por un timeout de HTTP).
+    temporadaContract.reportarProgreso = async ({ seasonId, objetivoTipo, delta }) => {
+      const token = estado.getToken();
+      if (!token) return;
+      await cliente.temporadaProgreso(token, seasonId, { objetivoTipo, delta }).catch(() => {});
+    };
+    temporadaContract.reportarValorDistinto = async ({ seasonId, objetivoTipo, valor }) => {
+      const token = estado.getToken();
+      if (!token) return;
+      await cliente.temporadaProgresoDistinto(token, seasonId, { objetivoTipo, valor }).catch(() => {});
     };
 
     estado.hidratarDesdeDisco();

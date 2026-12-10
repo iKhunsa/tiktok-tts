@@ -62,7 +62,12 @@ function normalizeChannelEntry(platform, value) {
 
   if (platform === 'tiktok') {
     const channel = raw.replace(/^@+/, '').split(/[/?#]/)[0].trim();
-    return channel ? { channel, autoConnect: true, mode: 'savedTarget' } : null;
+    // Solo letras/numeros/"_"/"." -- un espacio (u otro caracter) casi
+    // siempre es el nombre para mostrar, no el @usuario real (ver
+    // features/canales/tiktok/clean-username.js#USERNAME_VALIDO, misma
+    // regla en el backend). Frenarlo aca evita guardar algo que el backend
+    // de todos modos rechazaria con SIGNING_FAILED en bucle.
+    return channel && /^[a-zA-Z0-9_.]+$/.test(channel) ? { channel, autoConnect: true, mode: 'savedTarget' } : null;
   }
 
   if (platform === 'twitch') {

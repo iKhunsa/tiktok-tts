@@ -73,6 +73,11 @@ function crearCliente(baseUrl) {
     cancelarSuscripcion: (token) => pedir('/api/subscription/cancel', { method: 'POST', token }),
     cambiarIntervalo: (token, b) => pedir('/api/subscription/change-interval', { method: 'POST', token, body: b }),
     reanudarSuscripcion: (token) => pedir('/api/subscription/resume', { method: 'POST', token }),
+    temporadaWallet: (token, seasonId) => pedir(`/api/temporada/${seasonId}/wallet`, { token }),
+    temporadaMisiones: (token, seasonId) => pedir(`/api/temporada/${seasonId}/misiones`, { token }),
+    temporadaProgreso: (token, seasonId, b) => pedir(`/api/temporada/${seasonId}/progreso`, { method: 'POST', token, body: b }),
+    temporadaProgresoDistinto: (token, seasonId, b) => pedir(`/api/temporada/${seasonId}/progreso-distinto`, { method: 'POST', token, body: b }),
+    temporadaReclamar: (token, seasonId, missionId) => pedir(`/api/temporada/${seasonId}/misiones/${missionId}/reclamar`, { method: 'POST', token }),
   };
 }
 

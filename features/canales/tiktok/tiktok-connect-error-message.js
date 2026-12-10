@@ -28,6 +28,9 @@ function tiktokConnectErrorMessage(err) {
   if (err.code === 'AUTH_REQUIRED') {
     return { error: 'TikTok pide iniciar sesión para ver este live.', errorKey: 'errors.tiktokAuthRequired', authRequired: true };
   }
+  if (err.code === 'INVALID_USERNAME') {
+    return { error: 'Ese no es tu @usuario de TikTok. Escribí tu handle (sin espacios), no tu nombre para mostrar.', errorKey: 'errors.tiktokUsernameInvalido' };
+  }
   if (isCanalSinDirecto(err)) {
     return { error: 'Este canal no está en vivo. Esperaremos su próximo live.', errorKey: 'errors.tiktokEsperandoProximoLive' };
   }

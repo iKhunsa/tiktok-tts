@@ -1398,6 +1398,7 @@
     "obsConnectFailed": "OBS에 연결할 수 없습니다",
     "tiktokNoEnVivo": "사용자가 라이브 중이 아닙니다",
     "tiktokEstadoDesconocido": "사용자가 라이브 중인지 확인할 수 없습니다. 다시 시도해 주세요",
+    "tiktokUsernameInvalido": "그건 TikTok @아이디가 아니에요. 표시 이름이 아니라 아이디(공백 없이)를 입력하세요.",
     "tiktokEsperandoProximoLive": "이 채널은 라이브 중이 아닙니다. 다음 라이브를 기다리겠습니다.",
     "tiktokAuthRequired": "이 라이브를 보려면 TikTok 로그인이 필요합니다.",
     "tiktokLoginFailed": "TikTok 로그인을 열 수 없습니다.",

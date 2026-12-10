@@ -1,6 +1,6 @@
 'use strict';
 
-const { cleanTiktokUsername } = require('./clean-username');
+const { cleanTiktokUsername, USERNAME_VALIDO } = require('./clean-username');
 const { tiktokSessionPartition } = require('./tiktok-session-partition');
 const { armWatchdog, clearWatchdog, WATCHDOG_TIMEOUT_MS } = require('../stale-watchdog');
 const { assertNoConexionEnCurso } = require('../connecting-lock');
@@ -613,6 +613,11 @@ async function connectTiktokChannel(deps, channel) {
   const { state, bus, logger } = deps;
   const cleanUsername = cleanTiktokUsername(channel);
   if (!cleanUsername) throw new Error('Se requiere canal TikTok');
+  if (!USERNAME_VALIDO.test(cleanUsername)) {
+    const e = new Error(`"${cleanUsername}" no es un @usuario de TikTok valido`);
+    e.code = 'INVALID_USERNAME';
+    throw e;
+  }
 
   assertNoConexionEnCurso(state.connectingTiktok, cleanUsername);
 
