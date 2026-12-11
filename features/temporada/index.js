@@ -15,8 +15,10 @@ const { crearSesionDeStream } = require('./stream-session');
  * reporta via el contrato de /auth (temporadaContract), que es no-op sin
  * sesion/servicio configurado.
  *
- * M01 (TikTok) NO esta aca: necesita la ventana+chequeo de DOM acordada,
- * pendiente de probarla en una maquina real.
+ * M01 (TikTok): ventana+chequeo de DOM real (ver check-follow.js), a
+ * diferencia de M02/M03 -- el selector del boton de "Siguiendo" todavia no
+ * se probo contra una cuenta real, es la primera vez que existe algo para
+ * probar.
  * M02/M03 (YouTube, Discord) SI estan, pero por decision de producto
  * (simpleza, sin verificacion real) se marcan completas con el solo clic del
  * boton -- ver MISIONES_POR_CLIC abajo. No hay chequeo de que el streamer
@@ -91,7 +93,28 @@ module.exports = {
       res.json({ ok: true });
     });
 
-    return { rutas: 2, listeners: 2 };
+    // M01: a diferencia de mision-click, esta SI espera un resultado real
+    // (abre la ventana, corre el chequeo de DOM, recien ahi responde) --
+    // nunca reporta progreso si no pudo confirmar que el streamer sigue el
+    // canal (fail-closed, ver check-follow.js).
+    app.post('/api/temporada/verificar-tiktok', express.json(), async (req, res) => {
+      // Require perezoso (igual que tiktok-login.js): quien nunca usa esto no
+      // carga Electron/el cliente de TikTok al arrancar.
+      const { checkFollowTikTok } = require('../canales/tiktok/check-follow');
+      let siguiendo = false;
+      try {
+        siguiendo = await checkFollowTikTok();
+      } catch (err) {
+        logger.log('warn', 'temporada', 'temporada/index.js#verificarTiktok', 'temporada.tiktok.chequeo_fallido',
+          `No se pudo abrir/chequear la ventana de TikTok: ${err.message}`, { error: err.message });
+      }
+      if (siguiendo) {
+        await temporadaContract.reportarProgreso({ seasonId: SEASON_ID, objetivoTipo: 'follow_tiktok', delta: 1 }).catch(() => {});
+      }
+      res.json({ completada: siguiendo });
+    });
+
+    return { rutas: 3, listeners: 2 };
   },
 
   shutdown() {

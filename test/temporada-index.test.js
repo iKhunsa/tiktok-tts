@@ -27,6 +27,11 @@ function makeHarness() {
   return { bus, app, logger, rutas };
 }
 
+function stubCheckFollow(checkFollowTikTok) {
+  const p = require.resolve('../features/canales/tiktok/check-follow');
+  require.cache[p] = { id: p, filename: p, loaded: true, exports: { checkFollowTikTok } };
+}
+
 function fakeReqRes() {
   let json = null;
   let status = 200;
@@ -181,6 +186,54 @@ test('POST /api/temporada/mision-click con un objetivoTipo que no es honor-syste
   await rutas['/api/temporada/mision-click']({ body: { objetivoTipo: 'multistream' } }, res);
 
   assert.equal(leer().status, 400);
+  assert.equal(llamado, false);
+  temporada.shutdown();
+});
+
+test('POST /api/temporada/verificar-tiktok: si el chequeo confirma que sigue, reporta follow_tiktok y responde completada:true', async () => {
+  stubCheckFollow(async () => true);
+  const { temporada, contrato } = freshTemporada();
+  const llamadas = [];
+  contrato.reportarProgreso = async (p) => { llamadas.push(p); };
+  const { bus, app, logger, rutas } = makeHarness();
+  temporada.register({ app, bus, logger });
+
+  const { res, leer } = fakeReqRes();
+  await rutas['/api/temporada/verificar-tiktok']({ body: {} }, res);
+
+  assert.deepEqual(leer(), { status: 200, json: { completada: true } });
+  assert.deepEqual(llamadas, [{ seasonId: 'winter-2026', objetivoTipo: 'follow_tiktok', delta: 1 }]);
+  temporada.shutdown();
+});
+
+test('POST /api/temporada/verificar-tiktok: si NO confirma que sigue, no reporta nada y responde completada:false', async () => {
+  stubCheckFollow(async () => false);
+  const { temporada, contrato } = freshTemporada();
+  let llamado = false;
+  contrato.reportarProgreso = async () => { llamado = true; };
+  const { bus, app, logger, rutas } = makeHarness();
+  temporada.register({ app, bus, logger });
+
+  const { res, leer } = fakeReqRes();
+  await rutas['/api/temporada/verificar-tiktok']({ body: {} }, res);
+
+  assert.deepEqual(leer(), { status: 200, json: { completada: false } });
+  assert.equal(llamado, false);
+  temporada.shutdown();
+});
+
+test('POST /api/temporada/verificar-tiktok: si el chequeo tira (ej. Electron no disponible), no rompe la respuesta', async () => {
+  stubCheckFollow(async () => { throw new Error('no se pudo abrir la ventana'); });
+  const { temporada, contrato } = freshTemporada();
+  let llamado = false;
+  contrato.reportarProgreso = async () => { llamado = true; };
+  const { bus, app, logger, rutas } = makeHarness();
+  temporada.register({ app, bus, logger });
+
+  const { res, leer } = fakeReqRes();
+  await rutas['/api/temporada/verificar-tiktok']({ body: {} }, res);
+
+  assert.deepEqual(leer(), { status: 200, json: { completada: false } });
   assert.equal(llamado, false);
   temporada.shutdown();
 });

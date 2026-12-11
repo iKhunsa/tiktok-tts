@@ -102,13 +102,24 @@ export function crearPanelPase() {
     return true;
   }
 
+  // nuevoSeguidor (ver misiones.js): a diferencia de completarPorEnlace, esta
+  // SI espera una confirmacion real (el backend abre una ventana, chequea si
+  // sigue el canal de TikTok y recien ahi responde).
+  async function completarConVerificacion(rutaVerificacion) {
+    const r = await fetch(rutaVerificacion, { method: 'POST' }).catch(() => null);
+    const datos = await r?.json().catch(() => null);
+    return datos?.completada === true;
+  }
+
   async function completar(indice) {
     const mision = MISIONES[indice];
-    const { id, monedas, enlaceOficial, objetivoTipo } = mision;
+    const { id, monedas, enlaceOficial, objetivoTipo, rutaVerificacion } = mision;
     verificando.add(id);
     pintar();
-    const cumplida = await (enlaceOficial ? completarPorEnlace({ enlaceOficial, objetivoTipo }) : verificarMision(id))
-      .finally(() => verificando.delete(id));
+    const accion = enlaceOficial ? completarPorEnlace({ enlaceOficial, objetivoTipo })
+      : rutaVerificacion ? completarConVerificacion(rutaVerificacion)
+      : verificarMision(id);
+    const cumplida = await accion.finally(() => verificando.delete(id));
     if (cumplida) completadas.add(id);
     pintar();
     // Las monedas salen del icono grande si sigue a la vista; si ya se miro otra mision, de su casilla.

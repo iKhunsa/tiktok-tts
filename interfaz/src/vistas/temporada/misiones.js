@@ -6,10 +6,14 @@
 // verificacion real): el boton abre el link oficial y, en el mismo clic, se
 // cuenta como hecha. Nunca se confirma que el streamer de verdad se
 // suscribio o se unio; es honor system a proposito, ver completar() en
-// paneles/pase.js. nuevoSeguidor (seguir TikTok) NO esta acá: esa sí lleva
-// chequeo real (ventana + DOM), pendiente de probar en maquina real.
+// paneles/pase.js.
+//
+// `rutaVerificacion`: SOLO nuevoSeguidor (seguir TikTok) la tiene -- a
+// diferencia de las de arriba, esta SI confirma de verdad (abre una ventana
+// y chequea el boton de "Siguiendo" en tiktok.com/@tiklivetts antes de
+// completar la mision).
 export const MISIONES = [
-  { id: 'nuevoSeguidor', monedas: 50 },
+  { id: 'nuevoSeguidor', monedas: 50, rutaVerificacion: '/api/temporada/verificar-tiktok' },
   { id: 'daleAlPlay', monedas: 50, enlaceOficial: 'https://www.youtube.com/@TikLiveTTS', objetivoTipo: 'sub_youtube' },
   { id: 'uneteAlClan', monedas: 50, enlaceOficial: 'https://discord.gg/gw2b93g6y', objetivoTipo: 'join_discord' },
   { id: 'calentandoMotores', monedas: 100 },
