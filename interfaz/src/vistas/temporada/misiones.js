@@ -8,12 +8,12 @@
 // suscribio o se unio; es honor system a proposito, ver completar() en
 // paneles/pase.js.
 //
-// `rutaVerificacion`: SOLO nuevoSeguidor (seguir TikTok) la tiene -- a
-// diferencia de las de arriba, esta SI confirma de verdad (abre una ventana
-// y chequea el boton de "Siguiendo" en tiktok.com/@tiklivetts antes de
-// completar la mision).
+// nuevoSeguidor (seguir TikTok) no necesita ningun campo especial aca: su
+// chequeo real ya esta en verificar-mision.js#COMPROBACIONES (confirma de
+// verdad contra tiktok.com/@tiklivetts antes de completar), no en completar()
+// de pase.js como daleAlPlay/uneteAlClan.
 export const MISIONES = [
-  { id: 'nuevoSeguidor', monedas: 50, rutaVerificacion: '/api/temporada/verificar-tiktok' },
+  { id: 'nuevoSeguidor', monedas: 50 },
   { id: 'daleAlPlay', monedas: 50, enlaceOficial: 'https://www.youtube.com/@TikLiveTTS', objetivoTipo: 'sub_youtube' },
   { id: 'uneteAlClan', monedas: 50, enlaceOficial: 'https://discord.gg/gw2b93g6y', objetivoTipo: 'join_discord' },
   { id: 'calentandoMotores', monedas: 100 },

@@ -27,9 +27,9 @@ function makeHarness() {
   return { bus, app, logger, rutas };
 }
 
-function stubCheckFollow(checkFollowTikTok) {
-  const p = require.resolve('../features/canales/tiktok/check-follow');
-  require.cache[p] = { id: p, filename: p, loaded: true, exports: { checkFollowTikTok } };
+function stubCheckFollow(verificarFollowTiktok) {
+  const p = require.resolve('../electron-shell/verificar-follow-tiktok');
+  require.cache[p] = { id: p, filename: p, loaded: true, exports: { verificarFollowTiktok } };
 }
 
 function fakeReqRes() {

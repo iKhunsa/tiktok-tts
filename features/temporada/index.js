@@ -93,17 +93,18 @@ module.exports = {
       res.json({ ok: true });
     });
 
-    // M01: a diferencia de mision-click, esta SI espera un resultado real
-    // (abre la ventana, corre el chequeo de DOM, recien ahi responde) --
+    // M01: a diferencia de mision-click, esta SI espera un resultado real --
     // nunca reporta progreso si no pudo confirmar que el streamer sigue el
-    // canal (fail-closed, ver check-follow.js).
+    // canal (fail-closed). El chequeo en si (ventana + lectura del JSON
+    // interno de TikTok, mas confiable que adivinar un selector de boton) es
+    // de electron-shell/verificar-follow-tiktok.js -- ya existia, hecho en
+    // paralelo; este endpoint solo le agrega el reporte al backend real.
     app.post('/api/temporada/verificar-tiktok', express.json(), async (req, res) => {
-      // Require perezoso (igual que tiktok-login.js): quien nunca usa esto no
-      // carga Electron/el cliente de TikTok al arrancar.
-      const { checkFollowTikTok } = require('../canales/tiktok/check-follow');
+      // Require perezoso: quien nunca usa esto no carga Electron al arrancar.
+      const { verificarFollowTiktok } = require('../../electron-shell/verificar-follow-tiktok');
       let siguiendo = false;
       try {
-        siguiendo = await checkFollowTikTok();
+        siguiendo = await verificarFollowTiktok(logger);
       } catch (err) {
         logger.log('warn', 'temporada', 'temporada/index.js#verificarTiktok', 'temporada.tiktok.chequeo_fallido',
           `No se pudo abrir/chequear la ventana de TikTok: ${err.message}`, { error: err.message });
