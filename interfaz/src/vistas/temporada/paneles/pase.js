@@ -91,11 +91,24 @@ export function crearPanelPase() {
     imagen.animate([{ opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1 }], { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
   }
 
+  // daleAlPlay/uneteAlClan (ver misiones.js): abre el link oficial y avisa al
+  // backend en el mismo clic -- se cuenta como hecha sin confirmar que el
+  // streamer de verdad se suscribio/unio (decision de producto, no un bug).
+  async function completarPorEnlace({ enlaceOficial, objetivoTipo }) {
+    window.open(enlaceOficial, '_blank', 'noopener');
+    await fetch('/api/temporada/mision-click', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ objetivoTipo }),
+    }).catch(() => {}); // best-effort: igual se marca completa en la UI, nunca bloquea por esto
+    return true;
+  }
+
   async function completar(indice) {
-    const { id, monedas } = MISIONES[indice];
+    const mision = MISIONES[indice];
+    const { id, monedas, enlaceOficial, objetivoTipo } = mision;
     verificando.add(id);
     pintar();
-    const cumplida = await verificarMision(id).finally(() => verificando.delete(id));
+    const cumplida = await (enlaceOficial ? completarPorEnlace({ enlaceOficial, objetivoTipo }) : verificarMision(id))
+      .finally(() => verificando.delete(id));
     if (cumplida) completadas.add(id);
     pintar();
     // Las monedas salen del icono grande si sigue a la vista; si ya se miro otra mision, de su casilla.

@@ -19,3 +19,14 @@ test('Pass: cada mision tiene recompensa, textos e icono, y el total es el anunc
     assert.ok(fs.existsSync(path.join(raiz, 'publico', 'img', 'eventos', 'winter', 'misiones', `${id}.webp`)), `sin icono: ${id}`);
   }
 });
+
+test('Pass: solo daleAlPlay/uneteAlClan son honor-system (link + clic), el resto no', async () => {
+  const { MISIONES } = await import(pathToFileURL(path.join(raiz, 'src', 'vistas', 'temporada', 'misiones.js')).href);
+  const honorSystem = MISIONES.filter((m) => m.enlaceOficial);
+  assert.deepEqual(honorSystem.map((m) => m.id), ['daleAlPlay', 'uneteAlClan']);
+  for (const { enlaceOficial, objetivoTipo } of honorSystem) {
+    assert.match(enlaceOficial, /^https:\/\//);
+    assert.ok(['sub_youtube', 'join_discord'].includes(objetivoTipo));
+  }
+  assert.ok(!MISIONES.find((m) => m.id === 'nuevoSeguidor').enlaceOficial, 'nuevoSeguidor (TikTok) lleva chequeo real, no honor system');
+});

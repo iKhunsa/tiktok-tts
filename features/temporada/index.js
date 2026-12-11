@@ -15,11 +15,20 @@ const { crearSesionDeStream } = require('./stream-session');
  * reporta via el contrato de /auth (temporadaContract), que es no-op sin
  * sesion/servicio configurado.
  *
- * M01/M02/M03 (TikTok/YouTube/Discord) NO estan aca: necesitan ventanas de
- * Electron/OAuth propias, pendientes de los datos que faltan (ver charla).
+ * M01 (TikTok) NO esta aca: necesita la ventana+chequeo de DOM acordada,
+ * pendiente de probarla en una maquina real.
+ * M02/M03 (YouTube, Discord) SI estan, pero por decision de producto
+ * (simpleza, sin verificacion real) se marcan completas con el solo clic del
+ * boton -- ver MISIONES_POR_CLIC abajo. No hay chequeo de que el streamer
+ * realmente se haya suscripto/unido; es honor system a proposito.
  * M08 (TTS leidos) tampoco: falta la señal del renderer, que hoy no existe.
  */
 let sesion = null;
+
+// Unicas 2 misiones honor-system (ver comentario arriba) -- blanquear esto
+// evita que /mision-click sirva para completar CUALQUIER mision con un solo
+// POST (multistream, canciones_chat, etc. siguen necesitando el evento real).
+const MISIONES_POR_CLIC = new Set(['sub_youtube', 'join_discord']);
 
 module.exports = {
   name: 'temporada',
@@ -67,7 +76,22 @@ module.exports = {
       res.json({ ok: true });
     });
 
-    return { rutas: 1, listeners: 2 };
+    // M02/M03 "honor system": el boton de la mision abre el link oficial
+    // (YouTube/Discord) y, en el mismo clic, llama esto -- se cuenta como
+    // hecho apenas se aprieta, nunca se confirma que de verdad se suscribio
+    // o se unio. Decision de producto, no un bug.
+    app.post('/api/temporada/mision-click', express.json(), (req, res) => {
+      const objetivoTipo = req.body && req.body.objetivoTipo;
+      if (!MISIONES_POR_CLIC.has(objetivoTipo)) {
+        return res.status(400).json({ error: 'objetivoTipo invalido para mision-click', errorKey: 'errors.invalidBody' });
+      }
+      temporadaContract.reportarProgreso({ seasonId: SEASON_ID, objetivoTipo, delta: 1 })
+        .catch((err) => logger.log('debug', 'temporada', 'temporada/index.js#misionClick', 'temporada.progreso.error',
+          `Fallo reportando ${objetivoTipo}: ${err.message}`, { error: err.message }));
+      res.json({ ok: true });
+    });
+
+    return { rutas: 2, listeners: 2 };
   },
 
   shutdown() {

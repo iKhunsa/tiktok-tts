@@ -138,3 +138,49 @@ test('POST /api/temporada/overlay-usado sin skin -> 400, no llama al contrato', 
   assert.equal(llamado, false);
   temporada.shutdown();
 });
+
+test('POST /api/temporada/mision-click con sub_youtube reporta delta 1, sin verificar nada', async () => {
+  const { temporada, contrato } = freshTemporada();
+  const llamadas = [];
+  contrato.reportarProgreso = async (p) => { llamadas.push(p); };
+  const { bus, app, logger, rutas } = makeHarness();
+  temporada.register({ app, bus, logger });
+
+  const { res, leer } = fakeReqRes();
+  await rutas['/api/temporada/mision-click']({ body: { objetivoTipo: 'sub_youtube' } }, res);
+  await new Promise((r) => setTimeout(r, 0));
+
+  assert.deepEqual(leer(), { status: 200, json: { ok: true } });
+  assert.deepEqual(llamadas, [{ seasonId: 'winter-2026', objetivoTipo: 'sub_youtube', delta: 1 }]);
+  temporada.shutdown();
+});
+
+test('POST /api/temporada/mision-click con join_discord reporta delta 1', async () => {
+  const { temporada, contrato } = freshTemporada();
+  const llamadas = [];
+  contrato.reportarProgreso = async (p) => { llamadas.push(p); };
+  const { bus, app, logger, rutas } = makeHarness();
+  temporada.register({ app, bus, logger });
+
+  const { res } = fakeReqRes();
+  await rutas['/api/temporada/mision-click']({ body: { objetivoTipo: 'join_discord' } }, res);
+  await new Promise((r) => setTimeout(r, 0));
+
+  assert.deepEqual(llamadas, [{ seasonId: 'winter-2026', objetivoTipo: 'join_discord', delta: 1 }]);
+  temporada.shutdown();
+});
+
+test('POST /api/temporada/mision-click con un objetivoTipo que no es honor-system -> 400, no llama al contrato', async () => {
+  const { temporada, contrato } = freshTemporada();
+  let llamado = false;
+  contrato.reportarProgreso = async () => { llamado = true; };
+  const { bus, app, logger, rutas } = makeHarness();
+  temporada.register({ app, bus, logger });
+
+  const { res, leer } = fakeReqRes();
+  await rutas['/api/temporada/mision-click']({ body: { objetivoTipo: 'multistream' } }, res);
+
+  assert.equal(leer().status, 400);
+  assert.equal(llamado, false);
+  temporada.shutdown();
+});
