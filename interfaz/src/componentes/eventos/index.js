@@ -37,5 +37,8 @@ export function previsualizarEventoActivo() {
   if (evento) reproducir(evento);
 }
 
-/** Corta lo que este en pantalla (al desactivar los efectos). */
-export const detenerEvento = detener;
+/** Corta lo que este en pantalla y lo que siga sonando (al desactivar los efectos). */
+export function detenerEvento() {
+  detener();
+  EVENTOS.forEach((evento) => evento.apagar?.());
+}

@@ -19,7 +19,7 @@ body.reduce-motion #pluginStoreDetail { animation: none; }
   width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
   background: var(--surface); border: 1px solid var(--border); margin-bottom: 20px;
 }
-.store-detail-media > img:not(.store-detail-media-icon), .store-detail-media > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.store-detail-media > img:not(.store-detail-media-icon), .store-detail-media > video, .store-detail-media > iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
 .store-detail-media-empty {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   color: var(--text-muted); font-size: 12.5px;

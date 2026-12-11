@@ -28,9 +28,16 @@
     "submit": "Envoyer le signalement",
     "sending": "Envoi...",
     "sent": "Signalement envoyé, merci !",
-    "errorRequired": "Indique ton Discord ou ton email et raconte ce qui s'est passé",
+    "errorRequired": "Indiquez votre Discord, votre e-mail et ce qui s’est passé",
     "errorSend": "Impossible d'envoyer le signalement, réessayez",
-    "tourDone": "Compris"
+    "tourDone": "Compris",
+    "discordStep": "Pour envoyer le signalement, vous devez rejoindre notre Discord afin que nous puissions vous identifier.",
+    "errorDiscord": "Rejoignez d’abord notre Discord avec le bouton prévu",
+    "doneSent": "Signalement envoyé. Consultez votre e-mail ({email}), y compris les spams : nous vous répondrons là.",
+    "doneFailed": "Nous n’avons pas pu envoyer le signalement automatiquement.",
+    "doneLog": "Nous avons enregistré le journal « {archivo} » dans Téléchargements. Envoyez-nous cette copie de votre application à {correo} pour que nous puissions vous aider.",
+    "doneNoLog": "Nous n’avons pas pu enregistrer le journal. Écrivez-nous à {correo} pour que nous puissions vous aider.",
+    "openEmail": "Ouvrir mon e-mail"
   },
   "ideas": {
     "sidebarEntry": "Suggérer une idée",
@@ -983,6 +990,9 @@
     "likeOne": "{user} a donné {count} like",
     "likeFew": "{user} a donné {count} likes",
     "share": "{user} partage le live"
+  },
+  "puertoAlternativo": {
+    "aviso": "Le port 3000 était occupé : l'app utilise le {puerto}. Copiez à nouveau les URL de vos overlays et alertes dans OBS."
   },
   "toast": {
     "portalTabLimit": "Maximum 6 onglets dans le navigateur",
@@ -2576,6 +2586,7 @@
   },
   "temporada": {
     "ahoraNo": "Pas maintenant",
+    "saltar": "Passer",
     "proximamente": "Bientôt",
     "siguiente": "Section suivante",
     "pestana": {
@@ -2735,5 +2746,20 @@
     "noExtras": "Aucune langue supplémentaire",
     "unavailable": "Ce filtre n’est pas disponible pour cette voix",
     "together": "Les filtres peuvent être utilisés ensemble. S’ils bloquent un message, il n’est pas lu. La détection par mots n’est pas parfaite."
+  },
+  "carta": {
+    "abrir": "Lettre de Noël",
+    "tocar": "Touchez l'enveloppe pour l'ouvrir",
+    "titulo": "Un Noël ensemble 🎄",
+    "saludo": "Chère communauté TikLiveTTS,",
+    "p1": "Merci de faire partie de notre histoire. Merci pour chaque live, chaque message et chaque suggestion et, surtout, pour votre confiance envers une petite application née du rêve de faciliter un peu la vie des streamers.",
+    "p2": "Nous savons que derrière chaque diffusion il y a une personne avec des rêves et de longues heures d'efforts. Que tu diffuses pour une, dix ou mille personnes, chaque live te rapproche de ce que tu veux construire.",
+    "p3": "Tu construis ta communauté et nous la nôtre, et nous sommes très heureux de t'y compter. Il nous reste beaucoup à apprendre, à améliorer et à créer, et nous voulons continuer à t'accompagner dans tes aventures, tes meilleurs moments et chaque nouveau départ.",
+    "p4": "En ce Noël, nous te souhaitons beaucoup de bonheur et de beaux moments avec tes proches. Ne perds jamais l'envie de faire ce que tu aimes.",
+    "p5": "Merci de nous laisser être une petite partie de ta grande histoire.",
+    "feliz": "Joyeux Noël et bons lives !",
+    "despedida": "Avec toute notre affection,",
+    "firma": "L'équipe TikLiveTTS et Michi 🐈‍⬛❤️",
+    "cerrar": "Fermer"
   }
 }

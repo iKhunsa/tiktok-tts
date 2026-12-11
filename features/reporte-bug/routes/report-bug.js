@@ -1,6 +1,7 @@
 'use strict';
 
 const os = require('os');
+const { copiarLogADescargas } = require('../copiar-log-descargas');
 const { getBugReportWebhookUrl } = require('../webhook-url');
 const { postToDiscordWebhook } = require('../discord/post-webhook');
 
@@ -16,7 +17,7 @@ try { fallbackAppVersion = require('../../../package.json').version; } catch (_)
 function reportBug(logger, bus) {
   return async (req, res) => {
     const { discordNick, email, description, extra, appVersion: clientAppVersion } = req.body || {};
-    if ((!discordNick && !email) || !description) {
+    if (!discordNick || !email || !description) {
       return res.status(400).json({ error: 'Faltan campos requeridos' });
     }
 
@@ -29,9 +30,12 @@ function reportBug(logger, bus) {
       return res.status(429).json({ error: 'Espera unos segundos antes de enviar otro reporte' });
     }
 
+    // Antes de enviar: si Discord falla, el usuario igual tiene el log para mandarlo por correo.
+    const logFile = copiarLogADescargas(logger);
+
     const webhookUrl = getBugReportWebhookUrl(logger);
     if (!webhookUrl) {
-      return res.status(503).json({ error: 'Reporte de bug no disponible temporalmente' });
+      return res.status(503).json({ error: 'Reporte de bug no disponible temporalmente', logFile });
     }
 
     const embed = {
@@ -62,13 +66,13 @@ function reportBug(logger, bus) {
           version: appVersion,
         });
       }
-      res.json({ ok: true, attached: result.attached });
+      res.json({ ok: true, attached: result.attached, logFile });
     } catch (error) {
       logger.log(
         'warn', 'reporte-bug', 'reporte-bug/routes/report-bug.js#reportBug', 'reporte_bug.envio_fallido',
         `No se pudo enviar el reporte de bug: ${error.message}`, { error: error.message }
       );
-      res.status(502).json({ error: 'No se pudo enviar el reporte' });
+      res.status(502).json({ error: 'No se pudo enviar el reporte', logFile });
     }
   };
 }

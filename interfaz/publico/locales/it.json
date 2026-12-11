@@ -28,9 +28,16 @@
     "submit": "Invia segnalazione",
     "sending": "Invio in corso...",
     "sent": "Segnalazione inviata, grazie!",
-    "errorRequired": "Compila il tuo Discord o la tua email e raccontaci cosa è successo",
+    "errorRequired": "Inserisci il tuo Discord, la tua email e raccontaci cosa è successo",
     "errorSend": "Impossibile inviare la segnalazione, riprova",
-    "tourDone": "Capito"
+    "tourDone": "Capito",
+    "discordStep": "Per inviare la segnalazione devi entrare nel nostro Discord: così ti identifichiamo.",
+    "errorDiscord": "Prima entra nel nostro Discord con il pulsante per unirti",
+    "doneSent": "Segnalazione inviata. Controlla la tua email ({email}), anche lo spam: ti risponderemo lì.",
+    "doneFailed": "Non siamo riusciti a inviare la segnalazione automaticamente.",
+    "doneLog": "Abbiamo salvato il registro «{archivo}» nei Download. Inviaci quella copia della tua app a {correo} per poterti aiutare.",
+    "doneNoLog": "Non siamo riusciti a salvare il registro. Scrivici a {correo} per poterti aiutare.",
+    "openEmail": "Apri la mia email"
   },
   "ideas": {
     "sidebarEntry": "Suggerisci un'idea",
@@ -983,6 +990,9 @@
     "likeOne": "{user} ha messo {count} like",
     "likeFew": "{user} ha messo {count} like",
     "share": "{user} sta condividendo la diretta"
+  },
+  "puertoAlternativo": {
+    "aviso": "La porta 3000 era occupata e l'app usa la {puerto}. Copia di nuovo gli URL di overlay e avvisi in OBS."
   },
   "toast": {
     "portalTabLimit": "Massimo 6 schede nel browser",
@@ -2576,6 +2586,7 @@
   },
   "temporada": {
     "ahoraNo": "Non ora",
+    "saltar": "Salta",
     "proximamente": "Prossimamente",
     "siguiente": "Sezione successiva",
     "pestana": {
@@ -2735,5 +2746,20 @@
     "noExtras": "Nessuna lingua aggiuntiva",
     "unavailable": "Questo filtro non è disponibile per questa voce",
     "together": "I filtri possono essere usati insieme. Se bloccano un messaggio, non viene letto. Il rilevamento per parole non è perfetto."
+  },
+  "carta": {
+    "abrir": "Lettera di Natale",
+    "tocar": "Tocca la busta per aprirla",
+    "titulo": "Un Natale insieme 🎄",
+    "saludo": "Cara community di TikLiveTTS,",
+    "p1": "Grazie per far parte della nostra storia. Grazie per ogni diretta, ogni messaggio e ogni suggerimento e, soprattutto, per aver dato fiducia a una piccola app nata con il sogno di rendere un po' più facile la vita degli streamer.",
+    "p2": "Sappiamo che dietro ogni trasmissione c'è una persona con dei sogni e tante ore di impegno. Che tu trasmetta per una, dieci o mille persone, ogni diretta ti avvicina a ciò che vuoi costruire.",
+    "p3": "Tu stai creando la tua community e noi la nostra, e siamo molto felici di averti con noi. Abbiamo ancora tanto da imparare, migliorare e creare, e vogliamo continuare ad accompagnarti nelle tue avventure, nei tuoi momenti migliori e in ogni nuovo inizio.",
+    "p4": "Questo Natale ti auguriamo tanta felicità e momenti speciali con le persone che ami. Non perdere mai l'entusiasmo di fare ciò che ami.",
+    "p5": "Grazie per averci permesso di essere una piccola parte della tua grande storia.",
+    "feliz": "Buon Natale e buone dirette!",
+    "despedida": "Con tanto affetto,",
+    "firma": "Il team di TikLiveTTS e Michi 🐈‍⬛❤️",
+    "cerrar": "Chiudi"
   }
 }

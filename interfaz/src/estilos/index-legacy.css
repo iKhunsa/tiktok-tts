@@ -379,28 +379,14 @@
       .ad-slot--banner .ad-layer.is-active { transform: none; }
     }
 
-    /* Banners del pie del sidebar (TikTok + Discord). */
-    .tiktok-banner,
-    .community-banner {
-      display: block;
-      margin: 6px 12px 2px;
-      border-radius: 12px;
-      overflow: hidden;
-      text-decoration: none;
-      transition: opacity 0.15s;
-    }
-    .tiktok-banner img,
-    .community-banner img { display: block; width: 100%; height: auto; }
-    .tiktok-banner:hover,
-    .community-banner:hover { opacity: 0.88; }
-    /* El de TikTok va primero: su margen auto empuja ambos banners y el footer al fondo. */
-    .tiktok-banner { margin-top: auto; }
-    /* Tamaño fijo: la columna flex del sidebar nunca lo encoge. */
-    .community-banner { flex-shrink: 0; }
-    .community-banner img { height: 80px; object-fit: cover; }
-    /* Banner de TikTok por capas (fondo, gato, logo). Ocupa el hueco que deja el sidebar (80-461 px de alto) y cada
-       capa se recoloca segun la proporcion de la caja: vertical (gato abajo, logo en medio) o apaisada (gato a la izquierda). */
-    .tiktok-banner { flex: 1 1 auto; min-height: 80px; max-height: 461px; position: relative; container-type: size; background: #050505; }
+    /* Banners del pie del sidebar (Discord + TikTok): carrusel de alto fijo, uno encima del otro con fundido. */
+    .banner-lateral { position: relative; display: grid; flex-shrink: 0; height: 80px; margin: auto 12px 2px; border-radius: 12px; overflow: hidden; }
+    .community-banner,
+    .tiktok-banner { grid-area: 1 / 1; display: block; min-height: 0; opacity: 0; transition: opacity 300ms var(--ease-out); }
+    .banner-lateral > a.is-active { opacity: 1; }
+    .community-banner img { display: block; width: 100%; height: 80px; object-fit: cover; }
+    /* Banner de TikTok por capas (fondo, gato, logo), en su version apaisada. */
+    .tiktok-banner { position: relative; container-type: size; background: #050505; }
     .tiktok-banner img { position: absolute; max-width: none; pointer-events: none; user-select: none; }
     .tiktok-banner .tb-fondo { inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .tiktok-banner .tb-logo { left: 50cqw; translate: -50% -50%; top: 44cqh; height: min(36cqh, 73cqw); width: auto; }

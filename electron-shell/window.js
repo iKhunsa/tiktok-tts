@@ -7,12 +7,13 @@ const { app, BrowserWindow } = require('electron');
 const { openExternalSafe } = require('./open-external');
 const { TITLEBAR_WINDOW_OPTIONS } = require('./titlebar');
 
-const PORT = process.env.PORT || 3000;
+// Lazy: el servidor publica el puerto elegido en process.env.PORT al arrancar (core/http-server.js).
+const puertoActual = () => process.env.PORT || 3000;
 
 function isAppUrl(url) {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(parsed.hostname) && parsed.port === String(PORT);
+    return parsed.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(parsed.hostname) && parsed.port === String(puertoActual());
   } catch (_) {
     return false;
   }
@@ -45,7 +46,7 @@ function opcionesVentanaTemporada(win, iconPath) {
     backgroundColor: '#060b1d',
     autoHideMenuBar: true,
     titleBarStyle: 'hidden',
-    titleBarOverlay: { color: '#060b1d', symbolColor: '#ffffff', height: 36 },
+    titleBarOverlay: { color: '#00000000', symbolColor: '#ffffff', height: 36 }, // sin bloque sobre la escena
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -57,7 +58,7 @@ function opcionesVentanaTemporada(win, iconPath) {
 }
 
 function waitForServer(cb, onFailure, attempts = 0) {
-  http.get(`http://127.0.0.1:${PORT}/api/status`, (res) => {
+  http.get(`http://127.0.0.1:${puertoActual()}/api/status`, (res) => {
     let body = '';
     res.setEncoding('utf8');
     res.on('data', (chunk) => { body += chunk; });
@@ -120,9 +121,9 @@ function createWindow({ iconPath, onClose, bus }) {
 
   // Solo desarrollo: TEMPORADA_FORZADA=winter (npm run electron:winter) muestra la temporada fuera de sus fechas y
   // EVENTO_FORZADO=navidad (npm run electron:navidad) reproduce ese evento al abrir.
-  const forzados = app.isPackaged ? [] : [['temporada', process.env.TEMPORADA_FORZADA], ['evento', process.env.EVENTO_FORZADO]];
+  const forzados = app.isPackaged ? [] : [['temporada', process.env.TEMPORADA_FORZADA], ['temporadaModo', process.env.TEMPORADA_MODO], ['evento', process.env.EVENTO_FORZADO], ['carta', process.env.CARTA_FORZADA]];
   const consulta = new URLSearchParams(forzados.filter(([, valor]) => valor)).toString();
-  win.loadURL(`http://127.0.0.1:${PORT}${consulta ? `/?${consulta}` : ''}`);
+  win.loadURL(`http://127.0.0.1:${puertoActual()}${consulta ? `/?${consulta}` : ''}`);
   win.removeMenu();
   if (!app.isPackaged) watchFront(win);
 
@@ -215,4 +216,4 @@ function showMainWindow(win) {
   }
 }
 
-module.exports = { createWindow, showMainWindow, waitForServer, isAppUrl, PORT };
+module.exports = { createWindow, showMainWindow, waitForServer, isAppUrl, puertoActual };

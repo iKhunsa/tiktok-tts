@@ -55,8 +55,8 @@ function _removeToastNow(el) {
   el.remove();
 }
 
-/** @param {string} message @param {'error'|'success'|undefined} [type] */
-export function showToast(message, type) {
+/** @param {string} message @param {'error'|'success'|undefined} [type] @param {number} [ttl] ms visible; por defecto 2.6 s (4 s en error) */
+export function showToast(message, type, ttl) {
   const stack = _ensureToastStack();
 
   // Coalesce: si el ultimo toast vivo dice lo mismo (spam del boton "saltar
@@ -74,6 +74,5 @@ export function showToast(message, type) {
   stack.appendChild(el);
   while (stack.children.length > 3) _removeToastNow(stack.firstElementChild);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
-  const ttl = type === 'error' ? 4000 : 2600;
-  el._timer = setTimeout(() => _dismissToast(el), ttl);
+  el._timer = setTimeout(() => _dismissToast(el), ttl ?? (type === 'error' ? 4000 : 2600));
 }

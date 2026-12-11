@@ -3,11 +3,11 @@
 const QRCode = require('qrcode');
 const { getLocalIP } = require('../local-ip');
 
-function qr(deps, port) {
-  return async (_req, res) => {
+function qr(deps) {
+  return async (req, res) => {
     const { logger } = deps;
     const ip = getLocalIP();
-    const url = `http://${ip}:${port || 3000}/mobile`;
+    const url = `http://${ip}:${req.socket.localPort}/mobile`;
     try {
       const png = await QRCode.toBuffer(url, { width: 280, margin: 2, color: { dark: '#000000', light: '#ffffff' } });
       res.set('Content-Type', 'image/png');

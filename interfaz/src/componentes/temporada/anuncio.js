@@ -12,7 +12,7 @@ const SALIDA_MS = 220;
  * "Ahora no" discreto. Se muestra una sola vez por cuenta: cualquiera de las dos salidas (o Esc) la marca como vista.
  * Entrar abre la ventana de la temporada; "Ahora no" hace latir el boton de la barra de titulo para que sepan donde esta.
  */
-export function mostrarAnuncio(temporada) {
+export function mostrarAnuncio(temporada, alCerrar) {
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay show temporada-anuncio';
   overlay.setAttribute('role', 'dialog');
@@ -32,7 +32,7 @@ export function mostrarAnuncio(temporada) {
     marcarTemporadaAnunciada(temporada.id);
     document.removeEventListener('keydown', alTeclear, true);
     overlay.classList.add('is-saliendo');
-    setTimeout(() => { overlay.remove(); despues?.(); }, SALIDA_MS);
+    setTimeout(() => { overlay.remove(); despues?.(); alCerrar?.(); }, SALIDA_MS);
   };
   function alTeclear(evento) {
     if (evento.key !== 'Escape') return;

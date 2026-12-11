@@ -28,9 +28,16 @@
     "submit": "Bericht senden",
     "sending": "Wird gesendet...",
     "sent": "Bericht gesendet, danke!",
-    "errorRequired": "Gib deinen Discord oder deine E-Mail an und erzähl uns, was passiert ist",
+    "errorRequired": "Gib dein Discord, deine E-Mail an und beschreibe, was passiert ist",
     "errorSend": "Bericht konnte nicht gesendet werden, versuch es erneut",
-    "tourDone": "Verstanden"
+    "tourDone": "Verstanden",
+    "discordStep": "Um den Bericht zu senden, musst du unserem Discord beitreten, damit wir dich zuordnen können.",
+    "errorDiscord": "Tritt zuerst über die Schaltfläche unserem Discord bei",
+    "doneSent": "Bericht gesendet. Prüfe deine E-Mails ({email}), auch den Spam-Ordner: Wir antworten dir dort.",
+    "doneFailed": "Der Bericht konnte nicht automatisch gesendet werden.",
+    "doneLog": "Wir haben das Protokoll „{archivo}“ in Downloads gespeichert. Sende uns diese Kopie aus deiner App an {correo}, damit wir helfen können.",
+    "doneNoLog": "Das Protokoll konnte nicht gespeichert werden. Schreib uns an {correo}, damit wir helfen können.",
+    "openEmail": "Mein E-Mail-Programm öffnen"
   },
   "ideas": {
     "sidebarEntry": "Idee vorschlagen",
@@ -983,6 +990,9 @@
     "likeOne": "{user} hat {count} Like gegeben",
     "likeFew": "{user} hat {count} Likes gegeben",
     "share": "{user} teilt den Live-Stream"
+  },
+  "puertoAlternativo": {
+    "aviso": "Port 3000 war belegt, die App nutzt jetzt {puerto}. Kopiere die URLs deiner Overlays und Alerts erneut in OBS."
   },
   "toast": {
     "portalTabLimit": "Maximal 6 Tabs im Browser",
@@ -2576,6 +2586,7 @@
   },
   "temporada": {
     "ahoraNo": "Jetzt nicht",
+    "saltar": "Überspringen",
     "proximamente": "Demnächst",
     "siguiente": "Nächster Bereich",
     "pestana": {
@@ -2735,5 +2746,20 @@
     "noExtras": "Keine zusätzlichen Sprachen",
     "unavailable": "Dieser Filter ist für diese Stimme nicht verfügbar",
     "together": "Die Filter können zusammen verwendet werden. Blockieren sie eine Nachricht, wird sie nicht vorgelesen. Die Worterkennung ist nicht perfekt."
+  },
+  "carta": {
+    "abrir": "Weihnachtsbrief",
+    "tocar": "Tippe auf den Umschlag, um ihn zu öffnen",
+    "titulo": "Weihnachten zusammen 🎄",
+    "saludo": "Liebe TikLiveTTS-Community,",
+    "p1": "Danke, dass ihr Teil unserer Geschichte seid. Danke für jeden Stream, jede Nachricht und jeden Vorschlag und vor allem für euer Vertrauen in eine kleine App, die aus dem Traum entstand, Streamern das Leben etwas leichter zu machen.",
+    "p2": "Wir wissen, dass hinter jeder Übertragung ein Mensch mit Träumen und vielen Stunden Arbeit steht. Ob du für eine, zehn oder tausend Personen streamst, jeder Stream bringt dich dem näher, was du aufbauen möchtest.",
+    "p3": "Du baust deine Community auf und wir unsere, und wir freuen uns sehr, dass du dazugehörst. Wir haben noch viel zu lernen, zu verbessern und zu erschaffen und möchten dich weiter bei deinen Abenteuern, deinen schönsten Momenten und jedem Neuanfang begleiten.",
+    "p4": "Zu Weihnachten wünschen wir dir viel Glück und schöne Momente mit deinen Liebsten. Verliere nie die Freude daran, das zu tun, was du liebst.",
+    "p5": "Danke, dass wir ein kleiner Teil deiner großen Geschichte sein dürfen.",
+    "feliz": "Frohe Weihnachten und viel Spaß beim Streamen!",
+    "despedida": "Von Herzen,",
+    "firma": "Das TikLiveTTS-Team und Michi 🐈‍⬛❤️",
+    "cerrar": "Schließen"
   }
 }

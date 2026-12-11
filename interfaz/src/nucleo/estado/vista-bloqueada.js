@@ -17,6 +17,7 @@ const VIDEOS_YOUTUBE = {
   'mcp-agente': 'Hp6oLhs-tpI',
   clips: '7weJI0r8yU8',
 };
+window.videosDemo = VIDEOS_YOUTUBE; // los usa tambien la tienda de plugins (script clasico, sin imports)
 let modalBloqueo;
 let featureModalBloqueo;
 

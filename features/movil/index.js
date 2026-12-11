@@ -12,7 +12,6 @@ const { hasDesktopClient } = require('./has-desktop-client');
 const mcpRegistry = require('../../core/contracts/mcp-registry');
 const entitlements = require('../../core/contracts/entitlements');
 
-const PORT = process.env.PORT || 3000;
 const LOOPBACK_IPS = new Set(['127.0.0.1', '::1']);
 
 module.exports = {
@@ -42,8 +41,8 @@ module.exports = {
     // privada: un free ni ve el QR. subscriptionsEnabled=false -> pasa todo.
     const gatePro = entitlements.guard('panel-movil');
     app.get('/mobile', gatePro, guard, mobilePage());
-    app.get('/api/local-ip', gatePro, localIp(PORT));
-    app.get('/api/mobile/qr', gatePro, qr(deps, PORT));
+    app.get('/api/local-ip', gatePro, localIp());
+    app.get('/api/mobile/qr', gatePro, qr(deps));
     app.get('/api/mobile/state', gatePro, guard, stateRoute(mobileState));
     app.post('/api/mobile/command', gatePro, guard, command(deps));
 

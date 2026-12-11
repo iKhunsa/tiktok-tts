@@ -2,11 +2,11 @@ import { prefiereMovimientoReducido } from './movimiento-reducido.js';
 import { logStorage } from '../../nucleo/log-storage.js';
 import { obtenerAnclas } from './anclas.js';
 import { precargarImagenes, precargarSonidos } from './precarga.js';
-import { reproducirSonidos, detenerSonidos } from './sonidos.js';
+import { reproducirSonidos, detenerSonidos, apagarSonidosSuave } from './sonidos.js';
 
 let enCurso = false;
 let generacion = 0; // detener() la incrementa: invalida una reproduccion que sigue precargando
-let montado = null; // { capa, audios, limpiar, temporizador } mientras el evento esta en pantalla
+let montado = null; // { capa, audios, limpiar, temporizador, fin } mientras el evento esta en pantalla
 
 // Cubre toda la ventana, debajo de la barra de titulo (z 1500) y de modales/toasts; no captura clics.
 function crearCapa() {
@@ -27,6 +27,18 @@ function desmontar() {
   montado = null;
   enCurso = false;
 }
+
+function programarDesmontaje(ms) {
+  clearTimeout(montado.temporizador);
+  montado.fin = Date.now() + ms;
+  montado.temporizador = setTimeout(desmontar, ms);
+}
+
+/** Lo que una escena interactiva puede pedir mientras esta en pantalla. */
+const controles = {
+  silenciar: () => { if (montado) apagarSonidosSuave(montado.audios); },
+  prolongar: (extraMs) => { if (montado) programarDesmontaje(montado.fin - Date.now() + extraMs); },
+};
 
 /** Corta de inmediato el evento en pantalla (capa, estilos y sonidos) y cancela uno que aun este cargando. */
 export function detener() {
@@ -50,9 +62,10 @@ export async function reproducir(evento) {
   const audios = await precargarSonidos(evento.sonidos || []);
   if (miGeneracion !== generacion) return false; // se llamo a detener() mientras cargaba
   const capa = crearCapa();
-  const limpiar = evento.montar(capa, obtenerAnclas());
+  const limpiar = evento.montar(capa, obtenerAnclas(), controles);
   document.body.appendChild(capa);
   reproducirSonidos(audios);
-  montado = { capa, audios, limpiar, temporizador: setTimeout(desmontar, evento.duracionMs) };
+  montado = { capa, audios, limpiar };
+  programarDesmontaje(evento.duracionMs);
   return true;
 }
