@@ -10,8 +10,6 @@
 // (el `error` del redirect lo controla quien arme la URL): los textos salen
 // solo de las tablas de abajo.
 
-const CIERRE_SEGUNDOS = 5;
-
 const PLATAFORMAS = {
   twitch: { nombre: 'Twitch', color: '#9146ff' },
   kick: { nombre: 'Kick', color: '#53fc18' },
@@ -28,9 +26,7 @@ const TEXTOS = {
     loginOkTitulo: '¡Sesión iniciada!',
     loginOkCuerpo: (p) => `Entraste con ${p}. Ya podés volver a la app.`,
     loginErrCuerpo: (p) => `No pudimos iniciar sesión con ${p}. Volvé a la app e intentalo de nuevo.`,
-    cuenta: (s) => `Esta pestaña se cierra sola en ${s} s`,
-    manual: 'Ya podés cerrar esta pestaña.',
-    boton: 'Cerrar pestaña',
+    aviso: 'Podés cerrar esta pestaña cuando quieras.',
   },
   en: {
     okTitulo: 'Account connected!',
@@ -40,9 +36,7 @@ const TEXTOS = {
     loginOkTitulo: 'Signed in!',
     loginOkCuerpo: (p) => `You signed in with ${p}. You can go back to the app.`,
     loginErrCuerpo: (p) => `We couldn't sign you in with ${p}. Go back to the app and try again.`,
-    cuenta: (s) => `This tab closes automatically in ${s}s`,
-    manual: 'You can close this tab now.',
-    boton: 'Close tab',
+    aviso: 'You can close this tab whenever you like.',
   },
 };
 
@@ -71,38 +65,9 @@ function construirPaginaCallback({ plataforma, estado, idioma }) {
     ? (p.login ? tx.loginOkCuerpo : tx.okCuerpo)(p.nombre)
     : (p.login ? tx.loginErrCuerpo : tx.errCuerpo)(p.nombre);
 
-  // Solo se cierra sola cuando salio bien. En error la dejamos abierta.
-  const aviso = ok
-    ? `<p class="aviso" id="aviso">${tx.cuenta(CIERRE_SEGUNDOS)}</p>
-       <div class="barra" aria-hidden="true"><div class="barra-fill" id="barra"></div></div>
-       <button class="btn" type="button" id="cerrar">${tx.boton}</button>`
-    : '';
-
-  const script = ok
-    ? `<script>
-(function () {
-  var segundos = ${CIERRE_SEGUNDOS};
-  var aviso = document.getElementById('aviso');
-  var barra = document.getElementById('barra');
-  var boton = document.getElementById('cerrar');
-  var textoManual = ${JSON.stringify(tx.manual)};
-  var fraseCuenta = ${JSON.stringify(tx.cuenta('{s}'))};
-  function cerrar() {
-    try { window.close(); } catch (e) {}
-    // Los navegadores solo dejan cerrar por script las pestanas abiertas por
-    // script; si sigue aca, avisamos que la cierre a mano.
-    setTimeout(function () { aviso.textContent = textoManual; boton.style.display = 'none'; }, 400);
-  }
-  requestAnimationFrame(function () { barra.style.width = '0%'; });
-  var t = setInterval(function () {
-    segundos -= 1;
-    if (segundos <= 0) { clearInterval(t); cerrar(); return; }
-    aviso.textContent = fraseCuenta.replace('{s}', segundos);
-  }, 1000);
-  boton.addEventListener('click', function () { clearInterval(t); cerrar(); });
-})();
-</script>`
-    : '';
+  // El navegador no deja cerrar por script una pestana abierta desde la app,
+  // asi que no se promete cierre automatico: se avisa que ya puede volver.
+  const aviso = ok ? `<p class="aviso">${tx.aviso}</p>` : '';
 
   return `<!DOCTYPE html>
 <html lang="${elegirIdioma(idioma)}">
@@ -151,18 +116,13 @@ function construirPaginaCallback({ plataforma, estado, idioma }) {
   h1 { margin: 0 0 10px; font-size: 22px; line-height: 28px; font-weight: 800; }
   p { margin: 0; }
   .cuerpo { font-size: 14px; line-height: 21px; color: var(--text-secondary); }
-  .aviso { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
-  .barra { height: 3px; margin: 10px 0 20px; border-radius: var(--radius-pill); background: var(--border); overflow: hidden; }
-  .barra-fill { height: 100%; width: 100%; background: var(--brand); transition: width ${CIERRE_SEGUNDOS}s linear; }
-  .btn {
-    width: 100%; padding: 12px 16px; border: 0; border-radius: var(--radius-pill);
-    background: var(--brand); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
-    transition: background-color 200ms cubic-bezier(.22, .61, .36, 1);
-  }
-  .btn:hover { background: var(--brand-hover); }
-  .btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(240, 33, 58, 0.12), 0 0 0 1px var(--brand); }
+  .aviso { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+  .card { animation: entrar 360ms cubic-bezier(.22, .61, .36, 1) both; }
+  .icono { animation: pop 420ms cubic-bezier(.34, 1.56, .64, 1) 120ms both; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.6); } }
   @media (prefers-reduced-motion: reduce) {
-    .barra-fill, .btn { transition: none; }
+    .card, .icono { animation: none; }
   }
 </style>
 </head>
@@ -175,9 +135,8 @@ function construirPaginaCallback({ plataforma, estado, idioma }) {
     <p class="cuerpo">${cuerpo}</p>
     ${aviso}
   </main>
-${script}
 </body>
 </html>`;
 }
 
-module.exports = { construirPaginaCallback, CIERRE_SEGUNDOS };
+module.exports = { construirPaginaCallback };

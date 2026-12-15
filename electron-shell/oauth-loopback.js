@@ -22,8 +22,8 @@ const HTML_LISTO = '<html><body style="font:16px system-ui;text-align:center;mar
  * autorizacion para abrir en el navegador. Devuelve {code, redirectUri}.
  *
  * `plataforma` ('google' | 'twitch' | 'kick') es opcional: si viene, la
- * pagina final es la de marca TikLive (oauth-callback-page.js, se cierra sola
- * a los 5 s); si no, queda el HTML_LISTO de siempre.
+ * pagina final es la de marca TikLive (oauth-callback-page.js, avisa que ya
+ * puede volver a la app); si no, queda el HTML_LISTO de siempre.
  */
 function autenticarConLoopback({ puerto = 0, host = '127.0.0.1', construirAuthUrl, plataforma }) {
   return new Promise((resolve, reject) => {
