@@ -100,6 +100,46 @@ function watchFront(win) {
   } catch { /* interfaz/ siempre existe; por si el SO no soporta recursive */ }
 }
 
+// Ventana de pago de Polar. Sin preload: es la pagina de un tercero, no expone el puente IPC de la app (electronAPI).
+function opcionesVentanaPago(iconPath) {
+  return {
+    action: 'allow',
+    overrideBrowserWindowOptions: {
+      width: 900,
+      height: 720,
+      minWidth: 700,
+      minHeight: 600,
+      icon: iconPath,
+      autoHideMenuBar: true,
+      title: 'TikLiveTTS — Pago',
+      webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true },
+    },
+  };
+}
+
+// Al llegar a la pagina de exito la cierra sola (el usuario ya vio "pago recibido"), y al cerrarse -por exito o porque el
+// usuario la cerro sin pagar- avisa por el bus para que features/auth/ refresque la sesion ya, sin esperar el ciclo de 10 min.
+function vigilarVentanaPago(childWindow, bus) {
+  childWindow.webContents.on('did-navigate', (_event, navUrl) => {
+    if (!navUrl.includes('/checkout/ok')) return;
+    setTimeout(() => { if (!childWindow.isDestroyed()) childWindow.close(); }, 1500);
+  });
+  if (bus) childWindow.on('closed', () => bus.emit('auth:forzar-refresh'));
+}
+
+// La ventana de una temporada abre el pago de Polar (Coin Bank) con la misma politica que la principal: el pago en su ventana
+// propia y cualquier otro enlace (YouTube, Discord de las misiones) en el navegador del sistema.
+function manejarVentanasDePago(webContents, { iconPath, bus }) {
+  webContents.setWindowOpenHandler(({ url }) => {
+    if (isPolarUrl(url)) return opcionesVentanaPago(iconPath);
+    openExternalSafe(url);
+    return { action: 'deny' };
+  });
+  webContents.on('did-create-window', (childWindow, details) => {
+    if (isPolarUrl(details.url)) vigilarVentanaPago(childWindow, bus);
+  });
+}
+
 function createWindow({ iconPath, onClose, bus }) {
   const win = new BrowserWindow({
     width: 1280,
@@ -155,43 +195,15 @@ function createWindow({ iconPath, onClose, bus }) {
         },
       };
     }
-    if (isPolarUrl(url)) {
-      return {
-        action: 'allow',
-        overrideBrowserWindowOptions: {
-          width: 900,
-          height: 720,
-          minWidth: 700,
-          minHeight: 600,
-          icon: iconPath,
-          autoHideMenuBar: true,
-          title: 'TikLiveTTS — Pago',
-          // Sin preload: es la pagina de pago de un tercero, no expone el
-          // puente IPC de la app (electronAPI) ahi adentro.
-          webPreferences: {
-            nodeIntegration: false,
-            contextIsolation: true,
-            sandbox: true,
-            webSecurity: true,
-          },
-        },
-      };
-    }
+    if (isPolarUrl(url)) return opcionesVentanaPago(iconPath);
     openExternalSafe(url);
     return { action: 'deny' };
   });
 
-  // Ventana de checkout de Polar: al llegar a la pagina de exito la cierra
-  // sola (el usuario ya vio "pago recibido"), y al cerrarse -por exito o
-  // porque el usuario la cerro sin pagar- avisa por el bus para que
-  // features/auth/ refresque la sesion ya, sin esperar el ciclo de 10 min.
+  // Ventana de pago de Polar abierta desde la principal, o ventana de una temporada (que abre las suyas: ver abajo).
   win.webContents.on('did-create-window', (childWindow, details) => {
-    if (!isPolarUrl(details.url)) return;
-    childWindow.webContents.on('did-navigate', (_event, navUrl) => {
-      if (!navUrl.includes('/checkout/ok')) return;
-      setTimeout(() => { if (!childWindow.isDestroyed()) childWindow.close(); }, 1500);
-    });
-    if (bus) childWindow.on('closed', () => bus.emit('auth:forzar-refresh'));
+    if (isPolarUrl(details.url)) return vigilarVentanaPago(childWindow, bus);
+    if (isAppUrl(details.url) && new URL(details.url).pathname === '/temporada.html') manejarVentanasDePago(childWindow.webContents, { iconPath, bus });
   });
 
   win.webContents.on('will-navigate', (event, url) => {
