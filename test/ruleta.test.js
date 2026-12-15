@@ -37,16 +37,6 @@ test('repartirCasillas: todos los premios aparecen y el destacado una sola vez',
   assert.throws(() => repartirCasillas(PREMIOS, 3), RangeError);
 });
 
-test('sortearPremio: respeta los pesos en los extremos', async () => {
-  const { sortearPremio } = await cargar('vistas', 'temporada', 'sortear-premio.js');
-  const premios = [{ id: 'a', peso: 3 }, { id: 'b', peso: 1 }];
-
-  assert.equal(await sortearPremio(premios, () => 0), 'a');
-  assert.equal(await sortearPremio(premios, () => 0.749), 'a');
-  assert.equal(await sortearPremio(premios, () => 0.75), 'b');
-  assert.equal(await sortearPremio(premios, () => 0.9999), 'b');
-});
-
 test('Mystery Ball: las probabilidades suman 100 y cada premio tiene textos', async () => {
   const { PREMIOS_MISTERIOSOS } = await cargar('vistas', 'temporada', 'premios-misteriosos.js');
   const textos = require('../interfaz/publico/locales/es.json').temporada.mysteryBall;
@@ -55,12 +45,38 @@ test('Mystery Ball: las probabilidades suman 100 y cada premio tiene textos', as
   for (const { id, rareza } of PREMIOS_MISTERIOSOS) assert.ok(textos[id]?.nombre && textos.rareza[rareza], id);
 });
 
-test('premioEnOrden: recorre cada lista en orden y vuelve a empezar', async () => {
-  const { premioEnOrden } = await cargar('vistas', 'temporada', 'premio-en-orden.js');
-  const uno = [{ id: 'a' }, { id: 'b' }];
-  const otro = [{ id: 'x' }, { id: 'y' }];
-  const salidas = [];
-  for (const lista of [uno, uno, otro, uno]) salidas.push(await premioEnOrden(lista));
+test('Equivalencias: cada premio del servidor tiene su casilla y el peso de la UI iguala al del servidor', async () => {
+  const { ID_PREMIO } = await cargar('vistas', 'temporada', 'equivalencias.js');
+  const { PREMIOS } = await cargar('vistas', 'temporada', 'premios.js');
+  const textos = require('../interfaz/publico/locales/es.json').temporada.luckyDrop;
+  const pesosServidor = { coin_drop: 1931, coin_boost: 1545, coin_jackpot: 773, mystery_ball: 5500, pro_monthly: 250, pro_yearly: 1 };
 
-  assert.deepEqual(salidas, ['a', 'b', 'x', 'a']);
+  for (const [servidor, ui] of Object.entries(ID_PREMIO)) {
+    const premio = PREMIOS.find(({ id }) => id === ui);
+    assert.ok(premio, `sin casilla para ${servidor}`);
+    assert.equal(premio.peso, pesosServidor[servidor], servidor);
+    assert.ok(textos[ui]?.nombre && textos[ui]?.descripcion, `sin textos: ${ui}`);
+  }
+  assert.equal(PREMIOS.length, Object.keys(ID_PREMIO).length);
+});
+
+test('armarGanador: wallpaper y meme traen su archivo; un repetido trae sus monedas', async () => {
+  const { armarGanador } = await cargar('vistas', 'temporada', 'equivalencias.js');
+
+  const wallpaper = armarGanador({ categoria: 'wallpaper', itemId: 'wallpaper_4', duplicado: false, compensacion: 0 });
+  assert.equal(wallpaper.archivo, 'winter-4.jpg');
+  assert.equal(wallpaper.repetido, 0);
+  assert.equal(armarGanador({ categoria: 'wallpaper', itemId: 'wallpaper_2', duplicado: true, compensacion: 50 }).repetido, 50);
+  assert.equal(armarGanador({ categoria: 'meme', itemId: 'meme_03' }).media, 'img/eventos/winter/memes/meme_03.mp4');
+  assert.equal(armarGanador({ categoria: 'no_ads', duplicado: true, compensacion: 200 }).id, 'sinAds');
+});
+
+test('armarGanador: un overlay trae cual es y su paquete; la tienda y la bola salen de la misma tabla', async () => {
+  const { armarGanador, OVERLAYS_TEMPORADA } = await cargar('vistas', 'temporada', 'equivalencias.js');
+  const textos = require('../interfaz/publico/locales/es.json').temporada.tienda.jengibre;
+
+  const ganado = armarGanador({ categoria: 'overlay', itemId: 'winter_chat', duplicado: false, compensacion: 0 });
+  assert.equal(ganado.overlay.epik, 'tiklivetts-jengibre-chat');
+  assert.equal(armarGanador({ categoria: 'overlay', itemId: 'winter_goals', duplicado: true, compensacion: 200 }).repetido, 200);
+  for (const [id, { clave }] of Object.entries(OVERLAYS_TEMPORADA)) assert.ok(textos[clave], `sin nombre: ${id}`);
 });

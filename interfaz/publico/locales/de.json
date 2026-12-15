@@ -2474,6 +2474,7 @@
     "inicioDesc": "Deine liebsten GIF-Seiten. Du kannst auch jede Adresse in die Leiste eingeben.",
     "googleDesc": "Freie Suche nach animierten GIFs. Von hier aus kannst du auch jede andere Website öffnen.",
     "acceso": {
+      "notaPro": "Wenn du Pro schon bezahlst, beginnt dein Preis nach Ablauf deines Abos.",
       "gratis": "Kostenlos",
       "freemium": "Freemium"
     },
@@ -2678,6 +2679,10 @@
       },
       "premios": "Preise",
       "alternar": "Preise ein- oder ausblenden",
+      "coins": {
+        "nombre": "Coins",
+        "descripcion": "Es gibt 3 Coin-Versionen: Du kannst 50, 100 oder 200 Münzen gewinnen."
+      },
       "coinDrop": {
         "nombre": "Coin Drop",
         "descripcion": "Ein Regen aus 50 Münzen für dein Guthaben."
@@ -2696,11 +2701,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Schalte alle Vorteile des Pro-Plans frei, einen Monat kostenlos! Wenn du Pro schon bezahlst, beginnt es nach Ablauf deines Abos. Wenn du es schon gewonnen hast, erhältst du 200 Münzen."
+        "descripcion": "Schalte alle Vorteile des Pro-Plans frei, einen Monat kostenlos!"
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "Der Hauptgewinn! Genieße 12 Monate TikLiveTTS Pro, ohne etwas zu bezahlen. Wenn du Pro schon bezahlst, beginnt es nach Ablauf deines Abos. Wenn du es schon gewonnen hast, erhältst du 200 Münzen."
+        "descripcion": "Der Hauptgewinn! Genieße 12 Monate TikLiveTTS Pro, ohne etwas zu bezahlen."
       },
       "abrir": "Öffnen",
       "coste": "Pro Drehung",
@@ -2731,18 +2736,18 @@
       },
       "wallpaper": {
         "nombre": "Exklusives Wallpaper",
-        "descripcion": "Ein Winter-Season-Hintergrundbild nur für dich. Es wird in deinem Download-Ordner gespeichert. Wenn du es schon hast, erhältst du 50 Münzen.",
+        "descripcion": "Ein Winter-Season-Hintergrundbild nur für dich. Es wird in deinem Download-Ordner gespeichert.",
         "guardando": "Wird in deinem Download-Ordner gespeichert…",
         "guardado": "In deinem Download-Ordner als {archivo} gespeichert. Wir haben den Ordner für dich geöffnet.",
         "error": "Das Hintergrundbild konnte nicht in Downloads gespeichert werden. Dreh erneut oder schreib uns auf Discord."
       },
       "sinAds": {
         "nombre": "1 Monat werbefrei",
-        "descripcion": "Nutze TikLiveTTS einen Monat lang ohne Werbung. Wenn du es schon gewonnen hast, erhältst du 200 Münzen."
+        "descripcion": "Nutze TikLiveTTS einen Monat lang ohne Werbung."
       },
       "overlay": {
         "nombre": "Winter-Season-Overlay",
-        "descripcion": "Ein exklusives Saison-Overlay für deinen Stream. Wenn du es schon hast, erhältst du 200 Münzen."
+        "descripcion": "Ein exklusives Saison-Overlay für deinen Stream."
       }
     },
     "aviso": {
@@ -2756,7 +2761,9 @@
       "eventoCerradoTitulo": "Das Event ist beendet",
       "eventoCerradoTexto": "Winter Season ist nicht mehr aktiv, daher sind Drehungen und Käufe geschlossen. Deine ungeöffneten Kugeln warten weiter auf dich.",
       "errorCuentaTitulo": "Dein Konto ist nicht erreichbar",
-      "errorCuentaTexto": "Versuche es in ein paar Sekunden erneut. Wurde die Aktion schon verarbeitet, wird sie nicht doppelt abgebucht."
+      "errorCuentaTexto": "Versuche es in ein paar Sekunden erneut. Wurde die Aktion schon verarbeitet, wird sie nicht doppelt abgebucht.",
+      "noDisponibleTitulo": "Noch nicht verfügbar",
+      "noDisponibleTexto": "Münzkäufe sind noch nicht aktiv. Verdiene Münzen mit den Missionen des Pass."
     },
     "tienda": {
       "anterior": "Vorherige Kategorie",

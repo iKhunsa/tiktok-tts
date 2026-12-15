@@ -9,6 +9,7 @@ import { sincronizarCamposOverlay } from '../campos-overlay/sincronizar.js';
 import { ponerSkin } from '../campos-overlay/index.js';
 import { aceptaEpik, overlaysDe, alCambiarEpiks, alternarFavorito, cargarEpiks, descargarPlantilla, eliminarEpik, epikActivo, epiksDe, esFavorito, importarEpik } from './estado.js';
 import { crearAjustesEpik } from './campos-epik.js';
+import { ocultarAjustes } from './ocultar-ajustes.js';
 import { abrirPopupOtroOverlay } from './popup-otro-overlay.js';
 
 const abiertas = new Set(); // overlays con la seccion desplegada: se conserva al redibujar
@@ -155,7 +156,8 @@ function crearItem(epik, overlay) {
   estrella.setAttribute('aria-pressed', String(favorito));
   item.append(miniatura, info, usar, estrella);
   // Las plantillas viajan con la app: no se eliminan, se descargan para partir de ellas. Lo importado si se elimina.
-  item.append(epik.integrado ? crearBotonIcono('download', 'overlayCfg.epik.descargar', () => descargar(epik)) : crearBotonEliminar(epik));
+  if (epik.integrado) item.append(crearBotonIcono('download', 'overlayCfg.epik.descargar', () => descargar(epik)));
+  else if (!epik.comprado) item.append(crearBotonEliminar(epik)); // lo comprado en la tienda no se borra
   return item;
 }
 
@@ -184,6 +186,7 @@ export function montarSeccionEpik(overlay) {
     cuerpo.append(lista);
   }
   const activo = epikActivo(overlay);
+  ocultarAjustes(overlay, activo?.ocultar);
   if (activo) cuerpo.append(crearAjustesEpik(activo, overlay, () => montarSeccionEpik(overlay)));
 
   seccion.append(titulo, cuerpo);

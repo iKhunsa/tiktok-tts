@@ -2,8 +2,8 @@
 // en % y solo lo usa el sorteo: es interna y nunca se muestra. El orden es el de las cartas en pantalla.
 export const PREMIOS_MISTERIOSOS = [
   // El video del meme lo trae el servidor (meme_01..meme_05) al abrir la bola.
-  { id: 'meme', rareza: 'comun', icono: 'icons/sentiment_very_satisfied.svg', peso: 30, sinPremio: true },
-  { id: 'wallpaper', rareza: 'comun', icono: 'icons/insert_photo.svg', peso: 35 },
-  { id: 'sinAds', rareza: 'raro', icono: 'icons/block.svg', peso: 27 },
+  { id: 'meme', rareza: 'comun', icono: 'icons/sentiment_very_satisfied.svg', peso: 42, sinPremio: true },
+  { id: 'wallpaper', rareza: 'comun', icono: 'icons/insert_photo.svg', peso: 45 },
+  { id: 'sinAds', rareza: 'raro', icono: 'icons/block.svg', peso: 5 },
   { id: 'overlay', rareza: 'epico', icono: 'icons/palette.svg', peso: 8 },
 ];

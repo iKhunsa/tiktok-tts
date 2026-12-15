@@ -2474,6 +2474,7 @@
     "inicioDesc": "Tus sitios favoritos de GIFs. También puedes escribir cualquier dirección en la barra.",
     "googleDesc": "Búsqueda libre de GIFs animados. Desde aquí también puedes salir a cualquier otra web.",
     "acceso": {
+      "notaPro": "Si ya pagas Pro, tu premio empieza cuando termine tu suscripción.",
       "gratis": "Gratis",
       "freemium": "Freemium"
     },
@@ -2678,6 +2679,10 @@
       },
       "premios": "Premios",
       "alternar": "Mostrar u ocultar los premios",
+      "coins": {
+        "nombre": "Coins",
+        "descripcion": "Hay 3 versiones de coin: te pueden tocar 50, 100 o 200 monedas."
+      },
       "coinDrop": {
         "nombre": "Coin Drop",
         "descripcion": "Una lluvia de 50 monedas para tu saldo."
@@ -2696,11 +2701,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Desbloquea todas las ventajas del Plan Pro ¡Gratis! durante un mes. Si ya tienes Pro de pago, empieza cuando termine tu suscripción. Si ya lo ganaste antes, recibes 200 monedas."
+        "descripcion": "Desbloquea todas las ventajas del Plan Pro ¡Gratis! durante un mes."
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "¡El premio mayor! Disfruta de 12 meses de TikLiveTTS Pro sin pagar nada. Si ya tienes Pro de pago, empieza cuando termine tu suscripción. Si ya lo ganaste antes, recibes 200 monedas."
+        "descripcion": "¡El premio mayor! Disfruta de 12 meses de TikLiveTTS Pro sin pagar nada."
       },
       "abrir": "Abrir",
       "coste": "Cada giro",
@@ -2731,18 +2736,18 @@
       },
       "wallpaper": {
         "nombre": "Wallpaper exclusivo",
-        "descripcion": "Un fondo de pantalla de Winter Season solo para ti. Se guarda en tu carpeta Descargas. Si ya lo tienes, recibes 50 monedas.",
+        "descripcion": "Un fondo de pantalla de Winter Season solo para ti. Se guarda en tu carpeta Descargas.",
         "guardando": "Guardando en tu carpeta Descargas…",
         "guardado": "Guardado en tu carpeta Descargas como {archivo}. Te abrimos la carpeta.",
         "error": "No pudimos guardar el wallpaper en Descargas. Gira otra vez o escríbenos en Discord."
       },
       "sinAds": {
         "nombre": "Sin anuncios 1 mes",
-        "descripcion": "Disfruta de TikLiveTTS sin anuncios durante un mes. Si ya lo ganaste, recibes 200 monedas."
+        "descripcion": "Disfruta de TikLiveTTS sin anuncios durante un mes."
       },
       "overlay": {
         "nombre": "Overlay Winter Season",
-        "descripcion": "Un overlay exclusivo de la temporada para tu directo. Si ya lo tienes, recibes 200 monedas."
+        "descripcion": "Un overlay exclusivo de la temporada para tu directo."
       }
     },
     "aviso": {
@@ -2756,7 +2761,9 @@
       "eventoCerradoTitulo": "El evento ya terminó",
       "eventoCerradoTexto": "Winter Season ya no está activo, así que no se pueden hacer giros ni compras. Tus bolas sin abrir siguen esperándote.",
       "errorCuentaTitulo": "No pudimos conectar con tu cuenta",
-      "errorCuentaTexto": "Vuelve a intentarlo en unos segundos. Si la acción ya se había procesado, no se cobra dos veces."
+      "errorCuentaTexto": "Vuelve a intentarlo en unos segundos. Si la acción ya se había procesado, no se cobra dos veces.",
+      "noDisponibleTitulo": "Aún no disponible",
+      "noDisponibleTexto": "Las compras de monedas todavía no están activas. Consigue monedas con las misiones del Pass."
     },
     "tienda": {
       "anterior": "Categoría anterior",

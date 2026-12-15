@@ -22,6 +22,7 @@ import { MAX_QUEUE_SIZE } from '../estado/config-runtime.js';
 import { stopAudio } from './stop-audio.js';
 import { moderationSession } from '../estado/moderacion-sesion.js';
 import { crearBlobPitchShift } from './pitch-shift.js';
+import { contarTtsLeido } from './contar-tts-leido.js';
 
 // Umbral para considerar el tono "neutro": por debajo de esto se usa la
 // ruta simple de siempre (sin Web Audio API de por medio), igual que si la
@@ -407,7 +408,7 @@ async function _processQueueOnce() {
     logStorage.addLog('info', 'network', 'Audio recibido', { size: blob.size });
     ttsErrorCount = 0;
     updateQueueBadge();
-    playAudioBlob(blob, { onEnd: () => processQueue(), onError: () => processQueue(), esAnuncio });
+    playAudioBlob(blob, { onEnd: () => { if (!esAnuncio) contarTtsLeido(); processQueue(); }, onError: () => processQueue(), esAnuncio });
   } catch (err) {
     if (err.name === 'AbortError') {
       isSpeaking = false;

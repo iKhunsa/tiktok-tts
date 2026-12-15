@@ -2474,6 +2474,7 @@
     "inicioDesc": "你收藏的 GIF 网站。你也可以在地址栏输入任意网址。",
     "googleDesc": "自由搜索动态 GIF。你也可以从这里前往任何其他网站。",
     "acceso": {
+      "notaPro": "如果你已订阅付费 Pro，奖励将在订阅结束后开始。",
       "gratis": "免费",
       "freemium": "免费增值"
     },
@@ -2678,6 +2679,10 @@
       },
       "premios": "奖品",
       "alternar": "显示或隐藏奖品",
+      "coins": {
+        "nombre": "Coins",
+        "descripcion": "金币有 3 种版本：你可能获得 50、100 或 200 枚金币。"
+      },
       "coinDrop": {
         "nombre": "Coin Drop",
         "descripcion": "50 枚金币如雨而降，存入你的余额。"
@@ -2696,11 +2701,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "免费解锁 Pro 计划的全部特权，为期一个月！ 如果你已订阅付费 Pro，奖励将在订阅结束后开始。如果你已赢得过，将改为获得 200 枚金币。"
+        "descripcion": "免费解锁 Pro 计划的全部特权，为期一个月！"
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "终极大奖！免费畅享 12 个月 TikLiveTTS Pro。 如果你已订阅付费 Pro，奖励将在订阅结束后开始。如果你已赢得过，将改为获得 200 枚金币。"
+        "descripcion": "终极大奖！免费畅享 12 个月 TikLiveTTS Pro。"
       },
       "abrir": "开启",
       "coste": "每次转动",
@@ -2731,18 +2736,18 @@
       },
       "wallpaper": {
         "nombre": "专属壁纸",
-        "descripcion": "专属于你的 Winter Season 壁纸，会保存到“下载”文件夹。 如果你已拥有，将改为获得 50 枚金币。",
+        "descripcion": "专属于你的 Winter Season 壁纸，会保存到“下载”文件夹。",
         "guardando": "正在保存到“下载”文件夹…",
         "guardado": "已保存到“下载”文件夹，文件名为 {archivo}。我们已为你打开该文件夹。",
         "error": "无法将壁纸保存到“下载”文件夹。请再抽一次，或到 Discord 联系我们。"
       },
       "sinAds": {
         "nombre": "免广告 1 个月",
-        "descripcion": "一个月内无广告使用 TikLiveTTS。 如果你已赢得过，将改为获得 200 枚金币。"
+        "descripcion": "一个月内无广告使用 TikLiveTTS。"
       },
       "overlay": {
         "nombre": "Winter Season 叠加层",
-        "descripcion": "适用于你直播的赛季专属叠加层。 如果你已拥有，将改为获得 200 枚金币。"
+        "descripcion": "适用于你直播的赛季专属叠加层。"
       }
     },
     "aviso": {
@@ -2756,7 +2761,9 @@
       "eventoCerradoTitulo": "活动已结束",
       "eventoCerradoTexto": "Winter Season 已不再进行，因此无法抽奖和购买。你未打开的球仍在等你。",
       "errorCuentaTitulo": "无法连接到你的账户",
-      "errorCuentaTexto": "请几秒后重试。如果该操作已被处理，不会重复扣费。"
+      "errorCuentaTexto": "请几秒后重试。如果该操作已被处理，不会重复扣费。",
+      "noDisponibleTitulo": "暂不可用",
+      "noDisponibleTexto": "金币购买尚未开放。请通过 Pass 任务赚取金币。"
     },
     "tienda": {
       "anterior": "上一个分类",

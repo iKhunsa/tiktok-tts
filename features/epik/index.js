@@ -47,6 +47,17 @@ module.exports = {
       }
     });
 
+    app.post('/api/epik/tienda/:id', (req, res) => {
+      try {
+        const { epik } = store.instalarDeTienda(req.params.id);
+        logger.log('info', 'epik', 'routes/tienda', 'epik.tienda.instalado', '.epik de la tienda instalado', { id: epik.id, version: epik.version });
+        avisarCambio();
+        res.json({ ok: true, epik });
+      } catch (error) {
+        responderError(res, error, 'routes/tienda');
+      }
+    });
+
     // Las plantillas de la app no se eliminan: se descargan a la carpeta Descargas para partir de ellas.
     app.post('/api/epik/:id/descargar', (req, res) => {
       try {
@@ -74,7 +85,10 @@ module.exports = {
       const skin = `epik:${req.params.id}`;
       if (acceso.licencias[skin] === 'pro' && !acceso.pro && !acceso.adquiridas.includes(`skin:${skin}`)) return res.status(403).end();
       const ruta = store.rutaArchivo(req.params.id, req.params[0]);
-      if (!ruta || !fs.existsSync(ruta)) return res.status(404).end();
+      const instalado = ruta && fs.existsSync(ruta);
+      // Sin instalar solo se sirve lo de la tienda, leido del paquete que viaja con la app (muestra antes de comprar).
+      const deTienda = instalado ? null : store.archivoDeTienda(req.params.id, req.params[0]);
+      if (!instalado && !deTienda) return res.status(404).end();
       res.set({
         'Content-Security-Policy': politicaEpik(req.headers.host),
         // El iframe tiene origen opaco: sin esto no cargaria sus propias fuentes. Son archivos del paquete, nada privado.
@@ -82,7 +96,8 @@ module.exports = {
         'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'no-cache',
       });
-      res.sendFile(ruta);
+      if (instalado) return res.sendFile(ruta);
+      res.type(path.extname(req.params[0] || 'index.html')).send(deTienda);
     });
 
     mcpRegistry.registerTool({
@@ -120,6 +135,6 @@ module.exports = {
       },
     });
 
-    return { rutas: 5, listeners: 0 };
+    return { rutas: 6, listeners: 0 };
   },
 };

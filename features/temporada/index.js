@@ -23,13 +23,16 @@ const { crearSesionDeStream } = require('./stream-session');
  * (simpleza, sin verificacion real) se marcan completas con el solo clic del
  * boton -- ver MISIONES_POR_CLIC abajo. No hay chequeo de que el streamer
  * realmente se haya suscripto/unido; es honor system a proposito.
- * M08 (TTS leidos) tampoco: falta la señal del renderer, que hoy no existe.
+ * M08 (TTS leidos): lo cuenta el renderer (nucleo/tts/contar-tts-leido.js) y lo avisa en lotes a /tts-leidos.
  */
 let sesion = null;
 
 // Unicas 2 misiones honor-system (ver comentario arriba) -- blanquear esto
 // evita que /mision-click sirva para completar CUALQUIER mision con un solo
 // POST (multistream, canciones_chat, etc. siguen necesitando el evento real).
+// Igual al tope por llamada de servicio-cuentas (temporada/misiones/topes-progreso.js).
+const TOPE_TTS_POR_LLAMADA = 20;
+
 const MISIONES_POR_CLIC = new Set(['sub_youtube', 'join_discord']);
 
 module.exports = {
@@ -82,14 +85,29 @@ module.exports = {
     // (YouTube/Discord) y, en el mismo clic, llama esto -- se cuenta como
     // hecho apenas se aprieta, nunca se confirma que de verdad se suscribio
     // o se unio. Decision de producto, no un bug.
-    app.post('/api/temporada/mision-click', express.json(), (req, res) => {
+    app.post('/api/temporada/mision-click', express.json(), async (req, res) => {
       const objetivoTipo = req.body && req.body.objetivoTipo;
       if (!MISIONES_POR_CLIC.has(objetivoTipo)) {
         return res.status(400).json({ error: 'objetivoTipo invalido para mision-click', errorKey: 'errors.invalidBody' });
       }
-      temporadaContract.reportarProgreso({ seasonId: SEASON_ID, objetivoTipo, delta: 1 })
+      // Se espera el reporte: la UI reclama la recompensa justo despues y necesita la mision ya completa en el servidor.
+      await temporadaContract.reportarProgreso({ seasonId: SEASON_ID, objetivoTipo, delta: 1 })
         .catch((err) => logger.log('debug', 'temporada', 'temporada/index.js#misionClick', 'temporada.progreso.error',
           `Fallo reportando ${objetivoTipo}: ${err.message}`, { error: err.message }));
+      res.json({ ok: true });
+    });
+
+    // M08: el renderer avisa en lotes cuantos mensajes del chat termino de leer el TTS. El servidor topa 20 por llamada,
+    // asi que un lote grande se reparte. ponytail: sin id de stream; el tope por llamada y el rate-limit del servidor son
+    // el unico freno a un cliente tramposo. Agregar stream_id si se ve abuso.
+    app.post('/api/temporada/tts-leidos', express.json(), async (req, res) => {
+      const cantidad = req.body && req.body.cantidad;
+      if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 500) {
+        return res.status(400).json({ error: 'cantidad invalida', errorKey: 'errors.invalidBody' });
+      }
+      for (let resto = cantidad; resto > 0; resto -= TOPE_TTS_POR_LLAMADA) {
+        await temporadaContract.reportarProgreso({ seasonId: SEASON_ID, objetivoTipo: 'tts_leidos', delta: Math.min(resto, TOPE_TTS_POR_LLAMADA) });
+      }
       res.json({ ok: true });
     });
 
@@ -115,7 +133,7 @@ module.exports = {
       res.json({ completada: siguiendo });
     });
 
-    return { rutas: 3, listeners: 2 };
+    return { rutas: 4, listeners: 2 };
   },
 
   shutdown() {

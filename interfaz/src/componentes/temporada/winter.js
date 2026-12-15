@@ -11,7 +11,10 @@ export const winter = {
   id: 'winter',
   ventana: { desde: '12-01', hasta: '12-30' }, // MM-DD inclusive
   escena: 'img/eventos/winter/escena.webp',
+  invitacion: 'img/eventos/winter/invitacion.webp', // primera pantalla de bienvenida (opcional; por defecto usa escena)
   intro: 'img/eventos/winter/intro.mp4', // video previo a la bienvenida, una vez por cuenta
+  // Sustituyen a los banners del chat mientras dura la temporada (mismo orden que data-ads).
+  bannersChat: ['edicion', 'clips', 'rebranding'].map((nombre) => `asset/ads/navidad/banner-${nombre}.webp`),
   pestanas: [
     { id: 'inicio', saldo: false },
     { id: 'luckyDrop', saldo: true },

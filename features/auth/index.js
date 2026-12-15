@@ -10,6 +10,7 @@ const { crearCliente } = require('./cliente-servicio');
 const { crearRefresh } = require('./refresh');
 const { crearRealtime } = require('./plataformas-realtime');
 const rutas = require('./routes');
+const rutasTemporada = require('./rutas-temporada');
 const estado = require('./estado-sesion');
 
 // Dominio de cuentas + suscripciones. Habla con servicio-cuentas (VPS) por REST;
@@ -105,7 +106,7 @@ module.exports = {
     bus.emit('account:changed', { previous: 'anonymous', current: estado.getSesion().user?.id || 'anonymous' });
     const refresh = crearRefresh({ cliente, bus, logger });
 
-    const nRutas = rutas.montar({ app, cliente, logger, subscriptionsEnabled, refresh });
+    const nRutas = rutas.montar({ app, cliente, logger, subscriptionsEnabled, refresh }) + rutasTemporada.montar({ app, cliente, logger });
 
     mcpRegistry.registerTool({
       name: 'auth_logout', domain: 'auth', destructive: true,

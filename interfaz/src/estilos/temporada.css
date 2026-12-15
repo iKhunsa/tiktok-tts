@@ -2,6 +2,9 @@
    Movimiento con criterio: lo que se ve una sola vez (la bienvenida) entra escalonado con una curva de salida fuerte; todo
    usa transform y opacity; con movimiento reducido (sistema o ajuste de accesibilidad) solo queda un fundido. */
 
+/* Titular: Monami (archivo en publico/fonts/monami.woff2); sin el, cae a Inter. */
+@font-face { font-family: 'Monami'; src: url('/fonts/monami.woff2') format('woff2'); font-display: swap; }
+
 /* La ventana propia no carga los tokens de la app: los mismos valores, acotados a su <body>. */
 .temporada-ventana {
   --brand: #F0213A;
@@ -70,9 +73,9 @@
   max-width: min(600px, 54vw);
   transform: translateY(-46%);
 }
-.temporada-titulo { margin: 0; display: flex; flex-direction: column; gap: 4px; font-weight: 900; line-height: 0.98; letter-spacing: -0.02em; text-shadow: 0 4px 28px rgba(0, 0, 0, 0.4); }
-.temporada-titulo-1 { font-size: clamp(40px, 5.6vw, 80px); color: var(--brand); white-space: nowrap; }
-.temporada-titulo-2 { font-size: clamp(24px, 3.3vw, 46px); color: #fff; letter-spacing: -0.01em; }
+.temporada-titulo { margin: 0; font-family: 'Monami', 'Inter', sans-serif; display: flex; flex-direction: column; gap: 4px; font-weight: 900; line-height: 0.98; letter-spacing: -0.02em; text-shadow: 0 4px 28px rgba(0, 0, 0, 0.4); }
+.temporada-titulo-1 { font-size: clamp(36px, 4.8vw, 96px); color: var(--brand); white-space: nowrap; }
+.temporada-titulo-2 { font-size: clamp(22px, 2.8vw, 54px); color: #fff; letter-spacing: -0.01em; }
 .temporada-texto { margin: 0; max-width: 520px; font-size: 15px; font-weight: 500; line-height: 1.55; color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
 .temporada-texto strong { font-weight: 800; color: #fff; }
 
@@ -83,7 +86,7 @@
   border-radius: 12px;
   background: var(--brand);
   color: #fff;
-  font: 800 14px/1 'Inter', sans-serif;
+  font: 800 14px/1 'Monami', 'Inter', sans-serif;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   cursor: pointer;
@@ -113,6 +116,11 @@
 
 /* ───────── Bienvenida a ventana completa (ventana de la app) ───────── */
 .temporada-anuncio:focus { outline: none; }
+/* Texto sobre la casa (izquierda) sin tocar la pata del gato; degradado sutil para leerlo sin tapar el fondo. */
+.temporada-anuncio::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(6, 11, 29, 0.5) 0%, rgba(6, 11, 29, 0.22) 30%, rgba(6, 11, 29, 0) 52%); }
+.temporada-anuncio .temporada-contenido { left: clamp(32px, 5.5vw, 110px); }
+.temporada-anuncio .temporada-titulo-1 { font-size: clamp(36px, 5vw, 72px); color: #fff; white-space: normal; max-width: 14ch; text-wrap: balance; }
+.temporada-anuncio .temporada-texto { max-width: min(440px, 33vw); }
 .temporada-anuncio { z-index: 2500; display: flex; backdrop-filter: none; overflow: hidden; animation: temporada-fondo-entra 320ms ease-out both; }
 .temporada-anuncio .temporada-escena { animation: temporada-escena-entra 950ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) 140ms both; }
 .temporada-anuncio .temporada-contenido > *, .temporada-hero .temporada-contenido > * {
@@ -213,7 +221,12 @@
 .temporada-pase .temporada-escena-centrada { object-position: 15% 50%; } /* aqui lo importante (luna, farol) esta a la izquierda */
 /* Las piezas del panel van por encima de su nieve. */
 .temporada-escena-centrada ~ :not(.temporada-nieve) { z-index: 1; }
-.temporada-hero .temporada-contenido { transform: translateY(-46%); }
+.temporada-hero .temporada-contenido { left: 27%; transform: translate(-50%, -46%); align-items: center; text-align: center; max-width: 38vw; }
+.temporada-hero .temporada-texto { max-width: none; font-size: clamp(14px, 1.45vw, 27px); font-weight: 600; line-height: 1.3; }
+.temporada-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(6, 11, 29, 0.4) 0%, rgba(6, 11, 29, 0) 60%); }
+.temporada-pie { position: absolute; z-index: 2; left: clamp(24px, 1.8vw, 40px); bottom: clamp(18px, 2.4vw, 44px); display: flex; align-items: center; gap: 14px; max-width: min(820px, 46vw); font-size: clamp(12px, 1.1vw, 21px); font-weight: 600; line-height: 1.25; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
+.temporada-pie-icono { flex: none; width: clamp(34px, 3.4vw, 64px); aspect-ratio: 1; background: var(--brand); -webkit-mask: url('/icons/event.svg') center / contain no-repeat; mask: url('/icons/event.svg') center / contain no-repeat; }
+.temporada-pie-fecha { color: var(--brand); }
 
 /* Pestanas sin diseno todavia. */
 .temporada-proximamente {

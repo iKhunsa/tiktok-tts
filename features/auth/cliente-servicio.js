@@ -73,6 +73,8 @@ function crearCliente(baseUrl) {
     cancelarSuscripcion: (token) => pedir('/api/subscription/cancel', { method: 'POST', token }),
     cambiarIntervalo: (token, b) => pedir('/api/subscription/change-interval', { method: 'POST', token, body: b }),
     reanudarSuscripcion: (token) => pedir('/api/subscription/resume', { method: 'POST', token }),
+    // Economia de temporada (saldo, ruleta, bolas, Shop, misiones): `ruta` ya viene validada por rutas-temporada.js.
+    temporadaCuenta: (token, seasonId, ruta, { method = 'GET', body } = {}) => pedir(`/api/temporada/${seasonId}/${ruta}`, { method, token, body: method === 'POST' ? (body ?? {}) : undefined }),
     temporadaWallet: (token, seasonId) => pedir(`/api/temporada/${seasonId}/wallet`, { token }),
     temporadaMisiones: (token, seasonId) => pedir(`/api/temporada/${seasonId}/misiones`, { token }),
     temporadaProgreso: (token, seasonId, b) => pedir(`/api/temporada/${seasonId}/progreso`, { method: 'POST', token, body: b }),

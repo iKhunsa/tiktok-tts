@@ -1,6 +1,5 @@
 import { aplicarTraducciones } from '../../nucleo/i18n/i18n.js';
 import { crearNieve } from './nieve.js';
-import { htmlHero } from './hero.js';
 import { abrirVentanaTemporada } from './abrir-ventana.js';
 import { marcarTemporadaAnunciada } from './estado.js';
 import { sugerirBotonTemporada } from './boton.js';
@@ -19,9 +18,10 @@ export function mostrarAnuncio(temporada, alCerrar) {
   overlay.setAttribute('aria-modal', 'true');
   overlay.setAttribute('aria-labelledby', 'temporadaAnuncioTitulo');
   overlay.innerHTML = `
-    <img class="temporada-escena" src="${temporada.escena}" alt="">
-    <div class="temporada-contenido">${htmlHero(temporada.id, 'temporadaAnuncioTitulo')}
-      <button type="button" class="temporada-cta" data-descubrir data-i18n="temporada.${temporada.id}.descubre"></button>
+    <img class="temporada-escena" src="${temporada.invitacion || temporada.escena}" alt="">
+    <div class="temporada-contenido"><h2 id="temporadaAnuncioTitulo" class="temporada-titulo"><span class="temporada-titulo-1" data-i18n="temporada.${temporada.id}.invitacion.titulo"></span></h2>
+      <p class="temporada-texto" data-i18n="temporada.${temporada.id}.invitacion.descripcion"></p>
+      <button type="button" class="temporada-cta" data-descubrir data-i18n="temporada.${temporada.id}.invitacion.cta"></button>
       <button type="button" class="temporada-ahora-no" data-ahora-no data-i18n="temporada.ahoraNo"></button>
     </div>`;
   crearNieve(overlay);

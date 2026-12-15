@@ -52,10 +52,19 @@
 .apertura-resultado strong { font-size: calc(var(--u) * 32); font-weight: 900; line-height: 1.1; text-transform: uppercase; }
 .apertura-resultado p { margin: 0; max-width: calc(var(--u) * 420); font-size: calc(var(--u) * 15); line-height: 1.45; color: rgba(250, 250, 250, 0.78); }
 
+/* Aviso del wallpaper: dice donde quedo el archivo (la carpeta se abre sola). */
+.apertura-aviso { display: flex; align-items: center; gap: calc(var(--u) * 10); padding: calc(var(--u) * 10) calc(var(--u) * 16); border: 1px solid rgba(250, 250, 250, 0.28); border-radius: calc(var(--u) * 12); background: rgba(250, 250, 250, 0.1); color: #fafafa; font-weight: 700; }
+.apertura-aviso::before { content: ''; flex: none; width: calc(var(--u) * 22); height: calc(var(--u) * 22); background: currentColor; -webkit-mask: url('/icons/folder_open.svg') center / contain no-repeat; mask: url('/icons/folder_open.svg') center / contain no-repeat; }
+.apertura-aviso.is-error { border-color: rgba(240, 33, 58, 0.7); }
+
 /* El meme sale en grande, como una foto que se abre; se sacude mientras suena. */
 .apertura.es-meme .apertura-resultado { top: calc(var(--u) * -15); }
 .apertura.es-meme .apertura-continuar { top: calc(var(--u) * 600); }
 .apertura-meme { box-sizing: border-box; width: calc(var(--u) * 480); height: calc(var(--u) * 300); object-fit: cover; border: calc(var(--u) * 5) solid #fafafa; border-radius: calc(var(--u) * 18); box-shadow: 0 calc(var(--u) * 24) calc(var(--u) * 50) rgba(0, 0, 0, 0.55); }
+/* Wallpaper: foto 16:9 completa (sin recortar) y el boton mas abajo para que el aviso de Descargas no lo tape. */
+.apertura.es-wallpaper .apertura-meme { height: calc(var(--u) * 270); }
+.apertura.es-wallpaper .apertura-continuar { top: calc(var(--u) * 665); }
+.apertura-overlay { box-sizing: border-box; width: calc(var(--u) * 300); height: calc(var(--u) * 190); object-fit: contain; border: calc(var(--u) * 4) solid var(--rareza); border-radius: calc(var(--u) * 14); background: rgba(23, 23, 23, 0.65); }
 .apertura-meme.is-sonando { animation: apertura-carcajada 150ms ease-in-out infinite alternate; }
 @keyframes apertura-carcajada { from { transform: translateY(calc(var(--u) * -3)) rotate(-0.8deg); } to { transform: translateY(calc(var(--u) * 3)) rotate(0.8deg); } }
 

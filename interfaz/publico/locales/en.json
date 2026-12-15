@@ -2474,6 +2474,7 @@
     "inicioDesc": "Your favorite GIF sites. You can also type any address in the bar.",
     "googleDesc": "Open search for animated GIFs. From here you can also go to any other website.",
     "acceso": {
+      "notaPro": "If you already pay for Pro, your prize starts when your subscription ends.",
       "gratis": "Free",
       "freemium": "Freemium"
     },
@@ -2678,6 +2679,10 @@
       },
       "premios": "Prizes",
       "alternar": "Show or hide the prizes",
+      "coins": {
+        "nombre": "Coins",
+        "descripcion": "There are 3 versions of coin: you can win 50, 100 or 200 coins."
+      },
       "coinDrop": {
         "nombre": "Coin Drop",
         "descripcion": "A shower of 50 coins for your balance."
@@ -2696,11 +2701,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Unlock every Pro Plan perk, free for a month! If you already pay for Pro, it starts when your subscription ends. If you already won it, you get 200 coins instead."
+        "descripcion": "Unlock every Pro Plan perk, free for a month!"
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "The grand prize! Enjoy 12 months of TikLiveTTS Pro without paying a thing. If you already pay for Pro, it starts when your subscription ends. If you already won it, you get 200 coins instead."
+        "descripcion": "The grand prize! Enjoy 12 months of TikLiveTTS Pro without paying a thing."
       },
       "abrir": "Open",
       "coste": "Per spin",
@@ -2731,18 +2736,18 @@
       },
       "wallpaper": {
         "nombre": "Exclusive wallpaper",
-        "descripcion": "A Winter Season wallpaper just for you. It is saved to your Downloads folder. If you already own it, you get 50 coins instead.",
+        "descripcion": "A Winter Season wallpaper just for you. It is saved to your Downloads folder.",
         "guardando": "Saving to your Downloads folder…",
         "guardado": "Saved to your Downloads folder as {archivo}. We opened the folder for you.",
         "error": "We could not save the wallpaper to Downloads. Spin again or tell us on Discord."
       },
       "sinAds": {
         "nombre": "No ads for 1 month",
-        "descripcion": "Enjoy TikLiveTTS without ads for a whole month. If you already won it, you get 200 coins instead."
+        "descripcion": "Enjoy TikLiveTTS without ads for a whole month."
       },
       "overlay": {
         "nombre": "Winter Season overlay",
-        "descripcion": "An exclusive seasonal overlay for your stream. If you already own it, you get 200 coins instead."
+        "descripcion": "An exclusive seasonal overlay for your stream."
       }
     },
     "aviso": {
@@ -2756,7 +2761,9 @@
       "eventoCerradoTitulo": "The event has ended",
       "eventoCerradoTexto": "Winter Season is no longer active, so spins and purchases are closed. Your unopened balls are still waiting for you.",
       "errorCuentaTitulo": "We couldn't reach your account",
-      "errorCuentaTexto": "Try again in a few seconds. If the action was already processed, you won't be charged twice."
+      "errorCuentaTexto": "Try again in a few seconds. If the action was already processed, you won't be charged twice.",
+      "noDisponibleTitulo": "Not available yet",
+      "noDisponibleTexto": "Coin purchases aren't active yet. Earn coins with the Pass missions."
     },
     "tienda": {
       "anterior": "Previous category",

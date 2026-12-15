@@ -1,6 +1,9 @@
 import { aplicarTraducciones, t } from '../../../nucleo/i18n/i18n.js';
 import { MISIONES, sumarRecompensas } from '../misiones.js';
-import { abonarMonedas } from '../saldo.js';
+import { abonarMonedas, fijarSaldo } from '../saldo.js';
+import { leerMisiones, reclamarMision } from '../api-cuenta.js';
+import { avisarErrorCuenta } from '../avisar-error-cuenta.js';
+import { mostrarAviso } from '../mostrar-aviso.js';
 import { verificarMision } from '../verificar-mision.js';
 import { ponerFondo } from '../poner-fondo.js';
 import { nuevoPanel } from './nuevo-panel.js';
@@ -8,6 +11,8 @@ import { nuevoPanel } from './nuevo-panel.js';
 const TOTAL = sumarRecompensas(MISIONES);
 const clave = (id, campo) => `temporada.pase.misiones.${id}.${campo}`;
 const arte = (id) => `img/eventos/winter/misiones/${id}.webp`;
+// Las 9 misiones del servidor van en el mismo orden que las de la interfaz: M01..M09.
+const codigoServidor = (indice) => `M0${indice + 1}`;
 const htmlMoneda = '<span class="temporada-moneda" aria-hidden="true"></span>';
 
 function htmlPase() {
@@ -102,20 +107,45 @@ export function crearPanelPase() {
     return true;
   }
 
+  // "Aun no": dice cuanto lleva de esa mision (en %, sirve igual para horas, canciones o mensajes).
+  async function avisarAunNo(indice) {
+    const fila = (await leerMisiones().catch(() => ({ misiones: [] }))).misiones.find(({ id }) => id === codigoServidor(indice));
+    const porcentaje = fila ? Math.min(99, Math.floor((fila.progreso / fila.objetivo_valor) * 100)) : 0;
+    mostrarAviso({ titulo: 'temporada.pase.aunNoTitulo', texto: 'temporada.pase.aunNoTexto', vars: { porcentaje }, acciones: [{ clave: 'temporada.tienda.listo' }] });
+  }
+
+  // El servidor es quien dice si esta cumplida y cuanto paga; la interfaz solo lo pide y lo muestra.
+  async function reclamar(indice) {
+    try {
+      const { balance, duplicado } = await reclamarMision(codigoServidor(indice));
+      fijarSaldo(balance);
+      return !duplicado; // ya reclamada antes: se marca completa pero no vuelven a volar monedas
+    } catch (error) {
+      if (error.errorKey === 'errors.missionNotCompleted') await avisarAunNo(indice); else avisarErrorCuenta(error);
+      return null;
+    }
+  }
+
   async function completar(indice) {
-    const mision = MISIONES[indice];
-    const { id, monedas, enlaceOficial, objetivoTipo } = mision;
+    const { id, monedas, enlaceOficial, objetivoTipo } = MISIONES[indice];
     verificando.add(id);
     pintar();
-    // nuevoSeguidor (sin enlaceOficial) cae en verificarMision(id), que para
-    // esa mision YA pega contra el backend real (verificar-mision.js#COMPROBACIONES).
+    // nuevoSeguidor (sin enlaceOficial) pasa por su chequeo real (verificar-mision.js); las de enlace cuentan con el clic;
+    // el resto las mide la app mientras haces directo.
     const accion = enlaceOficial ? completarPorEnlace({ enlaceOficial, objetivoTipo }) : verificarMision(id);
-    const cumplida = await accion.finally(() => verificando.delete(id));
-    if (cumplida) completadas.add(id);
+    const lista = await accion.finally(() => verificando.delete(id));
+    const pagada = lista ? await reclamar(indice) : null;
+    if (pagada !== null) completadas.add(id);
     pintar();
     // Las monedas salen del icono grande si sigue a la vista; si ya se miro otra mision, de su casilla.
-    if (cumplida) abonarMonedas(monedas, indice === activo ? imagen : botones[indice]);
+    if (pagada) abonarMonedas(monedas, indice === activo ? imagen : botones[indice]);
   }
+
+  // Lo ya reclamado en la cuenta aparece completo al abrir.
+  leerMisiones().then(({ misiones }) => {
+    misiones.forEach((fila, indice) => { if (fila.reclamada_at) completadas.add(MISIONES[indice].id); });
+    pintar();
+  }).catch(() => {});
 
   panel.addEventListener('click', (evento) => {
     const paso = evento.target.closest('.temporada-paso');

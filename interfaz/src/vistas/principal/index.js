@@ -42,7 +42,7 @@ import { iniciarAvisoConexionFallida } from './aviso-conexion-fallida.js';
 import { avisarPuertoAlternativo } from './aviso-puerto-alternativo.js';
 import { iniciarAvisoCodigoDescuento } from './aviso-codigo-descuento.js';
 import { iniciarBannerPro } from './banner-pro.js';
-import { iniciarRotacionAnuncio } from './anuncio-rotativo.js';
+import { iniciarRotacionAnuncio, ponerBannersDeTemporada } from './anuncio-rotativo.js';
 import { iniciarBannerLateral } from './banner-lateral.js';
 import { copyToClipboard } from './utils-app.js';
 import {
@@ -221,6 +221,7 @@ function mostrarVersionApp() {
 }
 
 function iniciarArranque() {
+  ponerBannersDeTemporada('chatAdSlot');
   iniciarRotacionAnuncio('chatAdSlot', 20000);
   iniciarBannerLateral();
   iniciarCerrarConEscape();

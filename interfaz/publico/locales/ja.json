@@ -2474,6 +2474,7 @@
     "inicioDesc": "お気に入りの GIF サイト。バーに任意のアドレスを入力することもできます。",
     "googleDesc": "アニメーション GIF を自由に検索。ここから他のどのサイトにも移動できます。",
     "acceso": {
+      "notaPro": "すでに有料のProに加入している場合、賞品はサブスクリプション終了後に始まります。",
       "gratis": "無料",
       "freemium": "フリーミアム"
     },
@@ -2678,6 +2679,10 @@
       },
       "premios": "賞品",
       "alternar": "賞品の表示/非表示",
+      "coins": {
+        "nombre": "Coins",
+        "descripcion": "コインは3種類あり、50・100・200コインのいずれかが当たります。"
+      },
       "coinDrop": {
         "nombre": "Coin Drop",
         "descripcion": "残高に50コインが降り注ぎます。"
@@ -2696,11 +2701,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Pro プランの特典をすべて 1 か月間無料でアンロック！ すでに有料のProに加入している場合は、サブスクリプション終了後に開始されます。すでに獲得済みの場合は200コインを受け取ります。"
+        "descripcion": "Pro プランの特典をすべて 1 か月間無料でアンロック！"
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "最大の賞品！TikLiveTTS Pro を 12 か月間無料でお楽しみください。 すでに有料のProに加入している場合は、サブスクリプション終了後に開始されます。すでに獲得済みの場合は200コインを受け取ります。"
+        "descripcion": "最大の賞品！TikLiveTTS Pro を 12 か月間無料でお楽しみください。"
       },
       "abrir": "開ける",
       "coste": "1回",
@@ -2731,18 +2736,18 @@
       },
       "wallpaper": {
         "nombre": "限定壁紙",
-        "descripcion": "あなただけの Winter Season 壁紙。ダウンロードフォルダに保存されます。 すでに所有している場合は50コインを受け取ります。",
+        "descripcion": "あなただけの Winter Season 壁紙。ダウンロードフォルダに保存されます。",
         "guardando": "ダウンロードフォルダに保存中…",
         "guardado": "ダウンロードフォルダに {archivo} として保存しました。フォルダを開きました。",
         "error": "壁紙をダウンロードに保存できませんでした。もう一度回すか、Discord でお知らせください。"
       },
       "sinAds": {
         "nombre": "1か月広告なし",
-        "descripcion": "TikLiveTTS を1か月間、広告なしで楽しめます。 すでに獲得済みの場合は200コインを受け取ります。"
+        "descripcion": "TikLiveTTS を1か月間、広告なしで楽しめます。"
       },
       "overlay": {
         "nombre": "Winter Season オーバーレイ",
-        "descripcion": "配信で使えるシーズン限定オーバーレイです。 すでに所有している場合は200コインを受け取ります。"
+        "descripcion": "配信で使えるシーズン限定オーバーレイです。"
       }
     },
     "aviso": {
@@ -2756,7 +2761,9 @@
       "eventoCerradoTitulo": "イベントは終了しました",
       "eventoCerradoTexto": "Winter Seasonは終了したため、スピンと購入はできません。未開封のボールはそのまま残っています。",
       "errorCuentaTitulo": "アカウントに接続できませんでした",
-      "errorCuentaTexto": "数秒後にもう一度お試しください。すでに処理済みの場合、二重に請求されることはありません。"
+      "errorCuentaTexto": "数秒後にもう一度お試しください。すでに処理済みの場合、二重に請求されることはありません。",
+      "noDisponibleTitulo": "まだ利用できません",
+      "noDisponibleTexto": "コインの購入はまだ有効ではありません。Passのミッションでコインを獲得しましょう。"
     },
     "tienda": {
       "anterior": "前のカテゴリー",

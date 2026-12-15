@@ -318,3 +318,7 @@ body.reduce-motion .selector-color { animation: none; }
   .cfg-modo .cfg-boton { transition: none; }
 }
 body.reduce-motion .ovl-inspector[data-modo] > *, body.reduce-motion .cfg-modo .cfg-boton { animation: none; transition: none; }
+
+/* Ajustes que no aplican al .epik en uso (manifest `ocultar`); un grupo que se queda sin ninguno tambien se va. */
+.cfg-sin-efecto { display: none !important; }
+:is(.cfg-acordeon, .cfg-grupo):has(.cfg-sin-efecto):not(:has(.cfg-field:not(.cfg-sin-efecto))) { display: none; }

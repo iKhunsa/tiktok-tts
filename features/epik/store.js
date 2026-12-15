@@ -127,6 +127,7 @@ const resumen = (manifest, fechas) => ({
   medida: manifest.medida,
   preview: manifest.preview ? `/epik/${manifest.id}/${manifest.preview}` : null,
   campos: manifest.campos,
+  ocultar: manifest.ocultar,
   ...fechas,
 });
 
@@ -151,12 +152,33 @@ function importar(buffer, overlay, extra = {}) {
   if (anterior?.integrado && !extra.integrado) throw new ErrorEpik(403, 'errors.epikIntegrado', 'ese id es de una plantilla de la app');
   escribirPaquete(manifest, archivos);
   const ahora = new Date().toISOString();
-  registro[manifest.id] = { ...resumen(manifest, {}), importado: anterior?.importado || ahora, actualizado: ahora, versionAnterior: anterior?.version || null, ...extra };
+  registro[manifest.id] = { ...resumen(manifest, {}), importado: anterior?.importado || ahora, actualizado: ahora, versionAnterior: anterior?.version || null, comprado: anterior?.comprado || false, ...extra };
   guardarRegistro(registro);
   return { epik: registro[manifest.id], actualizado: !!anterior };
 }
 
 const rutaIntegrado = (id) => path.join(RESOURCE_BASE, 'epik', INTEGRADOS[id]);
+
+// Overlays que se compran en la tienda de temporada: viajan con la app pero solo se instalan al comprarlos.
+const TIENDA = {
+  'tiklivetts-jengibre-alerta': 'tienda-globo.epik',
+  'tiklivetts-arbol-ranking': 'tienda-arbol.epik',
+  'tiklivetts-jengibre-chat': 'tienda-chat.epik',
+  'tiklivetts-jengibre-musica': 'tienda-casete.epik',
+};
+const leerDeTienda = (id) => fs.readFileSync(path.join(RESOURCE_BASE, 'epik', TIENDA[id]));
+
+/** Instala en la cuenta activa un overlay comprado en la tienda. */
+function instalarDeTienda(id) {
+  if (!TIENDA[id]) throw new ErrorEpik(404, 'errors.epikNoEncontrado', 'ese overlay no esta en la tienda');
+  return importar(leerDeTienda(id), null, { comprado: true });
+}
+
+/** Un archivo de un overlay de la tienda sin instalarlo (para su muestra en vivo), o null. */
+function archivoDeTienda(id, relativa) {
+  if (!TIENDA[id]) return null;
+  return leerPaquete(leerDeTienda(id)).find(({ nombre }) => nombre === (relativa || 'index.html'))?.leer() ?? null;
+}
 
 /** Instala o pone al dia las plantillas de la app en la cuenta activa (por hash: solo si cambio el archivo). */
 function asegurarIntegrados(logger) {
@@ -197,7 +219,7 @@ function eliminar(id) {
   if (!ID_VALIDO.test(id || '')) throw new ErrorEpik(400, 'errors.epikNoEncontrado', 'id invalido');
   const registro = leerRegistro();
   if (!registro[id]) throw new ErrorEpik(404, 'errors.epikNoEncontrado', 'ese .epik no esta instalado');
-  if (registro[id].integrado) throw new ErrorEpik(403, 'errors.epikIntegrado', 'la plantilla de prueba no se puede eliminar');
+  if (registro[id].integrado || registro[id].comprado) throw new ErrorEpik(403, 'errors.epikIntegrado', 'las plantillas de la app y lo comprado en la tienda no se eliminan');
   fs.rmSync(carpetaPaquete(id), { recursive: true, force: true });
   delete registro[id];
   guardarRegistro(registro);
@@ -211,4 +233,4 @@ function rutaArchivo(id, relativa) {
   return ruta.startsWith(`${base}${path.sep}`) ? ruta : null;
 }
 
-module.exports = { importar, listar, eliminar, rutaArchivo, descargarIntegrado, ErrorEpik, FAMILIAS, OVERLAYS_SOPORTADOS };
+module.exports = { importar, listar, eliminar, rutaArchivo, descargarIntegrado, instalarDeTienda, archivoDeTienda, ErrorEpik, FAMILIAS, OVERLAYS_SOPORTADOS };

@@ -2474,6 +2474,7 @@
     "inicioDesc": "즐겨찾는 GIF 사이트입니다. 주소창에 원하는 주소를 입력할 수도 있습니다.",
     "googleDesc": "움직이는 GIF를 자유롭게 검색합니다. 여기서 다른 어떤 웹사이트로도 이동할 수 있습니다.",
     "acceso": {
+      "notaPro": "이미 유료 Pro를 이용 중이면 상품은 구독이 끝난 뒤에 시작됩니다.",
       "gratis": "무료",
       "freemium": "프리미엄"
     },
@@ -2678,6 +2679,10 @@
       },
       "premios": "상품",
       "alternar": "상품 표시/숨기기",
+      "coins": {
+        "nombre": "Coins",
+        "descripcion": "코인은 3가지 버전이 있으며 50, 100 또는 200코인이 나올 수 있습니다."
+      },
       "coinDrop": {
         "nombre": "Coin Drop",
         "descripcion": "잔액에 50코인이 쏟아집니다."
@@ -2696,11 +2701,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Pro 요금제의 모든 혜택을 한 달간 무료로 잠금 해제하세요! 이미 유료 Pro를 이용 중이면 구독이 끝난 뒤에 시작됩니다. 이미 획득했다면 200코인을 받습니다."
+        "descripcion": "Pro 요금제의 모든 혜택을 한 달간 무료로 잠금 해제하세요!"
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "대상! TikLiveTTS Pro를 12개월 동안 무료로 즐기세요. 이미 유료 Pro를 이용 중이면 구독이 끝난 뒤에 시작됩니다. 이미 획득했다면 200코인을 받습니다."
+        "descripcion": "대상! TikLiveTTS Pro를 12개월 동안 무료로 즐기세요."
       },
       "abrir": "열기",
       "coste": "1회",
@@ -2731,18 +2736,18 @@
       },
       "wallpaper": {
         "nombre": "독점 배경화면",
-        "descripcion": "나만을 위한 Winter Season 배경화면입니다. 다운로드 폴더에 저장됩니다. 이미 보유 중이라면 50코인을 받습니다.",
+        "descripcion": "나만을 위한 Winter Season 배경화면입니다. 다운로드 폴더에 저장됩니다.",
         "guardando": "다운로드 폴더에 저장하는 중…",
         "guardado": "다운로드 폴더에 {archivo} 파일로 저장했습니다. 폴더를 열어 드렸어요.",
         "error": "배경화면을 다운로드에 저장하지 못했습니다. 다시 돌리거나 Discord로 알려 주세요."
       },
       "sinAds": {
         "nombre": "1개월 광고 없음",
-        "descripcion": "한 달 동안 광고 없이 TikLiveTTS를 즐기세요. 이미 획득했다면 200코인을 받습니다."
+        "descripcion": "한 달 동안 광고 없이 TikLiveTTS를 즐기세요."
       },
       "overlay": {
         "nombre": "Winter Season 오버레이",
-        "descripcion": "방송에 쓸 수 있는 시즌 한정 오버레이입니다. 이미 보유 중이라면 200코인을 받습니다."
+        "descripcion": "방송에 쓸 수 있는 시즌 한정 오버레이입니다."
       }
     },
     "aviso": {
@@ -2756,7 +2761,9 @@
       "eventoCerradoTitulo": "이벤트가 종료되었습니다",
       "eventoCerradoTexto": "Winter Season이 종료되어 스핀과 구매를 할 수 없습니다. 열지 않은 볼은 그대로 남아 있습니다.",
       "errorCuentaTitulo": "계정에 연결할 수 없습니다",
-      "errorCuentaTexto": "몇 초 후에 다시 시도하세요. 이미 처리된 작업이라면 중복 결제되지 않습니다."
+      "errorCuentaTexto": "몇 초 후에 다시 시도하세요. 이미 처리된 작업이라면 중복 결제되지 않습니다.",
+      "noDisponibleTitulo": "아직 사용할 수 없음",
+      "noDisponibleTexto": "코인 구매는 아직 활성화되지 않았습니다. Pass 미션으로 코인을 모으세요."
     },
     "tienda": {
       "anterior": "이전 카테고리",

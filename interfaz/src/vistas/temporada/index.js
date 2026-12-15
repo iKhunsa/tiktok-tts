@@ -11,7 +11,7 @@ import { crearPanelInicio } from './paneles/inicio.js';
 import { crearPanelLuckyDrop } from './paneles/lucky-drop.js';
 import { crearPanelPase } from './paneles/pase.js';
 import { crearPanelTienda } from './paneles/tienda.js';
-import { crearSaldo } from './saldo.js';
+import { cargarSaldo, crearSaldo } from './saldo.js';
 import { identificarCuenta } from './identificar-cuenta.js';
 import { abrirBancoMonedas, bancoAbierto, cerrarBancoMonedas } from './banco-monedas.js';
 
@@ -56,6 +56,8 @@ function montar() {
   saldo = crearSaldo();
   saldo.addEventListener('click', abrirBancoMonedas); // todo el recuadro; el "+" es su control de teclado
   $('.temporada-barra').after(saldo);
+  cargarSaldo();
+  window.addEventListener('focus', cargarSaldo); // el saldo cambia desde otra ventana (misiones, compras): al volver se relee
   crearNieve($('.temporada-fondo'));
   aplicarTraducciones(document);
   pintar();

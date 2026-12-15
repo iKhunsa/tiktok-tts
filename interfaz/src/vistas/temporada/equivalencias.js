@@ -6,17 +6,19 @@ export const ID_PREMIO = {
   mystery_ball: 'mysteryBall', pro_monthly: 'proUnlock', pro_yearly: 'ultimatePro',
 };
 const ID_MISTERIOSO = { meme: 'meme', wallpaper: 'wallpaper', no_ads: 'sinAds', overlay: 'overlay' };
-// Overlays del Shop: id del servidor -> paquete .epik que viaja con la app.
-export const EPIK_DE_PRODUCTO = {
-  winter_chat: 'tiklivetts-jengibre-chat',
-  winter_music: 'tiklivetts-jengibre-musica',
-  winter_goals: 'tiklivetts-arbol-ranking',
-  winter_alerts: 'tiklivetts-jengibre-alerta',
+// Overlays de la temporada: id del servidor -> paquete .epik que viaja con la app, donde se ve su muestra en vivo
+// (`overlay`), su texto (`temporada.tienda.jengibre.<clave>`) y la miniatura que trae el propio paquete (`arte`).
+export const OVERLAYS_TEMPORADA = {
+  winter_alerts: { epik: 'tiklivetts-jengibre-alerta', overlay: 'alertas', clave: 'globo', arte: 'assets/globo.webp' },
+  winter_goals: { epik: 'tiklivetts-arbol-ranking', overlay: 'likes', clave: 'arbol', arte: 'preview.webp' },
+  winter_chat: { epik: 'tiklivetts-jengibre-chat', overlay: 'chat', clave: 'chat', arte: 'preview.webp' },
+  winter_music: { epik: 'tiklivetts-jengibre-musica', overlay: 'musica', clave: 'casete', arte: 'preview.webp' },
 };
+export const EPIK_DE_PRODUCTO = Object.fromEntries(Object.entries(OVERLAYS_TEMPORADA).map(([id, { epik }]) => [id, epik]));
 
 /**
  * Convierte el resultado de abrir una Mystery Ball en lo que dibuja la apertura: el premio base mas su archivo (wallpaper,
- * meme) y, si ya lo tenia, las monedas que recibe en su lugar (`repetido`).
+ * meme), el overlay concreto si lo es y, si ya lo tenia, las monedas que recibe en su lugar (`repetido`).
  */
 export function armarGanador({ categoria, itemId, duplicado, compensacion }) {
   const base = PREMIOS_MISTERIOSOS.find(({ id }) => id === ID_MISTERIOSO[categoria]);
@@ -26,5 +28,6 @@ export function armarGanador({ categoria, itemId, duplicado, compensacion }) {
     return { ...base, archivo, media: `img/eventos/winter/wallpapers/${archivo}`, repetido };
   }
   if (categoria === 'meme') return { ...base, media: `img/eventos/winter/memes/${itemId}.mp4` };
+  if (categoria === 'overlay') return { ...base, overlay: OVERLAYS_TEMPORADA[itemId], repetido };
   return { ...base, repetido };
 }

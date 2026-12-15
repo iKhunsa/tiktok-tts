@@ -62,13 +62,15 @@ function crearReproductor(iframe) {
 
 /** Popup al estilo de la tienda de Discord: ficha a la izquierda, overlay en vivo a la derecha. */
 export function abrirVistaPrevia(producto, { claveAccion, clavePrecio, alAccionar, alIrAOverlay }) { // sin alIrAOverlay no hay atajo
+  // La tienda de temporada trae su propio nombre y miniatura (.epik); las skins de la app salen de su id.
+  const claveNombre = producto.claveNombre ?? `overlayCfg.skins.${producto.skin}`;
   const dialogo = document.createElement('dialog');
   dialogo.className = 'ovl-vista';
   dialogo.setAttribute('aria-labelledby', 'ovlVistaNombre');
   dialogo.innerHTML = `
     <div class="ovl-vista-ficha">
-      <div class="ovl-vista-arte">${arteSkin(producto.skin)}</div>
-      <h2 id="ovlVistaNombre" data-i18n="overlayCfg.skins.${producto.skin}"></h2>
+      <div class="ovl-vista-arte">${producto.arte ?? arteSkin(producto.skin)}</div>
+      <h2 id="ovlVistaNombre" data-i18n="${claveNombre}"></h2>
       <p class="ovl-vista-tipo" data-i18n="${producto.seccion}"></p>
       <p class="ovl-vista-precio" data-i18n="${clavePrecio}"></p>
       <div class="ovl-vista-botones">
@@ -82,7 +84,7 @@ export function abrirVistaPrevia(producto, { claveAccion, clavePrecio, alAcciona
     </div>`;
   aplicarTraducciones(dialogo);
   const iframe = dialogo.querySelector('iframe');
-  iframe.title = t(`overlayCfg.skins.${producto.skin}`);
+  iframe.title = t(claveNombre);
   const reproductor = producto.overlay === 'musica' ? crearReproductor(iframe) : null;
   if (reproductor) dialogo.querySelector('.ovl-vista-escena').append(reproductor);
 

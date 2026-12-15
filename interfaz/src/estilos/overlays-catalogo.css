@@ -16,7 +16,7 @@
 }
 .ovl-editor-unificado:hover { background: var(--brand-hover); }
 .ovl-editor-unificado:focus-visible { outline: 2px solid var(--text-muted); outline-offset: 2px; }
-.ovl-editor-unificado img { filter: brightness(0) invert(1); }
+.ovl-editor-unificado img:not(.epik-mini):not(.ovl-skin-epik) { filter: brightness(0) invert(1); } /* íconos en blanco; las miniaturas de skins .epik conservan sus colores */
 .ovl-controles { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
 .ovl-pestanas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface); }
 .ovl-pestana {
@@ -155,7 +155,7 @@
 }
 .ovl-plataforma { display: inline-flex; align-items: center; gap: 4px; }
 .ovl-plataforma img { width: 12px; height: 12px; }
-#ovlTarjetas .cfg-card img { filter: brightness(0) invert(1); }
+#ovlTarjetas .cfg-card img:not(.epik-mini):not(.ovl-skin-epik) { filter: brightness(0) invert(1); }
 #ovlTarjetas .ovl-plataforma img { filter: none; }
 
 /* Lista de overlays: filas planas con separador, sin contorno de tarjeta */

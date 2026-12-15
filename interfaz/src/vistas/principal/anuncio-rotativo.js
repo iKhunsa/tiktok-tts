@@ -1,4 +1,14 @@
 import { ruedaCarrusel } from '../../componentes/rueda-carrusel.js';
+import { temporadaForzada, temporadaVigente } from '../../componentes/temporada/catalogo.js';
+
+/** Con una temporada vigente que traiga banners propios, los pone en el slot (antes de iniciar la rotacion). */
+export function ponerBannersDeTemporada(slotId) {
+  const slot = document.getElementById(slotId);
+  const banners = temporadaVigente(new Date(), temporadaForzada())?.bannersChat;
+  if (!slot || !banners) return;
+  slot.dataset.ads = JSON.stringify(banners);
+  slot.querySelector('.ad-layer.is-active').src = banners[0];
+}
 
 /**
  * Rota los anuncios de un slot publicitario (precarga las imagenes,

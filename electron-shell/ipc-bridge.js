@@ -8,6 +8,7 @@ const { autenticarConTwitch } = require('./twitch-auth');
 const { autenticarConKick } = require('./kick-auth');
 const { conLogOAuth } = require('./log-oauth');
 const { verificarFollowTiktok } = require('./verificar-follow-tiktok');
+const { guardarWallpaper } = require('./guardar-wallpaper');
 
 const FORBIDDEN_SHORTCUTS = new Set(['Alt+F4', 'Ctrl+C', 'Cmd+C', 'Ctrl+V', 'Cmd+V', 'Ctrl+Alt+Del', 'Ctrl+Shift+Esc', 'Cmd+Shift+Esc']);
 const SPECIAL_PAUSE_SHORTCUTS = new Set(['MediaPlayPause', 'F8', 'F9', 'F10', 'F11', 'F12']);
@@ -74,6 +75,7 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
   ipcMain.handle('auth:kick', () => conLogOAuth(logger, 'kick', autenticarConKick));
 
   ipcMain.handle('temporada:follow-tiktok', () => verificarFollowTiktok(logger));
+  ipcMain.handle('temporada:guardar-wallpaper', (_event, nombre) => guardarWallpaper(nombre, logger));
 
   ipcMain.on('titlebar:dim', (_event, modo) => {
     const win = getMainWindow();

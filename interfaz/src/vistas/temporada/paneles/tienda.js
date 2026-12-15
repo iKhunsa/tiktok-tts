@@ -3,27 +3,23 @@ import { aplicarTraducciones } from '../../../nucleo/i18n/i18n.js';
 import { overlayComprado } from '../../../nucleo/estado/compras-overlays.js';
 import { ponerFondo } from '../poner-fondo.js';
 import { leerTienda } from '../api-cuenta.js';
-import { EPIK_DE_PRODUCTO } from '../equivalencias.js';
+import { EPIK_DE_PRODUCTO, OVERLAYS_TEMPORADA } from '../equivalencias.js';
 import { entregarOverlay } from '../entregar-overlay.js';
 import { verOverlay } from '../ver-overlay.js';
 import { nuevoPanel } from './nuevo-panel.js';
 
 // Coleccion de la temporada: archivos .epik que viajan con la app (epik/tienda-*.epik, ver features/epik/store.js).
 // `overlay` es donde se ve la muestra en vivo y `arte` la miniatura que trae el propio paquete.
-const producto = (id, overlay, clave, arte) => ({
-  skin: skinDeEpik(id),
-  productId: Object.keys(EPIK_DE_PRODUCTO).find((servidor) => EPIK_DE_PRODUCTO[servidor] === id),
+const producto = ([productId, { epik, overlay, clave, arte }]) => ({
+  skin: skinDeEpik(epik),
+  productId,
   overlay,
   claveNombre: `temporada.tienda.jengibre.${clave}`,
   seccion: 'temporada.tienda.jengibre.titulo',
-  arte: `<img src="/epik/${id}/${arte}" alt="">`,
+  arte: `<img src="/epik/${epik}/${arte}" alt="">`,
 });
-const PRODUCTOS = [
-  producto('tiklivetts-jengibre-alerta', 'alertas', 'globo', 'assets/globo.webp'),
-  producto('tiklivetts-arbol-ranking', 'likes', 'arbol', 'preview.webp'),
-  producto('tiklivetts-jengibre-chat', 'chat', 'chat', 'preview.webp'),
-  producto('tiklivetts-jengibre-musica', 'musica', 'casete', 'preview.webp'),
-];
+// En el orden de la tienda: alertas, ranking, chat, musica.
+const PRODUCTOS = Object.entries(OVERLAYS_TEMPORADA).map(producto);
 
 // Precio de cada overlay, tal como lo da el servidor (`precios`); hasta que llegue se muestra solo el nombre.
 const htmlEstado = (skin, precio) => {

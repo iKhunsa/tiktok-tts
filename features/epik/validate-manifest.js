@@ -27,6 +27,7 @@ const COLOR_VALIDO = /^#[0-9a-fA-F]{6}$/;
 const TIPOS = ['color', 'bool', 'numero', 'opcion', 'texto'];
 const MAX_CAMPOS = 40;
 const MAX_OPCIONES = 30;
+const MAX_OCULTAR = 80;
 
 class ManifestInvalido extends Error {}
 const falla = (motivo) => { throw new ManifestInvalido(motivo); };
@@ -98,6 +99,13 @@ function validarCampo(campo, indice) {
   return limpio;
 }
 
+/** Ajustes del overlay que no aplican a este diseno: el panel los oculta mientras esta en uso. */
+function validarOcultar(ocultar = []) {
+  const valida = Array.isArray(ocultar) && ocultar.length <= MAX_OCULTAR && ocultar.every((clave) => typeof clave === 'string' && CLAVE_VALIDA.test(clave));
+  if (!valida) falla(`ocultar: lista de hasta ${MAX_OCULTAR} claves de ajustes`);
+  return ocultar;
+}
+
 function validarMedida(medida) {
   const lado = (valor, nombre) => {
     if (!Number.isInteger(valor) || valor < 40 || valor > 3840) falla(`medida.${nombre} debe ser un entero entre 40 y 3840`);
@@ -140,6 +148,7 @@ function validarManifest(manifest, existe) {
     preview: preview || null,
     medida: validarMedida(manifest.medida),
     campos: limpios,
+    ocultar: validarOcultar(manifest.ocultar),
   };
 }
 

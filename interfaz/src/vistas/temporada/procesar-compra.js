@@ -1,7 +1,17 @@
-const ESPERA_MS = 900;
+import { simularCompraCoins } from './api-cuenta.js';
+import { avisarErrorCuenta } from './avisar-error-cuenta.js';
 
 /**
- * SOLO FRONTEND: da por pagado cualquier paquete tras una pausa y no cobra nada. Es el unico punto a cambiar cuando haya
- * pago real (misma firma: recibe el paquete y resuelve con true si se pago). Antes de publicar no puede quedar asi.
+ * Compra de un paquete del Coin Bank (misma firma de siempre: recibe el paquete y resuelve true si se pago). Hoy acredita en
+ * la cuenta SIN cobrar y solo si el servicio lo permite (desarrollo); en produccion explica que aun no esta disponible. Es
+ * el unico punto a cambiar cuando haya pago real por Polar (paso 4).
  */
-export const procesarCompra = () => new Promise((resolver) => setTimeout(() => resolver(true), ESPERA_MS));
+export async function procesarCompra({ monedas }) {
+  try {
+    await simularCompraCoins(monedas);
+    return true;
+  } catch (error) {
+    avisarErrorCuenta(error);
+    return false;
+  }
+}

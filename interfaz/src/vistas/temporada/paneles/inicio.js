@@ -8,7 +8,8 @@ export function crearPanelInicio(temporada, { irASiguiente }) {
   panel.innerHTML = `<img class="temporada-escena" src="${temporada.escena}" alt="">
     <div class="temporada-contenido">${htmlHero(temporada.id)}
       <button type="button" class="temporada-cta" data-siguiente data-i18n="temporada.${temporada.id}.descubre"></button>
-    </div>`;
+    </div>
+    <p class="temporada-pie"><span class="temporada-pie-icono" aria-hidden="true"></span><span data-i18n-html="temporada.${temporada.id}.pie"></span></p>`;
   crearNieve(panel); // la ilustracion tapa la nieve del fondo
   panel.querySelector('[data-siguiente]').addEventListener('click', irASiguiente);
   return panel;

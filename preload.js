@@ -40,6 +40,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   authTwitch: () => ipcRenderer.invoke('auth:twitch'),
   authKick: () => ipcRenderer.invoke('auth:kick'),
   verificarFollowTiktok: () => ipcRenderer.invoke('temporada:follow-tiktok'),
+  guardarWallpaper: (nombre) => ipcRenderer.invoke('temporada:guardar-wallpaper', nombre),
   trackEvent: (name, payload) => {
     if (!TRACKABLE_EVENTS.has(name)) return;
     // Solo se reenvía payload cuando es un string corto (idioma, origen, vista...).

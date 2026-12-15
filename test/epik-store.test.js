@@ -142,3 +142,14 @@ test('las etiquetas de los campos aceptan traducciones por idioma', () => {
   assert.deepEqual(epik.campos[0].etiqueta, { es: 'Nieve', en: 'Snow' });
   assert.throws(() => store.importar(paquete({ campos: [{ ...campos[0], etiqueta: { espanol: 'x' } }] })), (error) => error.status === 400);
 });
+
+test('la tienda de temporada: se ve sin instalar y al comprar se instala y no se elimina', () => {
+  const id = 'tiklivetts-jengibre-alerta';
+  assert.match(String(store.archivoDeTienda(id, 'manifest.json')), /"alerta"/);
+  assert.equal(store.archivoDeTienda('mi-diseno', 'index.html'), null);
+  for (const comprable of [id, 'tiklivetts-arbol-ranking', 'tiklivetts-jengibre-chat', 'tiklivetts-jengibre-musica']) {
+    assert.equal(store.instalarDeTienda(comprable).epik.id, comprable);
+  }
+  assert.throws(() => store.eliminar(id), (error) => error.status === 403);
+  assert.throws(() => store.instalarDeTienda('mi-diseno'), (error) => error.status === 404);
+});

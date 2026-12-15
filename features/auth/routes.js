@@ -1,6 +1,7 @@
 'use strict';
 
 const estado = require('./estado-sesion');
+const { propagarError } = require('./propagar-error');
 const { removeAccountData } = require('../../core/account-data-path');
 
 // Las rutas de cuentas de la app. Son proxies finos a servicio-cuentas (via
@@ -10,19 +11,6 @@ const { removeAccountData } = require('../../core/account-data-path');
 // login/google/logout van bajo /api/auth/*; todo lo de account.js (perfil,
 // identidades, vincular Google, borrar cuenta) cuelga de /api/account*, sin
 // /auth — asi estaba /api/account desde antes de esta feature.
-
-function propagarError(res, r, logger) {
-  if (r.status === 0 || !r.body) {
-    logger.log('warn', 'auth', 'auth/routes.js#propagarError', 'auth.servicio.error',
-      'servicio-cuentas no disponible', {
-        status: r.status,
-        causa: r.error && ((r.error.cause && r.error.cause.code) || r.error.message),
-      });
-    return res.status(502).json({ error: 'Servicio de cuentas no disponible', errorKey: 'errors.serviceUnavailable' });
-  }
-  const b = r.body;
-  return res.status(r.status).json({ error: b.error || 'Error', errorKey: b.errorKey || 'errors.generic' });
-}
 
 // Rastro de vincular/desvincular Twitch o Kick. Nunca se loguea el body (trae
 // el code/codeVerifier del OAuth). `accion` = 'vincular' | 'desvincular'.

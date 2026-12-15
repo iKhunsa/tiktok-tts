@@ -1,4 +1,4 @@
-import { aplicarTraducciones } from '../../nucleo/i18n/i18n.js';
+import { aplicarTraducciones, t } from '../../nucleo/i18n/i18n.js';
 import { sinMovimiento } from './sin-movimiento.js';
 
 const SELLO = [{ opacity: 0, transform: 'scale(0.85) rotate(-6deg)' }, { opacity: 1, transform: 'none' }];
@@ -40,8 +40,8 @@ export function crearTarjetaPremio({ precio } = {}) {
   const texto = elemento.querySelector('.ruleta-tarjeta-texto');
   let accion = 'girar';
 
-  /** Sin `icono` la tarjeta queda solo con el texto y el boton. */
-  function mostrar({ clave, icono }) {
+  /** Sin `icono` la tarjeta queda solo con el texto y el boton. `textos` ({nombre, descripcion}) pisa los de `clave`. */
+  function mostrar({ clave, icono, nota, textos }) {
     tarjeta.classList.toggle('sin-sello', !icono);
     if (icono) {
       sello.src = icono;
@@ -50,6 +50,11 @@ export function crearTarjetaPremio({ precio } = {}) {
     nombre.dataset.i18n = `${clave}.nombre`;
     descripcion.dataset.i18n = `${clave}.descripcion`;
     aplicarTraducciones(elemento);
+    if (textos) { // textos ya armados (con variables) en vez de claves
+      nombre.textContent = textos.nombre;
+      descripcion.textContent = textos.descripcion;
+    }
+    if (nota) descripcion.textContent += ` ${t(nota)}`; // aviso extra bajo la descripcion (ej. el Pro que empieza al terminar tu plan)
     animarRelevo(sello.parentElement, texto);
   }
   function ocupar(ocupada) {
@@ -58,10 +63,18 @@ export function crearTarjetaPremio({ precio } = {}) {
     coste.hidden = !precio || accion !== 'girar';
     aplicarTraducciones(elemento);
   }
+  /** El giro vale `nuevo` monedas, o es gratis (el primero de cada cuenta). */
+  function fijarGiro({ precio: nuevo, gratis }) {
+    precio = nuevo;
+    coste.innerHTML = gratis
+      ? '<span data-i18n="temporada.luckyDrop.gratis"></span>'
+      : `<span data-i18n="temporada.luckyDrop.coste"></span><span class="temporada-moneda" aria-hidden="true"></span>${nuevo}`;
+    aplicarTraducciones(coste);
+  }
   /** Cambia lo que hace el boton: 'girar' la ruleta o 'abrir' lo que acaba de salir. */
   function pedir(nueva) {
     accion = nueva;
     ocupar(false);
   }
-  return { elemento, boton, mostrar, ocupar, pedir, accion: () => accion };
+  return { elemento, boton, mostrar, ocupar, pedir, fijarGiro, accion: () => accion };
 }

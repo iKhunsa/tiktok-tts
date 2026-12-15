@@ -45,4 +45,4 @@ function resolveCollision(fullPath) {
   return candidate;
 }
 
-module.exports = { attachDownloadHandling };
+module.exports = { attachDownloadHandling, resolveCollision };
