@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, globalShortcut } = require('electron');
+const { app, globalShortcut, shell } = require('electron');
 const path = require('path');
 
 app.setName('TikLiveTTS');
@@ -222,6 +222,7 @@ app.whenReady().then(() => {
     tray = createTray({ iconPath: ICON_PATH, logger, ...trayCallbacks() });
 
     if (app.isPackaged) {
+      require('./electron-shell/reparar-accesos').repararAccesos({ app, shell, logger });
       setupAutoUpdater({
         app,
         bus,
