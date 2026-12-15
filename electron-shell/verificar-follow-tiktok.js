@@ -1,60 +1,86 @@
-'use strict';
-
 const { BrowserWindow, session } = require('electron');
 const { tiktokSessionPartition } = require('../features/canales/tiktok/tiktok-session-partition');
+const { PERFIL_RUTA, esPerfilDelCanal, loSigue, esFollowExitoso } = require('../features/temporada/follow-tiktok');
 
-const PERFIL = 'https://www.tiktok.com/@tiklivetts';
-const INTERVALO_MS = 3000;
+const PERFIL = `https://www.tiktok.com${PERFIL_RUTA}`;
+const INTERVALO_MS = 2000;
+const ESPERA_MAXIMA_MS = 10 * 60 * 1000;
+const LECTURAS_SIN_DATO_PARA_ACEPTAR = 2;
+const URLS_FOLLOW = ['*://*.tiktok.com/api/commit/follow/user/*'];
 
-// `relation` viene en los datos de la propia pagina (0 = no lo sigue), asi no depende del idioma del boton.
-// `alCargar` es lo que trajo la pagina; `ahora` la vuelve a pedir para ver un follow hecho sin recargar.
-// `boton` solo se registra: es el diagnostico mientras se confirma el comportamiento con una cuenta real.
-const LEER_PERFIL = `(async () => {
-  const relacion = (doc) => {
-    const datos = doc.getElementById('__UNIVERSAL_DATA_FOR_REHYDRATION__');
-    return datos ? JSON.parse(datos.textContent).__DEFAULT_SCOPE__['webapp.user-detail']?.userInfo?.user?.relation ?? null : null;
-  };
-  const html = await fetch(location.pathname, { credentials: 'include' }).then((r) => r.text());
+// `boton` solo se registra: diagnostico mientras se confirma el comportamiento con cuentas reales.
+const LEER_PERFIL = `(() => {
+  const datos = document.getElementById('__UNIVERSAL_DATA_FOR_REHYDRATION__');
+  const usuario = datos ? JSON.parse(datos.textContent).__DEFAULT_SCOPE__['webapp.user-detail']?.userInfo?.user : null;
   const boton = document.querySelector('[data-e2e="follow-button"]');
   return {
     ruta: location.pathname,
-    alCargar: relacion(document),
-    ahora: relacion(new DOMParser().parseFromString(html, 'text/html')),
+    userId: usuario?.id ?? null,
+    relacion: usuario?.relation ?? null,
     boton: boton && { texto: boton.innerText, etiqueta: boton.getAttribute('aria-label') },
   };
 })()`;
 
-const loSigue = (lectura) => lectura?.ruta === '/@tiklivetts' && (lectura.alCargar > 0 || lectura.ahora > 0);
-
-/** Abre el perfil y resuelve true en cuanto la cuenta lo sigue, o false si se cierra la ventana antes. */
-function esperarFollow(partition, logger) {
+function abrirVentanaPerfil(partition) {
   const win = new BrowserWindow({
     width: 1000, height: 760, title: 'TikTok', autoHideMenuBar: true,
     webPreferences: { session: session.fromPartition(partition) },
   });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.loadURL(PERFIL).catch(() => { /* la ventana queda abierta: se puede recargar o cerrar */ });
+  return win;
+}
+
+/**
+ * Abre el perfil y resuelve true en cuanto la cuenta lo sigue, o false si se cierra la ventana (o se agota la espera).
+ * Dos señales: al abrir, si ya lo seguia (`relacion`); y la llamada de red que ejecuta el follow, que se confirma
+ * recargando la pagina para leer la relacion real. Si tras recargar TikTok no entrega el dato, vale la llamada de red.
+ */
+function esperarFollow(partition, logger) {
+  const win = abrirVentanaPerfil(partition);
+  const sesionTiktok = win.webContents.session;
 
   return new Promise((resolve) => {
     let ultima = '';
-    const timer = setInterval(async () => {
+    let userId = null;
+    let lecturasTrasFollow = null; // null = aun no se vio el follow por red
+    let terminado = false;
+
+    const terminar = (resultado) => {
+      if (terminado) return;
+      terminado = true;
+      clearInterval(timer);
+      clearTimeout(limite);
+      sesionTiktok.webRequest.onCompleted(null);
+      if (!win.isDestroyed()) win.destroy();
+      resolve(resultado);
+    };
+
+    sesionTiktok.webRequest.onCompleted({ urls: URLS_FOLLOW }, (detalles) => {
+      logger.log('info', 'temporada', 'verificar-follow-tiktok.js', 'temporada.follow.red', `Follow por red: ${detalles.statusCode}`, { url: detalles.url, statusCode: detalles.statusCode });
+      if (lecturasTrasFollow !== null || !esFollowExitoso(detalles, userId)) return;
+      lecturasTrasFollow = 0;
+      if (!win.isDestroyed()) win.webContents.reload();
+    });
+
+    const revisar = async () => {
       // Mientras navega no hay pagina que leer: se reintenta en el siguiente turno.
       const lectura = await win.webContents.executeJavaScript(LEER_PERFIL).catch(() => null);
-      if (!lectura || win.isDestroyed()) return;
+      if (terminado || !lectura || win.isDestroyed()) return;
+      if (esPerfilDelCanal(lectura)) userId = lectura.userId ?? userId;
       const texto = JSON.stringify(lectura);
       if (texto !== ultima) {
         ultima = texto;
         logger.log('info', 'temporada', 'verificar-follow-tiktok.js', 'temporada.follow.lectura', `Perfil TikTok: ${texto}`, lectura);
       }
-      if (loSigue(lectura)) {
-        resolve(true);
-        win.destroy();
-      }
-    }, INTERVALO_MS);
-    win.on('closed', () => {
-      clearInterval(timer);
-      resolve(false);
-    });
+      if (lecturasTrasFollow !== null && esPerfilDelCanal(lectura)) lecturasTrasFollow += 1;
+      const sinDato = lecturasTrasFollow >= LECTURAS_SIN_DATO_PARA_ACEPTAR && lectura.relacion === null;
+      if (loSigue(lectura) || sinDato) terminar(true);
+    };
+
+    const timer = setInterval(revisar, INTERVALO_MS);
+    const limite = setTimeout(() => terminar(false), ESPERA_MAXIMA_MS);
+    win.on('closed', () => terminar(false));
   });
 }
 

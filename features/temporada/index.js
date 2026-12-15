@@ -15,10 +15,8 @@ const { crearSesionDeStream } = require('./stream-session');
  * reporta via el contrato de /auth (temporadaContract), que es no-op sin
  * sesion/servicio configurado.
  *
- * M01 (TikTok): ventana+chequeo de DOM real (ver check-follow.js), a
- * diferencia de M02/M03 -- el selector del boton de "Siguiendo" todavia no
- * se probo contra una cuenta real, es la primera vez que existe algo para
- * probar.
+ * M01 (TikTok): ventana de Electron con la sesion de TikTok del streamer; confirma el follow (llamada de red + relacion
+ * del perfil), tambien el de quien no seguia aun -- ver electron-shell/verificar-follow-tiktok.js y follow-tiktok.js.
  * M02/M03 (YouTube, Discord) SI estan, pero por decision de producto
  * (simpleza, sin verificacion real) se marcan completas con el solo clic del
  * boton -- ver MISIONES_POR_CLIC abajo. No hay chequeo de que el streamer

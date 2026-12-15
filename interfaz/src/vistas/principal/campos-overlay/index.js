@@ -13,6 +13,7 @@ import { alPulsarRestablecerGrupo } from './restablecer-grupo.js';
 import { leerValorDeEntrada } from './leer-valor.js';
 import { textoValor } from './etiquetas.js';
 import { montarSeccionEpik } from '../epik/seccion.js';
+import { avisarSkinUsada } from './avisar-skin-usada.js';
 
 const OVERLAYS_CON_ESQUEMA = Object.keys(ESQUEMAS);
 
@@ -25,6 +26,7 @@ function guardarCambio(overlay, clave, valor) {
     return;
   }
   fijarValorOverlay(overlay, clave, valor);
+  if (clave === 'skin') avisarSkinUsada(valor);
   // Elegir una skin con presets pone lo que esa skin muestra por defecto; luego el usuario lo cambia a mano.
   const presets = clave === 'skin' && campoDe(overlay, 'skin')?.presets;
   if (presets) for (const [campo, ajuste] of Object.entries(presets[valor] ?? presets.base)) fijarValorOverlay(overlay, campo, ajuste);
@@ -100,11 +102,6 @@ export function aplicarSkin(skin) {
     guardarCambio(overlay, 'skin', skin);
     sincronizarCamposOverlay(overlay);
   });
-  // Señal para la mision "Skin Hunter" de Winter Season (M06, overlays
-  // distintos usados) -- best-effort, nunca bloquea la UI si falla.
-  fetch('/api/temporada/overlay-usado', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ skin }),
-  }).catch(() => {});
 }
 
 export function renderizarCamposOverlay(overlay) {
