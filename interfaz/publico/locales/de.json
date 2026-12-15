@@ -2597,12 +2597,23 @@
     },
     "winter": {
       "nombre": "Winter Season",
+      "gratis": "Erste Drehung gratis",
+      "repetido": {
+        "nombre": "Das hattest du schon!",
+        "descripcion": "Hier sind 200 Münzen, damit du weiterdrehen kannst."
+      },
       "abrir": "Winter Season öffnen",
       "titulo1": "Winter Season",
-      "titulo2": "ist bei TikLiveTTS angekommen!",
       "descubre": "Mehr entdecken",
-      "descripcion": "Der Winter bringt jede Menge Belohnungen! Entdecke unseren Lucky Drop für besondere Preise, erfülle Missionen im Saisonpass vom <strong>1. bis 30. Dezember</strong> und stöbere im exklusiven Shop mit einzigartigen Overlays, die nie wieder verfügbar sein werden.",
-      "guia": "Wenn du zur Winter Season zurückkehren willst, nutze diese Schaltfläche: Lucky Drop, Pass und Shop warten hier auf dich."
+      "descripcion": "Der Winter ist voller Belohnungen! Entdecke unseren Lucky Drop für besondere Preise und erfülle Missionen im Saison-Pass.",
+      "guia": "Wenn du zur Winter Season zurückkehren willst, nutze diese Schaltfläche: Lucky Drop, Pass und Shop warten hier auf dich.",
+      "invitacion": {
+        "titulo": "Die Magie beginnt gleich!",
+        "descripcion": "Erfülle Missionen, schalte Belohnungen frei und lass jeden Stream zählen.",
+        "cta": "SAISON-PASS ENTDECKEN"
+      },
+      "titulo2": "ist bei TikLiveTTS angekommen!",
+      "pie": "Bis zum <span class=\"temporada-pie-fecha\">15. Januar</span> kannst du den exklusiven Shop mit einzigartigen Overlays und Objekten erkunden, die nie wieder verfügbar sein werden."
     },
     "saldo": {
       "titulo": "Münzen",
@@ -2654,7 +2665,9 @@
       "verificando": "Wird geprüft…",
       "completada": "Erledigt",
       "total": "Verdiene bis zu {total} Münzen",
-      "llevas": "Du hast {ganadas} von {total}"
+      "llevas": "Du hast {ganadas} von {total}",
+      "aunNoTitulo": "Noch nicht",
+      "aunNoTexto": "Du bist bei {porcentaje} % dieser Mission. Streame weiter und versuche es erneut."
     },
     "luckyDrop": {
       "girar": "Drehen",
@@ -2665,9 +2678,17 @@
       },
       "premios": "Preise",
       "alternar": "Preise ein- oder ausblenden",
-      "coins": {
-        "nombre": "Coins",
-        "descripcion": "Sammle Coins, um exklusive Belohnungen in TikLiveTTS freizuschalten."
+      "coinDrop": {
+        "nombre": "Coin Drop",
+        "descripcion": "Ein Regen aus 50 Münzen für dein Guthaben."
+      },
+      "coinBoost": {
+        "nombre": "Coin Boost",
+        "descripcion": "100 Extra-Münzen zum Weiterdrehen."
+      },
+      "coinJackpot": {
+        "nombre": "Coin Jackpot",
+        "descripcion": "Die große Truhe! 200 Münzen auf einmal."
       },
       "mysteryBall": {
         "nombre": "Mystery Ball",
@@ -2675,11 +2696,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Schalte alle Vorteile des Pro-Plans frei, einen Monat kostenlos!"
+        "descripcion": "Schalte alle Vorteile des Pro-Plans frei, einen Monat kostenlos! Wenn du Pro schon bezahlst, beginnt es nach Ablauf deines Abos. Wenn du es schon gewonnen hast, erhältst du 200 Münzen."
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "Der Hauptgewinn! Genieße 12 Monate TikLiveTTS Pro, ohne etwas zu bezahlen."
+        "descripcion": "Der Hauptgewinn! Genieße 12 Monate TikLiveTTS Pro, ohne etwas zu bezahlen. Wenn du Pro schon bezahlst, beginnt es nach Ablauf deines Abos. Wenn du es schon gewonnen hast, erhältst du 200 Münzen."
       },
       "abrir": "Öffnen",
       "coste": "Pro Drehung",
@@ -2697,6 +2718,7 @@
     },
     "mysteryBall": {
       "titulo": "Mystery Ball",
+      "repetido": "Das hattest du schon: Hier sind {monedas} Münzen.",
       "continuar": "Weiter",
       "rareza": {
         "comun": "Gewöhnlich",
@@ -2709,15 +2731,18 @@
       },
       "wallpaper": {
         "nombre": "Exklusives Wallpaper",
-        "descripcion": "Ein Winter-Season-Hintergrundbild nur für dich."
+        "descripcion": "Ein Winter-Season-Hintergrundbild nur für dich. Es wird in deinem Download-Ordner gespeichert. Wenn du es schon hast, erhältst du 50 Münzen.",
+        "guardando": "Wird in deinem Download-Ordner gespeichert…",
+        "guardado": "In deinem Download-Ordner als {archivo} gespeichert. Wir haben den Ordner für dich geöffnet.",
+        "error": "Das Hintergrundbild konnte nicht in Downloads gespeichert werden. Dreh erneut oder schreib uns auf Discord."
       },
       "sinAds": {
         "nombre": "1 Monat werbefrei",
-        "descripcion": "Nutze TikLiveTTS einen Monat lang ohne Werbung."
+        "descripcion": "Nutze TikLiveTTS einen Monat lang ohne Werbung. Wenn du es schon gewonnen hast, erhältst du 200 Münzen."
       },
       "overlay": {
         "nombre": "Winter-Season-Overlay",
-        "descripcion": "Ein exklusives Saison-Overlay für deinen Stream."
+        "descripcion": "Ein exklusives Saison-Overlay für deinen Stream. Wenn du es schon hast, erhältst du 200 Münzen."
       }
     },
     "aviso": {
@@ -2725,7 +2750,13 @@
       "sinMonedasTexto": "Jede Drehung kostet {precio} Münzen und du hast {saldo}. Verdiene sie mit Pass-Missionen oder hol sie dir in der Coin Bank.",
       "conseguir": "Münzen holen",
       "verMisiones": "Missionen ansehen",
-      "sinMonedasOverlay": "Dieses Overlay kostet {precio} Münzen und du hast {saldo}. Verdiene sie mit Pass-Missionen oder hol sie dir in der Coin Bank."
+      "sinMonedasOverlay": "Dieses Overlay kostet {precio} Münzen und du hast {saldo}. Verdiene sie mit Pass-Missionen oder hol sie dir in der Coin Bank.",
+      "sinSesionTitulo": "Melde dich an, um zu spielen",
+      "sinSesionTexto": "Deine Münzen und Preise werden in deinem Konto gespeichert. Melde dich im Hauptfenster an und versuche es erneut.",
+      "eventoCerradoTitulo": "Das Event ist beendet",
+      "eventoCerradoTexto": "Winter Season ist nicht mehr aktiv, daher sind Drehungen und Käufe geschlossen. Deine ungeöffneten Kugeln warten weiter auf dich.",
+      "errorCuentaTitulo": "Dein Konto ist nicht erreichbar",
+      "errorCuentaTexto": "Versuche es in ein paar Sekunden erneut. Wurde die Aktion schon verarbeitet, wird sie nicht doppelt abgebucht."
     },
     "tienda": {
       "anterior": "Vorherige Kategorie",
@@ -2735,7 +2766,16 @@
       "compradoTitulo": "Overlay freigeschaltet!",
       "compradoTexto": "{skin} ist jetzt in deinen Favoriten für {categoria}. Du findest es unter Overlays bei „Skin ändern“.",
       "listo": "Verstanden",
-      "agregado": "{skin} wurde zu deinen Lieblings-Skins hinzugefügt"
+      "agregado": "{skin} wurde zu deinen Lieblings-Skins hinzugefügt",
+      "jengibre": {
+        "titulo": "Lebkuchen-Kollektion",
+        "globo": "Schneekugel",
+        "arbol": "Lichterbaum",
+        "chat": "Lebkuchen-Chat",
+        "casete": "Lebkuchen-Kassette"
+      },
+      "errorTitulo": "Kauf fehlgeschlagen",
+      "errorTexto": "Das Overlay konnte nicht installiert werden. Es wurden keine Münzen ausgegeben."
     }
   },
   "filtrosIdioma": {

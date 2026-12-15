@@ -2597,12 +2597,23 @@
     },
     "winter": {
       "nombre": "Winter Season",
+      "gratis": "첫 스핀 무료",
+      "repetido": {
+        "nombre": "이미 가지고 계시네요!",
+        "descripcion": "계속 돌릴 수 있도록 200코인을 드립니다."
+      },
       "abrir": "Winter Season 열기",
       "titulo1": "Winter Season",
-      "titulo2": "이(가) TikLiveTTS에 찾아왔어요!",
       "descubre": "자세히 보기",
-      "descripcion": "겨울에는 보상이 가득해요! Lucky Drop으로 특별한 상품을 받고, <strong>12월 1일~30일</strong> 시즌 패스에서 미션을 완료하고, 다시는 만날 수 없는 한정 오버레이가 있는 전용 상점을 둘러보세요.",
-      "guia": "Winter Season으로 돌아오고 싶을 때는 이 버튼을 누르세요. Lucky Drop, Pass, Shop이 여기에서 기다립니다."
+      "descripcion": "겨울에는 보상이 가득합니다! Lucky Drop으로 특별한 상품을 받고 시즌 패스에서 미션을 완료하세요.",
+      "guia": "Winter Season으로 돌아오고 싶을 때는 이 버튼을 누르세요. Lucky Drop, Pass, Shop이 여기에서 기다립니다.",
+      "invitacion": {
+        "titulo": "마법이 곧 시작됩니다!",
+        "descripcion": "미션을 완료하고 보상을 해제해 모든 방송을 특별하게 만들어 보세요.",
+        "cta": "시즌 패스 둘러보기"
+      },
+      "titulo2": "이(가) TikLiveTTS에 찾아왔어요!",
+      "pie": "<span class=\"temporada-pie-fecha\">1월 15일</span>까지 다시는 만날 수 없는 특별한 오버레이와 아이템이 있는 전용 상점을 둘러보세요."
     },
     "saldo": {
       "titulo": "코인",
@@ -2654,7 +2665,9 @@
       "verificando": "확인 중…",
       "completada": "완료",
       "total": "최대 {total} 코인 획득",
-      "llevas": "획득 {ganadas} / {total}"
+      "llevas": "획득 {ganadas} / {total}",
+      "aunNoTitulo": "아직이에요",
+      "aunNoTexto": "이 미션을 {porcentaje}% 달성했습니다. 계속 방송하고 다시 시도하세요."
     },
     "luckyDrop": {
       "girar": "돌리기",
@@ -2665,9 +2678,17 @@
       },
       "premios": "상품",
       "alternar": "상품 표시/숨기기",
-      "coins": {
-        "nombre": "Coins",
-        "descripcion": "코인을 모아 TikLiveTTS의 전용 보상을 잠금 해제하세요."
+      "coinDrop": {
+        "nombre": "Coin Drop",
+        "descripcion": "잔액에 50코인이 쏟아집니다."
+      },
+      "coinBoost": {
+        "nombre": "Coin Boost",
+        "descripcion": "계속 돌릴 수 있도록 추가 100코인."
+      },
+      "coinJackpot": {
+        "nombre": "Coin Jackpot",
+        "descripcion": "큰 보물상자! 한 번에 200코인."
       },
       "mysteryBall": {
         "nombre": "Mystery Ball",
@@ -2675,11 +2696,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Pro 요금제의 모든 혜택을 한 달간 무료로 잠금 해제하세요!"
+        "descripcion": "Pro 요금제의 모든 혜택을 한 달간 무료로 잠금 해제하세요! 이미 유료 Pro를 이용 중이면 구독이 끝난 뒤에 시작됩니다. 이미 획득했다면 200코인을 받습니다."
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "대상! TikLiveTTS Pro를 12개월 동안 무료로 즐기세요."
+        "descripcion": "대상! TikLiveTTS Pro를 12개월 동안 무료로 즐기세요. 이미 유료 Pro를 이용 중이면 구독이 끝난 뒤에 시작됩니다. 이미 획득했다면 200코인을 받습니다."
       },
       "abrir": "열기",
       "coste": "1회",
@@ -2697,6 +2718,7 @@
     },
     "mysteryBall": {
       "titulo": "Mystery Ball",
+      "repetido": "이미 가지고 있어서 {monedas}코인을 드립니다.",
       "continuar": "계속",
       "rareza": {
         "comun": "일반",
@@ -2709,15 +2731,18 @@
       },
       "wallpaper": {
         "nombre": "독점 배경화면",
-        "descripcion": "당신만을 위한 Winter Season 배경화면입니다."
+        "descripcion": "나만을 위한 Winter Season 배경화면입니다. 다운로드 폴더에 저장됩니다. 이미 보유 중이라면 50코인을 받습니다.",
+        "guardando": "다운로드 폴더에 저장하는 중…",
+        "guardado": "다운로드 폴더에 {archivo} 파일로 저장했습니다. 폴더를 열어 드렸어요.",
+        "error": "배경화면을 다운로드에 저장하지 못했습니다. 다시 돌리거나 Discord로 알려 주세요."
       },
       "sinAds": {
         "nombre": "1개월 광고 없음",
-        "descripcion": "한 달 동안 광고 없이 TikLiveTTS를 즐기세요."
+        "descripcion": "한 달 동안 광고 없이 TikLiveTTS를 즐기세요. 이미 획득했다면 200코인을 받습니다."
       },
       "overlay": {
         "nombre": "Winter Season 오버레이",
-        "descripcion": "방송에 쓸 수 있는 시즌 한정 오버레이입니다."
+        "descripcion": "방송에 쓸 수 있는 시즌 한정 오버레이입니다. 이미 보유 중이라면 200코인을 받습니다."
       }
     },
     "aviso": {
@@ -2725,7 +2750,13 @@
       "sinMonedasTexto": "한 번 돌리는 데 {precio} 코인이 필요하며 현재 {saldo} 코인이 있습니다. Pass 미션으로 모으거나 Coin Bank에서 받으세요.",
       "conseguir": "코인 받기",
       "verMisiones": "미션 보기",
-      "sinMonedasOverlay": "이 오버레이는 {precio} 코인이 필요하며 현재 {saldo} 코인이 있습니다. Pass 미션으로 모으거나 Coin Bank에서 받으세요."
+      "sinMonedasOverlay": "이 오버레이는 {precio} 코인이 필요하며 현재 {saldo} 코인이 있습니다. Pass 미션으로 모으거나 Coin Bank에서 받으세요.",
+      "sinSesionTitulo": "로그인하고 플레이하세요",
+      "sinSesionTexto": "코인과 상품은 계정에 저장됩니다. 메인 창에서 로그인한 뒤 다시 시도하세요.",
+      "eventoCerradoTitulo": "이벤트가 종료되었습니다",
+      "eventoCerradoTexto": "Winter Season이 종료되어 스핀과 구매를 할 수 없습니다. 열지 않은 볼은 그대로 남아 있습니다.",
+      "errorCuentaTitulo": "계정에 연결할 수 없습니다",
+      "errorCuentaTexto": "몇 초 후에 다시 시도하세요. 이미 처리된 작업이라면 중복 결제되지 않습니다."
     },
     "tienda": {
       "anterior": "이전 카테고리",
@@ -2735,7 +2766,16 @@
       "compradoTitulo": "오버레이를 획득했습니다!",
       "compradoTexto": "{skin}이(가) {categoria} 즐겨찾기에 추가되었습니다. Overlays의 “스킨 변경”에서 찾을 수 있습니다.",
       "listo": "확인",
-      "agregado": "{skin}이(가) 즐겨찾는 스킨에 추가되었습니다"
+      "agregado": "{skin}이(가) 즐겨찾는 스킨에 추가되었습니다",
+      "jengibre": {
+        "titulo": "진저브레드 컬렉션",
+        "globo": "스노우볼",
+        "arbol": "빛나는 트리",
+        "chat": "진저브레드 채팅",
+        "casete": "진저브레드 카세트"
+      },
+      "errorTitulo": "구매 실패",
+      "errorTexto": "오버레이를 설치할 수 없습니다. 코인은 차감되지 않았습니다."
     }
   },
   "filtrosIdioma": {

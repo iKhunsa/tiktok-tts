@@ -2597,12 +2597,23 @@
     },
     "winter": {
       "nombre": "Winter Season",
+      "gratis": "Premier tour gratuit",
+      "repetido": {
+        "nombre": "Vous l'aviez déjà !",
+        "descripcion": "Voici 200 pièces pour continuer à tourner."
+      },
       "abrir": "Ouvrir Winter Season",
       "titulo1": "Winter Season",
-      "titulo2": "arrive sur TikLiveTTS !",
       "descubre": "Découvrir",
-      "descripcion": "L'hiver arrive chargé de récompenses ! Découvrez notre Lucky Drop pour réclamer des prix spéciaux, accomplissez des missions dans le Pass de saison du <strong>1er au 30 décembre</strong> et explorez la boutique exclusive avec des Overlays uniques qui ne reviendront plus.",
-      "guia": "Quand vous voulez revenir à Winter Season, utilisez ce bouton : Lucky Drop, Pass et Shop vous y attendent."
+      "descripcion": "L'hiver regorge de récompenses ! Découvre notre Lucky Drop pour remporter des prix spéciaux et accomplis des missions dans le Pass de Saison.",
+      "guia": "Quand vous voulez revenir à Winter Season, utilisez ce bouton : Lucky Drop, Pass et Shop vous y attendent.",
+      "invitacion": {
+        "titulo": "La magie est sur le point de commencer !",
+        "descripcion": "Accomplis des missions, débloque des récompenses et fais compter chaque live.",
+        "cta": "EXPLORER LE PASS DE SAISON"
+      },
+      "titulo2": "arrive sur TikLiveTTS !",
+      "pie": "Jusqu'au <span class=\"temporada-pie-fecha\">15 janvier</span>, explore la boutique exclusive avec des Overlays et objets uniques qui ne reviendront plus."
     },
     "saldo": {
       "titulo": "Pièces",
@@ -2654,7 +2665,9 @@
       "verificando": "Vérification…",
       "completada": "Terminée",
       "total": "Gagnez jusqu’à {total} pièces",
-      "llevas": "Vous en avez {ganadas} sur {total}"
+      "llevas": "Vous en avez {ganadas} sur {total}",
+      "aunNoTitulo": "Pas encore",
+      "aunNoTexto": "Vous en êtes à {porcentaje} % de cette mission. Continuez vos lives et réessayez."
     },
     "luckyDrop": {
       "girar": "Tourner",
@@ -2665,9 +2678,17 @@
       },
       "premios": "Récompenses",
       "alternar": "Afficher ou masquer les récompenses",
-      "coins": {
-        "nombre": "Coins",
-        "descripcion": "Gagnez des coins pour débloquer des récompenses exclusives dans TikLiveTTS."
+      "coinDrop": {
+        "nombre": "Coin Drop",
+        "descripcion": "Une pluie de 50 pièces pour votre solde."
+      },
+      "coinBoost": {
+        "nombre": "Coin Boost",
+        "descripcion": "100 pièces en plus pour continuer à tourner."
+      },
+      "coinJackpot": {
+        "nombre": "Coin Jackpot",
+        "descripcion": "Le grand coffre ! 200 pièces d'un coup."
       },
       "mysteryBall": {
         "nombre": "Mystery Ball",
@@ -2675,11 +2696,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Débloquez tous les avantages du Plan Pro, gratuitement pendant un mois !"
+        "descripcion": "Débloquez tous les avantages du Plan Pro, gratuitement pendant un mois ! Si vous payez déjà le Pro, il commence à la fin de votre abonnement. Si vous l'avez déjà gagné, vous recevez 200 pièces."
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "Le gros lot ! Profitez de 12 mois de TikLiveTTS Pro sans rien payer."
+        "descripcion": "Le gros lot ! Profitez de 12 mois de TikLiveTTS Pro sans rien payer. Si vous payez déjà le Pro, il commence à la fin de votre abonnement. Si vous l'avez déjà gagné, vous recevez 200 pièces."
       },
       "abrir": "Ouvrir",
       "coste": "Par tour",
@@ -2697,6 +2718,7 @@
     },
     "mysteryBall": {
       "titulo": "Mystery Ball",
+      "repetido": "Vous l'aviez déjà : voici {monedas} pièces.",
       "continuar": "Continuer",
       "rareza": {
         "comun": "Commun",
@@ -2709,15 +2731,18 @@
       },
       "wallpaper": {
         "nombre": "Fond d’écran exclusif",
-        "descripcion": "Un fond d’écran Winter Season rien que pour vous."
+        "descripcion": "Un fond d'écran Winter Season rien que pour toi. Il est enregistré dans ton dossier Téléchargements. Si vous l'avez déjà, vous recevez 50 pièces.",
+        "guardando": "Enregistrement dans ton dossier Téléchargements…",
+        "guardado": "Enregistré dans ton dossier Téléchargements sous {archivo}. Nous avons ouvert le dossier pour toi.",
+        "error": "Impossible d'enregistrer le fond d'écran dans Téléchargements. Relance la roue ou écris-nous sur Discord."
       },
       "sinAds": {
         "nombre": "1 mois sans pub",
-        "descripcion": "Profitez de TikLiveTTS sans publicité pendant un mois."
+        "descripcion": "Profitez de TikLiveTTS sans publicité pendant un mois. Si vous l'avez déjà gagné, vous recevez 200 pièces."
       },
       "overlay": {
         "nombre": "Overlay Winter Season",
-        "descripcion": "Un overlay de saison exclusif pour votre live."
+        "descripcion": "Un overlay de saison exclusif pour votre live. Si vous l'avez déjà, vous recevez 200 pièces."
       }
     },
     "aviso": {
@@ -2725,7 +2750,13 @@
       "sinMonedasTexto": "Chaque tour coûte {precio} pièces et vous en avez {saldo}. Gagnez-en avec les missions du Pass ou obtenez-en au Coin Bank.",
       "conseguir": "Obtenir des pièces",
       "verMisiones": "Voir les missions",
-      "sinMonedasOverlay": "Cet overlay coûte {precio} pièces et vous en avez {saldo}. Gagnez-en avec les missions du Pass ou obtenez-en au Coin Bank."
+      "sinMonedasOverlay": "Cet overlay coûte {precio} pièces et vous en avez {saldo}. Gagnez-en avec les missions du Pass ou obtenez-en au Coin Bank.",
+      "sinSesionTitulo": "Connectez-vous pour jouer",
+      "sinSesionTexto": "Vos pièces et vos lots sont enregistrés sur votre compte. Connectez-vous depuis la fenêtre principale et réessayez.",
+      "eventoCerradoTitulo": "L'événement est terminé",
+      "eventoCerradoTexto": "Winter Season n'est plus active : les tours et les achats sont fermés. Vos boules non ouvertes vous attendent toujours.",
+      "errorCuentaTitulo": "Impossible de joindre votre compte",
+      "errorCuentaTexto": "Réessayez dans quelques secondes. Si l'action avait déjà été traitée, elle ne sera pas facturée deux fois."
     },
     "tienda": {
       "anterior": "Catégorie précédente",
@@ -2735,7 +2766,16 @@
       "compradoTitulo": "Overlay débloqué !",
       "compradoTexto": "{skin} est maintenant dans vos favoris {categoria}. Retrouvez-le dans Overlays, sous « Changer de skin ».",
       "listo": "Compris",
-      "agregado": "{skin} a été ajouté à vos skins favorites"
+      "agregado": "{skin} a été ajouté à vos skins favorites",
+      "jengibre": {
+        "titulo": "Collection pain d’épices",
+        "globo": "Boule à neige",
+        "arbol": "Sapin lumineux",
+        "chat": "Chat pain d’épices",
+        "casete": "Cassette pain d’épices"
+      },
+      "errorTitulo": "Achat impossible",
+      "errorTexto": "L’overlay n’a pas pu être installé. Aucune pièce n’a été dépensée."
     }
   },
   "filtrosIdioma": {

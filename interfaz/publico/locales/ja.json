@@ -2597,12 +2597,23 @@
     },
     "winter": {
       "nombre": "Winter Season",
+      "gratis": "最初のスピンは無料",
+      "repetido": {
+        "nombre": "すでにお持ちです！",
+        "descripcion": "スピンを続けられるよう200コインをお渡しします。"
+      },
       "abrir": "Winter Season を開く",
       "titulo1": "Winter Season",
-      "titulo2": "が TikLiveTTS にやってきた！",
       "descubre": "もっと見る",
-      "descripcion": "冬は報酬がいっぱい！Lucky Drop で特別な賞品をゲットし、<strong>12 月 1 日〜30 日</strong>のシーズンパスでミッションに挑戦し、二度と手に入らない限定オーバーレイが並ぶ専用ショップをのぞいてみよう。",
-      "guia": "Winter Season に戻りたいときは、このボタンから：Lucky Drop、Pass、Shop がここで待っています。"
+      "descripcion": "冬は報酬がいっぱい！Lucky Drop で特別な賞品をゲットし、シーズンパスのミッションに挑戦しよう。",
+      "guia": "Winter Season に戻りたいときは、このボタンから：Lucky Drop、Pass、Shop がここで待っています。",
+      "invitacion": {
+        "titulo": "魔法がもうすぐ始まります！",
+        "descripcion": "ミッションをクリアして報酬を解放し、すべての配信を特別なものに。",
+        "cta": "シーズンパスを見る"
+      },
+      "titulo2": "が TikLiveTTS にやってきた！",
+      "pie": "<span class=\"temporada-pie-fecha\">1 月 15 日</span>まで、二度と手に入らない限定オーバーレイやアイテムが並ぶ専用ショップをチェック。"
     },
     "saldo": {
       "titulo": "コイン",
@@ -2654,7 +2665,9 @@
       "verificando": "確認中…",
       "completada": "達成済み",
       "total": "最大 {total} コイン獲得できます",
-      "llevas": "獲得済み {ganadas} / {total}"
+      "llevas": "獲得済み {ganadas} / {total}",
+      "aunNoTitulo": "まだです",
+      "aunNoTexto": "このミッションの{porcentaje}%まで進んでいます。配信を続けて、もう一度お試しください。"
     },
     "luckyDrop": {
       "girar": "回す",
@@ -2665,9 +2678,17 @@
       },
       "premios": "賞品",
       "alternar": "賞品の表示/非表示",
-      "coins": {
-        "nombre": "Coins",
-        "descripcion": "コインを集めて、TikLiveTTS 内の限定報酬をアンロックしよう。"
+      "coinDrop": {
+        "nombre": "Coin Drop",
+        "descripcion": "残高に50コインが降り注ぎます。"
+      },
+      "coinBoost": {
+        "nombre": "Coin Boost",
+        "descripcion": "さらに100コインで回し続けよう。"
+      },
+      "coinJackpot": {
+        "nombre": "Coin Jackpot",
+        "descripcion": "大きな宝箱！一度に200コイン。"
       },
       "mysteryBall": {
         "nombre": "Mystery Ball",
@@ -2675,11 +2696,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Pro プランの特典をすべて 1 か月間無料でアンロック！"
+        "descripcion": "Pro プランの特典をすべて 1 か月間無料でアンロック！ すでに有料のProに加入している場合は、サブスクリプション終了後に開始されます。すでに獲得済みの場合は200コインを受け取ります。"
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "最大の賞品！TikLiveTTS Pro を 12 か月間無料でお楽しみください。"
+        "descripcion": "最大の賞品！TikLiveTTS Pro を 12 か月間無料でお楽しみください。 すでに有料のProに加入している場合は、サブスクリプション終了後に開始されます。すでに獲得済みの場合は200コインを受け取ります。"
       },
       "abrir": "開ける",
       "coste": "1回",
@@ -2697,6 +2718,7 @@
     },
     "mysteryBall": {
       "titulo": "Mystery Ball",
+      "repetido": "すでにお持ちのため、{monedas}コインをお渡しします。",
       "continuar": "続ける",
       "rareza": {
         "comun": "コモン",
@@ -2709,15 +2731,18 @@
       },
       "wallpaper": {
         "nombre": "限定壁紙",
-        "descripcion": "あなただけの Winter Season 壁紙です。"
+        "descripcion": "あなただけの Winter Season 壁紙。ダウンロードフォルダに保存されます。 すでに所有している場合は50コインを受け取ります。",
+        "guardando": "ダウンロードフォルダに保存中…",
+        "guardado": "ダウンロードフォルダに {archivo} として保存しました。フォルダを開きました。",
+        "error": "壁紙をダウンロードに保存できませんでした。もう一度回すか、Discord でお知らせください。"
       },
       "sinAds": {
         "nombre": "1か月広告なし",
-        "descripcion": "TikLiveTTS を1か月間、広告なしで楽しめます。"
+        "descripcion": "TikLiveTTS を1か月間、広告なしで楽しめます。 すでに獲得済みの場合は200コインを受け取ります。"
       },
       "overlay": {
         "nombre": "Winter Season オーバーレイ",
-        "descripcion": "配信で使えるシーズン限定オーバーレイです。"
+        "descripcion": "配信で使えるシーズン限定オーバーレイです。 すでに所有している場合は200コインを受け取ります。"
       }
     },
     "aviso": {
@@ -2725,7 +2750,13 @@
       "sinMonedasTexto": "1回のスピンには {precio} コイン必要です。現在の所持数は {saldo} です。Pass のミッションで獲得するか、Coin Bank で入手してください。",
       "conseguir": "コインを入手",
       "verMisiones": "ミッションを見る",
-      "sinMonedasOverlay": "このオーバーレイは {precio} コイン必要です。現在の所持数は {saldo} です。Pass のミッションで獲得するか、Coin Bank で入手してください。"
+      "sinMonedasOverlay": "このオーバーレイは {precio} コイン必要です。現在の所持数は {saldo} です。Pass のミッションで獲得するか、Coin Bank で入手してください。",
+      "sinSesionTitulo": "ログインして遊ぶ",
+      "sinSesionTexto": "コインと賞品はアカウントに保存されます。メインウィンドウでログインして、もう一度お試しください。",
+      "eventoCerradoTitulo": "イベントは終了しました",
+      "eventoCerradoTexto": "Winter Seasonは終了したため、スピンと購入はできません。未開封のボールはそのまま残っています。",
+      "errorCuentaTitulo": "アカウントに接続できませんでした",
+      "errorCuentaTexto": "数秒後にもう一度お試しください。すでに処理済みの場合、二重に請求されることはありません。"
     },
     "tienda": {
       "anterior": "前のカテゴリー",
@@ -2735,7 +2766,16 @@
       "compradoTitulo": "オーバーレイを入手しました！",
       "compradoTexto": "{skin} を {categoria} のお気に入りに追加しました。Overlays の「スキンを変更」から選べます。",
       "listo": "OK",
-      "agregado": "{skin} をお気に入りスキンに追加しました"
+      "agregado": "{skin} をお気に入りスキンに追加しました",
+      "jengibre": {
+        "titulo": "ジンジャーブレッドコレクション",
+        "globo": "スノードーム",
+        "arbol": "光のツリー",
+        "chat": "ジンジャーブレッドチャット",
+        "casete": "ジンジャーブレッドカセット"
+      },
+      "errorTitulo": "購入できませんでした",
+      "errorTexto": "オーバーレイをインストールできませんでした。コインは消費されていません。"
     }
   },
   "filtrosIdioma": {

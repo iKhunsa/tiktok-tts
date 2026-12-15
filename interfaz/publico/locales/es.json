@@ -2597,12 +2597,23 @@
     },
     "winter": {
       "nombre": "Winter Season",
+      "gratis": "Primer giro gratis",
+      "repetido": {
+        "nombre": "¡Ya lo tenías!",
+        "descripcion": "Te damos 200 monedas para que sigas girando."
+      },
       "abrir": "Abrir Winter Season",
       "titulo1": "¡Winter Season",
-      "titulo2": "ha llegado a TikLiveTTS!",
       "descubre": "Descubre más",
-      "descripcion": "¡El invierno viene cargado de recompensas! Descubre nuestro Lucky Drop para reclamar premios especiales, completa misiones en el Pase de Temporada del <strong>1 al 30 de diciembre</strong> y explora la tienda exclusiva con Overlays únicos que no volverán a estar disponibles.",
-      "guia": "Cuando quieras volver a Winter Season, entra por este botón: Lucky Drop, Pass y Shop te esperan aquí."
+      "descripcion": "¡El invierno viene cargado de recompensas! Descubre nuestro Lucky Drop para reclamar premios especiales, completa misiones en el Pase de Temporada.",
+      "guia": "Cuando quieras volver a Winter Season, entra por este botón: Lucky Drop, Pass y Shop te esperan aquí.",
+      "invitacion": {
+        "titulo": "¡La magia está por comenzar!",
+        "descripcion": "Completa misiones, desbloquea recompensas y haz que cada directo cuente.",
+        "cta": "EXPLORAR PASE DE TEMPORADA"
+      },
+      "titulo2": "ha llegado a TikLiveTTS!",
+      "pie": "Hasta el <span class=\"temporada-pie-fecha\">15 de Enero</span> explora la tienda exclusiva con Overlays y objetos únicos que no volverán a estar disponibles."
     },
     "saldo": {
       "titulo": "Monedas",
@@ -2654,7 +2665,9 @@
       "verificando": "Verificando…",
       "completada": "Completada",
       "total": "Gana hasta {total} monedas",
-      "llevas": "Llevas {ganadas} de {total}"
+      "llevas": "Llevas {ganadas} de {total}",
+      "aunNoTitulo": "Aún no la tienes",
+      "aunNoTexto": "Llevas el {porcentaje}% de esta misión. Sigue haciendo directos y vuelve a intentarlo."
     },
     "luckyDrop": {
       "girar": "Girar",
@@ -2665,9 +2678,17 @@
       },
       "premios": "Premios",
       "alternar": "Mostrar u ocultar los premios",
-      "coins": {
-        "nombre": "Coins",
-        "descripcion": "Consigue coins para desbloquear recompensas exclusivas dentro de TikLiveTTS."
+      "coinDrop": {
+        "nombre": "Coin Drop",
+        "descripcion": "Una lluvia de 50 monedas para tu saldo."
+      },
+      "coinBoost": {
+        "nombre": "Coin Boost",
+        "descripcion": "100 monedas extra para seguir girando."
+      },
+      "coinJackpot": {
+        "nombre": "Coin Jackpot",
+        "descripcion": "¡El cofre grande! 200 monedas de golpe."
       },
       "mysteryBall": {
         "nombre": "Mystery Ball",
@@ -2675,11 +2696,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Desbloquea todas las ventajas del Plan Pro ¡Gratis! durante un mes."
+        "descripcion": "Desbloquea todas las ventajas del Plan Pro ¡Gratis! durante un mes. Si ya tienes Pro de pago, empieza cuando termine tu suscripción. Si ya lo ganaste antes, recibes 200 monedas."
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "¡El premio mayor! Disfruta de 12 meses de TikLiveTTS Pro sin pagar nada."
+        "descripcion": "¡El premio mayor! Disfruta de 12 meses de TikLiveTTS Pro sin pagar nada. Si ya tienes Pro de pago, empieza cuando termine tu suscripción. Si ya lo ganaste antes, recibes 200 monedas."
       },
       "abrir": "Abrir",
       "coste": "Cada giro",
@@ -2697,6 +2718,7 @@
     },
     "mysteryBall": {
       "titulo": "Mystery Ball",
+      "repetido": "Ya lo tenías: te damos {monedas} monedas.",
       "continuar": "Continuar",
       "rareza": {
         "comun": "Común",
@@ -2709,15 +2731,18 @@
       },
       "wallpaper": {
         "nombre": "Wallpaper exclusivo",
-        "descripcion": "Un fondo de pantalla de Winter Season solo para ti."
+        "descripcion": "Un fondo de pantalla de Winter Season solo para ti. Se guarda en tu carpeta Descargas. Si ya lo tienes, recibes 50 monedas.",
+        "guardando": "Guardando en tu carpeta Descargas…",
+        "guardado": "Guardado en tu carpeta Descargas como {archivo}. Te abrimos la carpeta.",
+        "error": "No pudimos guardar el wallpaper en Descargas. Gira otra vez o escríbenos en Discord."
       },
       "sinAds": {
         "nombre": "Sin anuncios 1 mes",
-        "descripcion": "Disfruta de TikLiveTTS sin anuncios durante un mes."
+        "descripcion": "Disfruta de TikLiveTTS sin anuncios durante un mes. Si ya lo ganaste, recibes 200 monedas."
       },
       "overlay": {
         "nombre": "Overlay Winter Season",
-        "descripcion": "Un overlay exclusivo de la temporada para tu directo."
+        "descripcion": "Un overlay exclusivo de la temporada para tu directo. Si ya lo tienes, recibes 200 monedas."
       }
     },
     "aviso": {
@@ -2725,7 +2750,13 @@
       "sinMonedasTexto": "Cada giro cuesta {precio} monedas y tienes {saldo}. Complétalas en las misiones del Pass o consíguelas en el Coin Bank.",
       "conseguir": "Conseguir monedas",
       "verMisiones": "Ver misiones",
-      "sinMonedasOverlay": "Este overlay cuesta {precio} monedas y tienes {saldo}. Complétalas en las misiones del Pass o consíguelas en el Coin Bank."
+      "sinMonedasOverlay": "Este overlay cuesta {precio} monedas y tienes {saldo}. Complétalas en las misiones del Pass o consíguelas en el Coin Bank.",
+      "sinSesionTitulo": "Inicia sesión para jugar",
+      "sinSesionTexto": "Tus monedas y premios se guardan en tu cuenta. Inicia sesión en la ventana principal y vuelve a intentarlo.",
+      "eventoCerradoTitulo": "El evento ya terminó",
+      "eventoCerradoTexto": "Winter Season ya no está activo, así que no se pueden hacer giros ni compras. Tus bolas sin abrir siguen esperándote.",
+      "errorCuentaTitulo": "No pudimos conectar con tu cuenta",
+      "errorCuentaTexto": "Vuelve a intentarlo en unos segundos. Si la acción ya se había procesado, no se cobra dos veces."
     },
     "tienda": {
       "anterior": "Categoría anterior",
@@ -2735,7 +2766,16 @@
       "compradoTitulo": "¡Overlay adquirido!",
       "compradoTexto": "{skin} ya está en tus favoritas de {categoria}. Lo encuentras en Overlays, en «Cambiar skin».",
       "listo": "Entendido",
-      "agregado": "{skin} se agregó a tus skins favoritas"
+      "agregado": "{skin} se agregó a tus skins favoritas",
+      "jengibre": {
+        "titulo": "Colección de jengibre",
+        "globo": "Globo de nieve",
+        "arbol": "Árbol de luces",
+        "chat": "Chat de jengibre",
+        "casete": "Casete de jengibre"
+      },
+      "errorTitulo": "No se pudo comprar",
+      "errorTexto": "El overlay no se pudo instalar. No se gastaron monedas."
     }
   },
   "filtrosIdioma": {

@@ -2597,12 +2597,23 @@
     },
     "winter": {
       "nombre": "Winter Season",
+      "gratis": "首次旋转免费",
+      "repetido": {
+        "nombre": "你已经拥有了！",
+        "descripcion": "送你 200 枚金币，继续转动吧。"
+      },
       "abrir": "打开 Winter Season",
       "titulo1": "Winter Season",
-      "titulo2": "来到 TikLiveTTS 啦！",
       "descubre": "了解更多",
-      "descripcion": "冬天带来满满奖励！体验我们的 Lucky Drop 领取特别奖品，在 <strong>12 月 1 日至 30 日</strong> 的赛季通行证中完成任务，并逛逛独家商店里再也不会上架的限定 Overlay。",
-      "guia": "想回到 Winter Season 时，点击这个按钮：Lucky Drop、Pass 和 Shop 都在这里等你。"
+      "descripcion": "冬天充满奖励！试试 Lucky Drop 领取特别奖品，并在赛季通行证中完成任务。",
+      "guia": "想回到 Winter Season 时，点击这个按钮：Lucky Drop、Pass 和 Shop 都在这里等你。",
+      "invitacion": {
+        "titulo": "魔法即将开始！",
+        "descripcion": "完成任务，解锁奖励，让每一场直播都有意义。",
+        "cta": "探索赛季通行证"
+      },
+      "titulo2": "来到 TikLiveTTS 啦！",
+      "pie": "<span class=\"temporada-pie-fecha\">1 月 15 日</span>前，快来逛逛专属商店，选购不会再次上架的独特 Overlay 和道具。"
     },
     "saldo": {
       "titulo": "金币",
@@ -2654,7 +2665,9 @@
       "verificando": "验证中…",
       "completada": "已完成",
       "total": "最多可获得 {total} 金币",
-      "llevas": "已获得 {ganadas} / {total}"
+      "llevas": "已获得 {ganadas} / {total}",
+      "aunNoTitulo": "尚未完成",
+      "aunNoTexto": "你已完成该任务的 {porcentaje}%。继续直播，然后再试一次。"
     },
     "luckyDrop": {
       "girar": "转动",
@@ -2665,9 +2678,17 @@
       },
       "premios": "奖品",
       "alternar": "显示或隐藏奖品",
-      "coins": {
-        "nombre": "Coins",
-        "descripcion": "赚取金币，解锁 TikLiveTTS 内的专属奖励。"
+      "coinDrop": {
+        "nombre": "Coin Drop",
+        "descripcion": "50 枚金币如雨而降，存入你的余额。"
+      },
+      "coinBoost": {
+        "nombre": "Coin Boost",
+        "descripcion": "额外 100 枚金币，继续转动。"
+      },
+      "coinJackpot": {
+        "nombre": "Coin Jackpot",
+        "descripcion": "大宝箱！一次获得 200 枚金币。"
       },
       "mysteryBall": {
         "nombre": "Mystery Ball",
@@ -2675,11 +2696,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "免费解锁 Pro 计划的全部特权，为期一个月！"
+        "descripcion": "免费解锁 Pro 计划的全部特权，为期一个月！ 如果你已订阅付费 Pro，奖励将在订阅结束后开始。如果你已赢得过，将改为获得 200 枚金币。"
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "终极大奖！免费畅享 12 个月 TikLiveTTS Pro。"
+        "descripcion": "终极大奖！免费畅享 12 个月 TikLiveTTS Pro。 如果你已订阅付费 Pro，奖励将在订阅结束后开始。如果你已赢得过，将改为获得 200 枚金币。"
       },
       "abrir": "开启",
       "coste": "每次转动",
@@ -2697,6 +2718,7 @@
     },
     "mysteryBall": {
       "titulo": "Mystery Ball",
+      "repetido": "你已经拥有了：改为获得 {monedas} 枚金币。",
       "continuar": "继续",
       "rareza": {
         "comun": "普通",
@@ -2709,15 +2731,18 @@
       },
       "wallpaper": {
         "nombre": "专属壁纸",
-        "descripcion": "专为你准备的 Winter Season 壁纸。"
+        "descripcion": "专属于你的 Winter Season 壁纸，会保存到“下载”文件夹。 如果你已拥有，将改为获得 50 枚金币。",
+        "guardando": "正在保存到“下载”文件夹…",
+        "guardado": "已保存到“下载”文件夹，文件名为 {archivo}。我们已为你打开该文件夹。",
+        "error": "无法将壁纸保存到“下载”文件夹。请再抽一次，或到 Discord 联系我们。"
       },
       "sinAds": {
         "nombre": "免广告 1 个月",
-        "descripcion": "一个月内无广告使用 TikLiveTTS。"
+        "descripcion": "一个月内无广告使用 TikLiveTTS。 如果你已赢得过，将改为获得 200 枚金币。"
       },
       "overlay": {
         "nombre": "Winter Season 叠加层",
-        "descripcion": "适用于你直播的赛季专属叠加层。"
+        "descripcion": "适用于你直播的赛季专属叠加层。 如果你已拥有，将改为获得 200 枚金币。"
       }
     },
     "aviso": {
@@ -2725,7 +2750,13 @@
       "sinMonedasTexto": "每次转动需要 {precio} 金币，你现在有 {saldo}。完成 Pass 任务赚取，或在 Coin Bank 获取。",
       "conseguir": "获取金币",
       "verMisiones": "查看任务",
-      "sinMonedasOverlay": "该叠加层需要 {precio} 金币，你现在有 {saldo}。完成 Pass 任务赚取，或在 Coin Bank 获取。"
+      "sinMonedasOverlay": "该叠加层需要 {precio} 金币，你现在有 {saldo}。完成 Pass 任务赚取，或在 Coin Bank 获取。",
+      "sinSesionTitulo": "请登录后再玩",
+      "sinSesionTexto": "你的金币和奖品保存在你的账户中。请在主窗口登录后重试。",
+      "eventoCerradoTitulo": "活动已结束",
+      "eventoCerradoTexto": "Winter Season 已不再进行，因此无法抽奖和购买。你未打开的球仍在等你。",
+      "errorCuentaTitulo": "无法连接到你的账户",
+      "errorCuentaTexto": "请几秒后重试。如果该操作已被处理，不会重复扣费。"
     },
     "tienda": {
       "anterior": "上一个分类",
@@ -2735,7 +2766,16 @@
       "compradoTitulo": "叠加层已解锁！",
       "compradoTexto": "{skin} 已加入你的 {categoria} 收藏。可在 Overlays 的“更换皮肤”中找到。",
       "listo": "知道了",
-      "agregado": "{skin} 已添加到你收藏的皮肤"
+      "agregado": "{skin} 已添加到你收藏的皮肤",
+      "jengibre": {
+        "titulo": "姜饼系列",
+        "globo": "雪花水晶球",
+        "arbol": "灯光树",
+        "chat": "姜饼聊天",
+        "casete": "姜饼磁带"
+      },
+      "errorTitulo": "购买失败",
+      "errorTexto": "无法安装叠加层，未扣除金币。"
     }
   },
   "filtrosIdioma": {

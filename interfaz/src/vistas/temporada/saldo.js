@@ -1,8 +1,9 @@
 import { animarGanancia, animarGasto } from './animar-ganancia.js';
+import { leerWallet } from './api-cuenta.js';
 
-// Saldo de monedas de la temporada, arriba a la derecha (menos en la pestana de inicio). Mientras no exista la economia
-// real parte de un valor de ejemplo y lo ganado vive solo mientras la ventana esta abierta.
-let monedas = 100;
+// Saldo de monedas de la temporada, arriba a la derecha (menos en la pestana de inicio). El dinero real vive en la cuenta
+// (servicio-cuentas); aqui solo se guarda la ultima cifra conocida y se anima. Parte de 0 hasta que `cargarSaldo` responda.
+let monedas = 0;
 
 export const leerSaldo = () => monedas;
 
@@ -20,13 +21,24 @@ export function abonarMonedas(cantidad, origen, destino) {
   animarGanancia(destino ?? principal, cantidad, origen);
 }
 
-/** Descuenta `cantidad` si alcanza; si no, devuelve false sin tocar nada. */
-export function gastarMonedas(cantidad) {
-  if (monedas < cantidad) return false;
+/** Muestra un gasto que el servidor ya cobro: la cifra baja con su "-N". */
+export function cobrarEnPantalla(cantidad) {
   monedas -= cantidad;
   animarGasto(document.querySelector('.temporada-saldo'), cantidad);
-  return true;
 }
+
+/**
+ * Pone la cifra que dice el servidor, sin animar. Tras una operacion con animacion solo se corrige el valor interno: la
+ * pantalla ya lo va sumando con cada moneda que llega. ponytail: si otra ventana movio el saldo, la cifra visible se
+ * corrige al volver a abrir; nada mas lo reconcilia en vivo.
+ */
+export function fijarSaldo(balance, { pintar = false } = {}) {
+  monedas = balance;
+  if (pintar) document.querySelectorAll('[data-cifra]').forEach((cifra) => { cifra.textContent = balance; });
+}
+
+/** Lee el saldo de la cuenta y lo pinta. Sin sesion o sin servicio se queda en 0: cada accion avisa de su propio fallo. */
+export const cargarSaldo = () => leerWallet().then(({ balance }) => fijarSaldo(balance, { pintar: true })).catch(() => {});
 
 /** El recuadro del saldo: moneda, cifra y un boton "+". Todo el recuadro lleva al banco de monedas. */
 export function crearSaldo() {

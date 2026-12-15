@@ -78,6 +78,10 @@
 .temporada-carta:active { transform: scale(0.98); }
 .temporada-carta-arte { display: grid; place-items: center; width: 100%; aspect-ratio: 1; background: radial-gradient(circle at 50% 35%, #3a3d45, #1c1d21 70%); }
 .temporada-carta-arte img { width: 100%; height: 100%; object-fit: cover; }
+/* El globo es un PNG sin fondo: se le da el morado de las otras miniaturas. */
+.temporada-carta-arte:has(img[src$="globo.webp"]) { background: radial-gradient(circle at 50% 40%, #2d1d48, #1c1129 75%); }
+.temporada-carta-arte img[src$="globo.webp"] { object-fit: contain; padding: 6%; }
+.temporada-ventana .ovl-vista-arte img[src^="/epik/"] { object-fit: contain; }
 /* Mas especificas que las de la tienda de la app: la miniatura dibujada se agranda a la carta. */
 .temporada-carta .temporada-carta-arte .ovl-skin-miniatura { width: 74%; height: 50%; gap: 9%; padding: 0 8%; }
 .temporada-carta .temporada-carta-arte .ovl-skin-miniatura i { height: 30%; }

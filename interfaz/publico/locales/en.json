@@ -2597,12 +2597,23 @@
     },
     "winter": {
       "nombre": "Winter Season",
+      "gratis": "First spin free",
+      "repetido": {
+        "nombre": "You already had it!",
+        "descripcion": "Here are 200 coins so you can keep spinning."
+      },
       "abrir": "Open Winter Season",
       "titulo1": "Winter Season",
-      "titulo2": "has arrived at TikLiveTTS!",
       "descubre": "Discover more",
-      "descripcion": "Winter comes loaded with rewards! Try our Lucky Drop to claim special prizes, complete missions in the Season Pass from <strong>December 1 to 30</strong> and explore the exclusive shop with unique Overlays that will never be available again.",
-      "guia": "Whenever you want to come back to Winter Season, use this button: Lucky Drop, Pass and Shop are waiting for you here."
+      "descripcion": "Winter comes loaded with rewards! Try our Lucky Drop to claim special prizes and complete missions in the Season Pass.",
+      "guia": "Whenever you want to come back to Winter Season, use this button: Lucky Drop, Pass and Shop are waiting for you here.",
+      "invitacion": {
+        "titulo": "The magic is about to begin!",
+        "descripcion": "Complete missions, unlock rewards and make every stream count.",
+        "cta": "EXPLORE SEASON PASS"
+      },
+      "titulo2": "has arrived at TikLiveTTS!",
+      "pie": "Until <span class=\"temporada-pie-fecha\">January 15</span>, explore the exclusive shop with unique Overlays and items that will never be available again."
     },
     "saldo": {
       "titulo": "Coins",
@@ -2654,7 +2665,9 @@
       "verificando": "Checking…",
       "completada": "Completed",
       "total": "Earn up to {total} coins",
-      "llevas": "You have {ganadas} of {total}"
+      "llevas": "You have {ganadas} of {total}",
+      "aunNoTitulo": "Not yet",
+      "aunNoTexto": "You're at {porcentaje}% of this mission. Keep streaming and try again."
     },
     "luckyDrop": {
       "girar": "Spin",
@@ -2665,9 +2678,17 @@
       },
       "premios": "Prizes",
       "alternar": "Show or hide the prizes",
-      "coins": {
-        "nombre": "Coins",
-        "descripcion": "Earn coins to unlock exclusive rewards inside TikLiveTTS."
+      "coinDrop": {
+        "nombre": "Coin Drop",
+        "descripcion": "A shower of 50 coins for your balance."
+      },
+      "coinBoost": {
+        "nombre": "Coin Boost",
+        "descripcion": "100 extra coins to keep spinning."
+      },
+      "coinJackpot": {
+        "nombre": "Coin Jackpot",
+        "descripcion": "The big chest! 200 coins at once."
       },
       "mysteryBall": {
         "nombre": "Mystery Ball",
@@ -2675,11 +2696,11 @@
       },
       "proUnlock": {
         "nombre": "Pro Unlock",
-        "descripcion": "Unlock every Pro Plan perk, free for a month!"
+        "descripcion": "Unlock every Pro Plan perk, free for a month! If you already pay for Pro, it starts when your subscription ends. If you already won it, you get 200 coins instead."
       },
       "ultimatePro": {
         "nombre": "Ultimate Pro",
-        "descripcion": "The grand prize! Enjoy 12 months of TikLiveTTS Pro without paying a thing."
+        "descripcion": "The grand prize! Enjoy 12 months of TikLiveTTS Pro without paying a thing. If you already pay for Pro, it starts when your subscription ends. If you already won it, you get 200 coins instead."
       },
       "abrir": "Open",
       "coste": "Per spin",
@@ -2697,6 +2718,7 @@
     },
     "mysteryBall": {
       "titulo": "Mystery Ball",
+      "repetido": "You already had it: here are {monedas} coins instead.",
       "continuar": "Continue",
       "rareza": {
         "comun": "Common",
@@ -2709,15 +2731,18 @@
       },
       "wallpaper": {
         "nombre": "Exclusive wallpaper",
-        "descripcion": "A Winter Season wallpaper just for you."
+        "descripcion": "A Winter Season wallpaper just for you. It is saved to your Downloads folder. If you already own it, you get 50 coins instead.",
+        "guardando": "Saving to your Downloads folder…",
+        "guardado": "Saved to your Downloads folder as {archivo}. We opened the folder for you.",
+        "error": "We could not save the wallpaper to Downloads. Spin again or tell us on Discord."
       },
       "sinAds": {
         "nombre": "No ads for 1 month",
-        "descripcion": "Enjoy TikLiveTTS without ads for a whole month."
+        "descripcion": "Enjoy TikLiveTTS without ads for a whole month. If you already won it, you get 200 coins instead."
       },
       "overlay": {
         "nombre": "Winter Season overlay",
-        "descripcion": "An exclusive seasonal overlay for your stream."
+        "descripcion": "An exclusive seasonal overlay for your stream. If you already own it, you get 200 coins instead."
       }
     },
     "aviso": {
@@ -2725,7 +2750,13 @@
       "sinMonedasTexto": "Each spin costs {precio} coins and you have {saldo}. Earn them with Pass missions or get them at the Coin Bank.",
       "conseguir": "Get coins",
       "verMisiones": "View missions",
-      "sinMonedasOverlay": "This overlay costs {precio} coins and you have {saldo}. Earn them with Pass missions or get them at the Coin Bank."
+      "sinMonedasOverlay": "This overlay costs {precio} coins and you have {saldo}. Earn them with Pass missions or get them at the Coin Bank.",
+      "sinSesionTitulo": "Sign in to play",
+      "sinSesionTexto": "Your coins and prizes are saved to your account. Sign in from the main window and try again.",
+      "eventoCerradoTitulo": "The event has ended",
+      "eventoCerradoTexto": "Winter Season is no longer active, so spins and purchases are closed. Your unopened balls are still waiting for you.",
+      "errorCuentaTitulo": "We couldn't reach your account",
+      "errorCuentaTexto": "Try again in a few seconds. If the action was already processed, you won't be charged twice."
     },
     "tienda": {
       "anterior": "Previous category",
@@ -2735,7 +2766,16 @@
       "compradoTitulo": "Overlay unlocked!",
       "compradoTexto": "{skin} is now in your {categoria} favorites. Find it in Overlays, under “Change skin”.",
       "listo": "Got it",
-      "agregado": "{skin} was added to your favorite skins"
+      "agregado": "{skin} was added to your favorite skins",
+      "jengibre": {
+        "titulo": "Gingerbread collection",
+        "globo": "Snow globe",
+        "arbol": "Light tree",
+        "chat": "Gingerbread chat",
+        "casete": "Gingerbread cassette"
+      },
+      "errorTitulo": "Purchase failed",
+      "errorTexto": "The overlay could not be installed. No coins were spent."
     }
   },
   "filtrosIdioma": {
