@@ -1,9 +1,12 @@
 'use strict';
 
 const os = require('os');
+const { cuentaActual } = require('../cuenta-actual');
 const { copiarLogADescargas } = require('../copiar-log-descargas');
 const { getBugReportWebhookUrl } = require('../webhook-url');
 const { postToDiscordWebhook } = require('../discord/post-webhook');
+const { enviarLogPorCorreo, nuevoIdReporte } = require('../enviar-log-correo');
+const { canalesVinculados, canalesParaDiscord, canalesParaCorreo } = require('../canales-vinculados');
 
 const BUG_REPORT_COOLDOWN_MS = 10000;
 let lastBugReportAt = 0;
@@ -33,8 +36,18 @@ function reportBug(logger, bus) {
     // Antes de enviar: si Discord falla, el usuario igual tiene el log para mandarlo por correo.
     const logFile = copiarLogADescargas(logger);
 
+    const reportId = nuevoIdReporte();
     const webhookUrl = getBugReportWebhookUrl(logger);
+    const canales = canalesVinculados(bus);
+    const cuenta = cuentaActual(bus);
+    const correoPromise = enviarLogPorCorreo(
+      logger,
+      { reportId, email, discordNick, appVersion, description, extra, cuenta, canales: canalesParaCorreo(canales) },
+      logger.getSessionLogPath()
+    );
     if (!webhookUrl) {
+      const correoEnviado = await correoPromise;
+      if (correoEnviado) return res.json({ ok: true, reportId, attached: false, correoEnviado, logFile });
       return res.status(503).json({ error: 'Reporte de bug no disponible temporalmente', logFile });
     }
 
@@ -43,10 +56,14 @@ function reportBug(logger, bus) {
       color: 15158332,
       fields: [
         { name: 'Discord', value: String(discordNick || '-').slice(0, 200), inline: true },
+        { name: 'ID', value: reportId, inline: true },
+        { name: 'Cuenta', value: cuenta.id.slice(0, 64), inline: true },
+        { name: 'Plan', value: cuenta.plan || '-', inline: true },
         { name: 'Email', value: String(email || '-').slice(0, 254), inline: true },
         { name: 'Version app', value: appVersion, inline: true },
         { name: 'SO', value: `${os.platform()} ${os.release()}`, inline: true },
         { name: 'Que paso', value: String(description).slice(0, 1000) },
+        { name: 'Canales vinculados', value: canalesParaDiscord(canales) },
       ],
       footer: { text: 'TikLiveTTS — Reporte de bug' },
       timestamp: new Date().toISOString(),
@@ -56,7 +73,10 @@ function reportBug(logger, bus) {
     lastBugReportAt = now;
 
     try {
-      const result = await postToDiscordWebhook(logger, webhookUrl, embed, logger.getSessionLogPath());
+      const [result, correoEnviado] = await Promise.all([
+        postToDiscordWebhook(logger, webhookUrl, embed, logger.getSessionLogPath()),
+        correoPromise,
+      ]);
       // Ademas de Discord, avisar a GlitchTip (electron-shell/glitchtip.js) con
       // el contexto completo de la sesion — asi todo queda en un solo lado.
       if (bus) {
@@ -66,12 +86,13 @@ function reportBug(logger, bus) {
           version: appVersion,
         });
       }
-      res.json({ ok: true, attached: result.attached, logFile });
+      res.json({ ok: true, reportId, attached: result.attached, correoEnviado, logFile });
     } catch (error) {
       logger.log(
         'warn', 'reporte-bug', 'reporte-bug/routes/report-bug.js#reportBug', 'reporte_bug.envio_fallido',
         `No se pudo enviar el reporte de bug: ${error.message}`, { error: error.message }
       );
+      if (await correoPromise) return res.json({ ok: true, reportId, attached: false, correoEnviado: true, logFile });
       res.status(502).json({ error: 'No se pudo enviar el reporte', logFile });
     }
   };

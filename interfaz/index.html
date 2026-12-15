@@ -151,12 +151,10 @@
 
     <div class="banner-lateral" id="bannerLateral">
       <a href="https://discord.com/invite/mwY859tcQK" target="_blank" rel="noopener" class="community-banner">
-        <img src="community-banner.png" width="1521" height="720" loading="lazy" decoding="async" alt="Comunidad TikLiveTTS — Discord oficial">
+        <img src="asset/ads/sidebar/unete-discord.webp" width="1521" height="720" loading="lazy" decoding="async" alt="Únete a Discord — comunidad oficial de TikLiveTTS">
       </a>
       <a href="https://www.tiktok.com/@tiklivetts" target="_blank" rel="noopener" class="tiktok-banner">
-        <img class="tb-fondo" src="asset/ads/tiktok/fondo.webp" alt="" decoding="async">
-        <img class="tb-gato" src="asset/ads/tiktok/gato.webp" alt="" decoding="async">
-        <img class="tb-logo" src="asset/ads/tiktok/logo.webp" alt="Síguenos en TikTok" decoding="async">
+        <img src="asset/ads/sidebar/siguenos-tiktok.webp" width="1521" height="720" loading="lazy" decoding="async" alt="Síguenos en TikTok">
       </a>
     </div>
 
@@ -1568,18 +1566,38 @@
         <textarea id="bugReportExtra" rows="3" data-i18n-placeholder="bugReport.extraPlaceholder" placeholder="Mensajes de error, cuándo pasó, etc."></textarea>
       </div>
 
-      <p class="fm-hint fm-hint--sm" data-i18n="bugReport.discordStep"></p>
+      <p class="fm-hint fm-hint--sm" data-i18n="bugReport.sendNote"></p>
       <div class="fm-actions">
-        <a class="fm-btn fm-btn--link" id="bugReportDiscordLink" href="https://discord.com/invite/mwY859tcQK" target="_blank" rel="noopener"><img class="icon-inline" src="icons/discord.svg" alt=""><span data-i18n="discordInvite.cta">Unirme al Discord</span></a>
         <button class="fm-btn fm-btn--primary" id="bugReportSubmitBtn" onclick="submitBugReport()"><span data-i18n="bugReport.submit">Enviar reporte</span></button>
       </div>
     </div>
 
-    <div class="fm-form" id="bugReportDone" role="status" hidden>
-      <p class="fm-desc" id="bugReportDoneStatus"></p>
-      <p class="fm-desc" id="bugReportDoneLog"></p>
-      <div class="fm-actions">
-        <a class="fm-btn fm-btn--primary" id="bugReportMailLink" target="_blank" rel="noopener" data-i18n="bugReport.openEmail"></a>
+    <div class="fm-form fm-done" id="bugReportDone" role="status" hidden>
+      <div class="fm-form" id="bugReportDoneOk">
+        <div class="fm-done-head">
+          <img class="icon-inline fm-done-icon" src="icons/check-circle-green.svg" alt="">
+          <div>
+            <p class="fm-done-title" data-i18n="bugReport.doneTitle">Reporte enviado</p>
+            <p class="fm-hint fm-hint--sm"><span data-i18n="bugReport.doneTicketLabel">Tu número de ticket:</span> <code class="fm-ticket" id="bugReportTicket"></code></p>
+          </div>
+        </div>
+        <p class="fm-legend" data-i18n="bugReport.doneNextTitle">Qué pasa ahora</p>
+        <ol class="fm-steps">
+          <li id="bugReportStepEmail"></li>
+          <li id="bugReportStepDiscord"></li>
+          <li data-i18n="bugReport.doneStepSensitive"></li>
+        </ol>
+        <div class="fm-actions">
+          <a class="fm-btn fm-btn--link" href="https://discord.com/invite/mwY859tcQK" target="_blank" rel="noopener"><img class="icon-inline" src="icons/discord.svg" alt=""><span data-i18n="discordInvite.cta">Unirme al Discord</span></a>
+          <button class="fm-btn fm-btn--primary" onclick="closeBugReportModal()"><span data-i18n="news.close">Cerrar</span></button>
+        </div>
+      </div>
+      <div class="fm-form" id="bugReportDoneFail" hidden>
+        <p class="fm-desc" id="bugReportDoneStatus"></p>
+        <p class="fm-desc" id="bugReportDoneLog"></p>
+        <div class="fm-actions">
+          <a class="fm-btn fm-btn--primary" id="bugReportMailLink" target="_blank" rel="noopener" data-i18n="bugReport.openEmail"></a>
+        </div>
       </div>
     </div>
   </div>

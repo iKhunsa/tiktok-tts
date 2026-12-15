@@ -37,29 +37,37 @@ export function closeDonationsModal(e) {
 }
 
 const CORREO_SOPORTE = 'info@tiklivetts.es';
-let _entroAlDiscord = false; // no se puede verificar la membresia: se exige al menos abrir la invitacion
+const MS_ANTES_DE_INVITAR = 700; // deja ver "Reporte enviado" antes de la invitacion opcional al Discord
 
 export function openBugReportModal() {
   document.getElementById('bugReportForm').hidden = false;
   document.getElementById('bugReportDone').hidden = true;
-  document.getElementById('bugReportDiscordLink').onclick = () => {
-    _entroAlDiscord = true;
-  };
   document.getElementById('bugReportModal').classList.add('show');
 }
 
 /** Pantalla final: que paso con el envio y como mandarnos por correo el log que quedo en Descargas. */
-function mostrarReporteTerminado({ enviado, email, logFile }) {
-  document.getElementById('bugReportDoneStatus').textContent = enviado
-    ? t('bugReport.doneSent', { email })
-    : t('bugReport.doneFailed');
+function mostrarReporteTerminado({ enviado, email, discordNick, reportId, logFile }) {
+  document.getElementById('bugReportDoneOk').hidden = !enviado;
+  document.getElementById('bugReportDoneFail').hidden = enviado;
+  if (enviado) {
+    document.getElementById('bugReportTicket').textContent = reportId || '';
+    document.getElementById('bugReportStepEmail').textContent = t('bugReport.doneStepEmail', { email });
+    document.getElementById('bugReportStepDiscord').textContent = t('bugReport.doneStepDiscord', { discord: discordNick });
+  } else {
+    mostrarFalloReporte(logFile);
+  }
+  document.getElementById('bugReportForm').hidden = true;
+  document.getElementById('bugReportDone').hidden = false;
+}
+
+function mostrarFalloReporte(logFile) {
+  document.getElementById('bugReportDoneStatus').textContent = t('bugReport.doneFailed');
   document.getElementById('bugReportDoneLog').textContent = logFile
     ? t('bugReport.doneLog', { archivo: logFile, correo: CORREO_SOPORTE })
     : t('bugReport.doneNoLog', { correo: CORREO_SOPORTE });
   document.getElementById('bugReportMailLink').href = `mailto:${CORREO_SOPORTE}?subject=${encodeURIComponent('TikLiveTTS - log')}`;
-  document.getElementById('bugReportForm').hidden = true;
-  document.getElementById('bugReportDone').hidden = false;
 }
+
 export function closeBugReportModal(e) {
   if (e && e.target.id !== 'bugReportModal') return;
   document.getElementById('bugReportModal').classList.remove('show');
@@ -78,11 +86,6 @@ export async function submitBugReport() {
     showToast(t('bugReport.errorRequired'));
     return;
   }
-  if (!_entroAlDiscord) {
-    showToast(t('bugReport.errorDiscord'));
-    document.getElementById('bugReportDiscordLink').focus();
-    return;
-  }
 
   const btn = document.getElementById('bugReportSubmitBtn');
   _bugReportSubmitting = true;
@@ -99,13 +102,14 @@ export async function submitBugReport() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ discordNick, email: email || undefined, description, extra: extra || undefined, appVersion: appVersion || undefined }),
     });
-    const { logFile } = await res.json().catch(() => ({}));
+    const { logFile, reportId } = await res.json().catch(() => ({}));
     if (!res.ok && !logFile) throw new Error('report-bug failed');
     if (res.ok) {
       document.getElementById('bugReportDescription').value = '';
       document.getElementById('bugReportExtra').value = '';
     }
-    mostrarReporteTerminado({ enviado: res.ok, email, logFile });
+    mostrarReporteTerminado({ enviado: res.ok, email, discordNick, reportId, logFile });
+    if (res.ok) setTimeout(() => openDiscordModal('bug_report'), MS_ANTES_DE_INVITAR);
   } catch (e) {
     showToast(t('bugReport.errorSend'));
   } finally {

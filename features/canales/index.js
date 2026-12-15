@@ -95,6 +95,11 @@ module.exports = {
       kick: Array.from(state.kickChannels.keys()),
       obs: !!(state.obs && state.obs.ws),
     });
+    // /reporte-bug adjunta los canales vinculados al ticket (sin tocar los Maps).
+    bus.on('canales:lista', (respond) => {
+      if (typeof respond === 'function') respond(snapshot());
+    }, 'canales');
+
     mcpRegistry.registerStateProvider(() => ({ channels: snapshot() }), 'canales');
 
     mcpRegistry.registerTool({

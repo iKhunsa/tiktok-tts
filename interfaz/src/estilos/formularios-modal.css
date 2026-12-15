@@ -115,3 +115,15 @@ body.reduce-motion .modal-overlay.show > .fm-modal:not(.idea-modal-content) { an
   .fm-actions { flex-direction: column-reverse; align-items: stretch; }
   .fm-btn { width: 100%; }
 }
+
+/* Reporte enviado: ticket + proximos pasos. Entra con fundido + 4px (200ms ease-out), una sola vez por envio */
+.fm-done:not([hidden]) { animation: fm-done-in 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
+@keyframes fm-done-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .fm-done:not([hidden]) { animation: none; } }
+body.reduce-motion .fm-done:not([hidden]) { animation: none; }
+.fm-done-head { display: flex; align-items: center; gap: 12px; }
+.fm-done-icon { width: 32px; height: 32px; flex: none; }
+.fm-done-title { margin: 0; font-size: 16px; line-height: 22px; font-weight: 500; color: var(--text); }
+.fm-ticket { padding: 2px 8px; border-radius: 6px; background: var(--bg-button); border: 1px solid var(--border-strong); font: 500 var(--text-xs)/1.5 ui-monospace, 'Cascadia Mono', monospace; letter-spacing: .5px; color: var(--text); user-select: all; }
+.fm-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: var(--text-sm); line-height: 1.5; color: var(--text-muted); }
+.fm-steps li::marker { color: var(--text-secondary); font-weight: 500; }
