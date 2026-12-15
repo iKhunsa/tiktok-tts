@@ -85,6 +85,8 @@
 .ruleta-atajo kbd { padding: calc(var(--u) * 1) calc(var(--u) * 8); border: 1px solid rgba(250, 250, 250, 0.32); border-bottom-width: 2px; border-radius: calc(var(--u) * 5); color: #fafafa; font: 700 calc(var(--u) * 11) 'Inter', sans-serif; }
 .ruleta-tarjeta-sello { display: grid; place-items: center; width: calc(var(--u) * 80); height: calc(var(--u) * 80); border-radius: calc(var(--u) * 14); background: linear-gradient(160deg, #fafafa, #cfcacc); }
 .ruleta-tarjeta-sello img { width: 82%; height: 82%; object-fit: contain; }
+.ruleta-tarjeta-sello { overflow: hidden; }
+.ruleta-tarjeta-sello img.is-foto { width: 100%; height: 100%; object-fit: cover; }
 .ruleta-tarjeta-sello img.is-simbolo { width: 56%; height: 56%; filter: brightness(0); }
 .ruleta-tarjeta.sin-sello { grid-template-columns: 1fr auto; padding-left: calc(var(--u) * 26); }
 .ruleta-tarjeta.sin-sello .ruleta-tarjeta-sello { display: none; }

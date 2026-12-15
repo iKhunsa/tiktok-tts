@@ -40,12 +40,13 @@ export function crearTarjetaPremio({ precio } = {}) {
   const texto = elemento.querySelector('.ruleta-tarjeta-texto');
   let accion = 'girar';
 
-  /** Sin `icono` la tarjeta queda solo con el texto y el boton. `textos` ({nombre, descripcion}) pisa los de `clave`. */
-  function mostrar({ clave, icono, nota, textos }) {
+  /** Sin `icono` la tarjeta queda solo con el texto y el boton. `textos` ({nombre, descripcion}) pisa los de `clave`; `foto` rellena el sello con la imagen. */
+  function mostrar({ clave, icono, nota, textos, foto = false }) {
     tarjeta.classList.toggle('sin-sello', !icono);
     if (icono) {
       sello.src = icono;
       sello.classList.toggle('is-simbolo', icono.startsWith('icons/'));
+      sello.classList.toggle('is-foto', foto); // una foto (el wallpaper ganado) rellena todo el sello
     }
     nombre.dataset.i18n = `${clave}.nombre`;
     descripcion.dataset.i18n = `${clave}.descripcion`;

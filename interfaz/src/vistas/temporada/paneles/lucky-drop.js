@@ -60,7 +60,8 @@ async function abrir(ruleta, tarjeta, estado) {
   };
   tarjeta.mostrar({
     clave: ganador.repetido ? 'temporada.luckyDrop.repetido' : `temporada.mysteryBall.${ganador.id}`,
-    icono: overlay ? `/epik/${overlay.epik}/${overlay.arte}` : ganador.icono,
+    icono: overlay ? `/epik/${overlay.epik}/${overlay.arte}` : (ganador.archivo ? ganador.media : ganador.icono),
+    foto: !!ganador.archivo, // el wallpaper que salio, no el icono generico
     textos: textosOverlay || undefined,
   });
   estado.bolaId = null;
