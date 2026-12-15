@@ -2715,7 +2715,8 @@
     "banco": {
       "titulo": "Coin Bank",
       "volver": "뒤로",
-      "procesando": "처리 중…"
+      "procesando": "처리 중…",
+      "pagoAbierto": "Polar 창에서 결제를 완료하세요. 끝나면 코인이 자동으로 도착합니다."
     },
     "guia": {
       "titulo": "시즌 이벤트, 언제든 바로 열기",

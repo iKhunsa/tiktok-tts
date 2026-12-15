@@ -2715,7 +2715,8 @@
     "banco": {
       "titulo": "Coin Bank",
       "volver": "Back",
-      "procesando": "Processing…"
+      "procesando": "Processing…",
+      "pagoAbierto": "Complete the payment in the Polar window. Your coins arrive on their own when it's done."
     },
     "guia": {
       "titulo": "Your season, always at hand",

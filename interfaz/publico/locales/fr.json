@@ -2715,7 +2715,8 @@
     "banco": {
       "titulo": "Coin Bank",
       "volver": "Retour",
-      "procesando": "Traitement…"
+      "procesando": "Traitement…",
+      "pagoAbierto": "Terminez le paiement dans la fenêtre Polar. Vos pièces arrivent toutes seules ensuite."
     },
     "guia": {
       "titulo": "Votre saison, toujours à portée de main",

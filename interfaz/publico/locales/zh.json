@@ -2715,7 +2715,8 @@
     "banco": {
       "titulo": "Coin Bank",
       "volver": "返回",
-      "procesando": "处理中…"
+      "procesando": "处理中…",
+      "pagoAbierto": "请在 Polar 窗口中完成付款。完成后金币会自动到账。"
     },
     "guia": {
       "titulo": "赛季活动，随时可查",

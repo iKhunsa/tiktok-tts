@@ -2715,7 +2715,8 @@
     "banco": {
       "titulo": "Coin Bank",
       "volver": "Zurück",
-      "procesando": "Wird verarbeitet…"
+      "procesando": "Wird verarbeitet…",
+      "pagoAbierto": "Schließe die Zahlung im Polar-Fenster ab. Deine Münzen kommen danach von selbst an."
     },
     "guia": {
       "titulo": "Deine Saison, immer griffbereit",

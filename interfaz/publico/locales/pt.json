@@ -2715,7 +2715,8 @@
     "banco": {
       "titulo": "Coin Bank",
       "volver": "Voltar",
-      "procesando": "Processando…"
+      "procesando": "Processando…",
+      "pagoAbierto": "Conclua o pagamento na janela da Polar. Suas moedas chegam sozinhas ao terminar."
     },
     "guia": {
       "titulo": "Sua temporada, sempre à mão",

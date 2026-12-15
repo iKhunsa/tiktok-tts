@@ -7,7 +7,7 @@ const { propagarError } = require('./propagar-error');
 // ventana de temporada no tiene el token, esta ruta se lo pone. Lista blanca: no es un proxy abierto. El resultado de
 // los premios y el dinero los decide siempre el servicio, nunca la app.
 const GET = /^(wallet|status|inventory|shop|misiones|history)$/;
-const POST = /^(spin|mystery\/open|shop\/buy|coins\/simular|misiones\/M0[1-9]\/reclamar)$/;
+const POST = /^(spin|mystery\/open|shop\/buy|coins\/checkout|coins\/simular|misiones\/M0[1-9]\/reclamar)$/;
 const SEASON = /^[\w-]{1,40}$/;
 
 function montar({ app, cliente, logger }) {

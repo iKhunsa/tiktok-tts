@@ -51,6 +51,7 @@ export const leerTienda = () => pedir('shop');
 export const girar = () => pedirUnaVez('spin', {});
 export const abrirBola = (ballId) => pedir('mystery/open', { ballId });
 export const comprarProducto = (productId) => pedirUnaVez('shop/buy', { productId });
+export const crearCheckoutCoins = (monedas) => pedir('coins/checkout', { monedas });
 // Solo con COINS_SIMULADOS=1 en servicio-cuentas (desarrollo); en produccion responde 404 hasta que existan las compras reales.
 export const simularCompraCoins = (monedas) => pedirUnaVez('coins/simular', { monedas });
 export const reclamarMision = (missionId) => pedir(`misiones/${missionId}/reclamar`, {});

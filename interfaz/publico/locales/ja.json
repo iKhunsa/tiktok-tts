@@ -2715,7 +2715,8 @@
     "banco": {
       "titulo": "Coin Bank",
       "volver": "戻る",
-      "procesando": "処理中…"
+      "procesando": "処理中…",
+      "pagoAbierto": "Polarのウィンドウで支払いを完了してください。終わるとコインが自動で届きます。"
     },
     "guia": {
       "titulo": "シーズンイベントにいつでもアクセス",
