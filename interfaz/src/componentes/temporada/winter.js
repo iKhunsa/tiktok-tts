@@ -9,10 +9,14 @@
  */
 export const winter = {
   id: 'winter',
-  ventana: { desde: '12-01', hasta: '12-30' }, // MM-DD inclusive
+  ventana: { desde: '12-01', hasta: '01-15' }, // MM-DD inclusive; cruza fin de ano. Debe coincidir con seasons.ends_at de servicio-cuentas
   escena: 'img/eventos/winter/escena.webp',
   invitacion: 'img/eventos/winter/invitacion.webp', // primera pantalla de bienvenida (opcional; por defecto usa escena)
   intro: 'img/eventos/winter/intro.mp4', // video previo a la bienvenida, una vez por cuenta
+  // Musica: suena al abrir la ventana de la temporada (desde el principio del archivo) y, la primera vez, ya desde el video de entrada:
+  // `inicioIntro` (s del archivo) hace que la parte calmada llegue justo al terminar el video. Despues `bucle` (s) se repite hasta
+  // cerrar la ventana de la temporada o la bienvenida ("Ahora no"). `volumen` 0-1: bajo, para que la voz del TTS se oiga.
+  musica: { src: 'audio/eventos/winter/musica.mp3', inicioIntro: 18.7, bucle: { desde: 35.2, hasta: 111.7 }, volumen: 0.25 },
   // Sustituyen a los banners del chat mientras dura la temporada (mismo orden que data-ads).
   bannersChat: ['edicion', 'clips', 'rebranding'].map((nombre) => `asset/ads/navidad/banner-${nombre}.webp`),
   pestanas: [

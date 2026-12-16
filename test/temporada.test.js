@@ -10,13 +10,14 @@ const { pathToFileURL } = require('node:url');
 const cargar = () => import(pathToFileURL(path.join(__dirname, '..', 'interfaz', 'src', 'componentes', 'temporada', 'catalogo.js')).href);
 const dia = (mes, diaDelMes) => new Date(2026, mes - 1, diaDelMes, 12);
 
-test('Winter Season esta vigente del 1 al 30 de diciembre, ambos dias incluidos', async () => {
+test('Winter Season esta vigente del 1 de diciembre al 15 de enero, ambos dias incluidos', async () => {
   const { temporadaVigente } = await cargar();
+  const enero = (diaDelMes) => new Date(2027, 0, diaDelMes, 12);
   assert.equal(temporadaVigente(dia(11, 30))?.id, undefined);
   assert.equal(temporadaVigente(dia(12, 1))?.id, 'winter');
-  assert.equal(temporadaVigente(dia(12, 15))?.id, 'winter');
-  assert.equal(temporadaVigente(dia(12, 30))?.id, 'winter');
-  assert.equal(temporadaVigente(dia(12, 31)), null);
+  assert.equal(temporadaVigente(dia(12, 31))?.id, 'winter');
+  assert.equal(temporadaVigente(enero(15))?.id, 'winter');
+  assert.equal(temporadaVigente(enero(16)), null);
 });
 
 test('una temporada se puede forzar por id fuera de fechas, y un id desconocido no muestra nada', async () => {
