@@ -2,7 +2,7 @@ import '../../estilos/carta.css';
 import { almacenSesion, appBloqueada } from '../../nucleo/estado/sesion.js';
 import { get, set } from '../../nucleo/estado/datos-por-cuenta.js';
 import { cartaVigente } from './vigencia.js';
-import { mostrarCarta } from './sobre.js';
+import { mostrarCarta } from './mostrar-carta.js';
 
 const CLAVE_VISTA = 'cartaVista_navidad';
 const ESPERA_MS = 6500; // deja pasar el trineo de Santa antes de poner la carta encima
