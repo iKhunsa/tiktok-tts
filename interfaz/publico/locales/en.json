@@ -706,7 +706,13 @@
       "disposicion": "Layout",
       "imagenAlerta": "Alert image",
       "posicionMouse": "Mouse position",
-      "colorTexto": "Text color"
+      "colorTexto": "Text color",
+      "metaMonto": "Goal amount",
+      "tituloMeta": "Goal text (empty: default title)",
+      "monedaMeta": "Currency symbol",
+      "formatoMeta": "Main figure",
+      "iconoMeta": "Icon",
+      "mostrarUltimo": "Show who donated last"
     },
     "opcion": {
       "300": "Thin",
@@ -792,7 +798,13 @@
       "regalo": "Gift",
       "perfil": "Profile photo",
       "oscuro": "Dark",
-      "claro": "Light"
+      "claro": "Light",
+      "monto": "Raised",
+      "porcentaje": "Percentage",
+      "restante": "Remaining",
+      "trofeo": "Trophy",
+      "corazon": "Heart",
+      "estrella": "Star"
     },
     "tipoSkin": {
       "overlays": "Overlays",
@@ -869,7 +881,13 @@
     "newSub": "New subscription",
     "kicksGifted": "{amount} Kicks",
     "keyboard": "Keyboard & mouse",
-    "keyboardDesc": "Shows live which keys and mouse buttons you're pressing"
+    "keyboardDesc": "Shows live which keys and mouse buttons you're pressing",
+    "meta": {
+      "faltan": "{monto} to go",
+      "faltanCorto": "to go",
+      "cumplida": "Goal reached!",
+      "deMeta": "{actual} of {meta}"
+    }
   },
   "teclado": {
     "bindings": {
@@ -1058,7 +1076,8 @@
     "youtubeTmpSaved": "YouTube saved as manual channel",
     "settingSaveFailed": "Could not save the setting ({keys}). Check your connection.",
     "seekNoDisponible": "That part of the song is still downloading",
-    "testOverlaySent": "Test sent to the overlay"
+    "testOverlaySent": "Test sent to the overlay",
+    "testGoalSent": "Test donation sent"
   },
   "errors": {
     "wrongPassword": "Wrong password",
@@ -1737,6 +1756,7 @@
     "forward": "Forward",
     "news": "What's new",
     "discord": "TikLiveTTS Discord",
+    "tiktok": "TikLiveTTS on TikTok",
     "refresh": "Refresh everything",
     "refreshed": "Everything refreshed"
   },
@@ -2408,6 +2428,10 @@
       "entrada": {
         "titulo": "Stream Join Alert",
         "desc": "Welcomes people joining your stream"
+      },
+      "meta-donaciones": {
+        "titulo": "Donation goal",
+        "desc": "Progress bar toward your donation goal, counting every platform"
       }
     },
     "alerta": {
@@ -2592,6 +2616,8 @@
   "temporada": {
     "ahoraNo": "Not now",
     "saltar": "Skip",
+    "silenciarMusica": "Mute music",
+    "activarMusica": "Unmute music",
     "proximamente": "Coming soon",
     "siguiente": "Next section",
     "pestana": {
@@ -2714,7 +2740,12 @@
       "abrir": "Open",
       "coste": "Per spin",
       "oPulsa": "or press",
-      "espacio": "Space"
+      "espacio": "Space",
+      "repetido": {
+        "nombre": "You already had it!",
+        "descripcion": "We've paid you back in coins so you can keep spinning."
+      },
+      "notaPro": "Your Pro starts when your current plan ends."
     },
     "banco": {
       "titulo": "Coin Bank",

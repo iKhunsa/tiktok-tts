@@ -706,7 +706,13 @@
       "disposicion": "布局",
       "imagenAlerta": "提醒图片",
       "posicionMouse": "鼠标位置",
-      "colorTexto": "文字颜色"
+      "colorTexto": "文字颜色",
+      "metaMonto": "目标金额",
+      "tituloMeta": "目标文字（留空使用默认标题）",
+      "monedaMeta": "货币符号",
+      "formatoMeta": "主要数字",
+      "iconoMeta": "图标",
+      "mostrarUltimo": "显示最近的捐赠者"
     },
     "opcion": {
       "300": "细",
@@ -792,7 +798,13 @@
       "regalo": "礼物",
       "perfil": "头像",
       "oscuro": "深色",
-      "claro": "浅色"
+      "claro": "浅色",
+      "monto": "已筹集",
+      "porcentaje": "百分比",
+      "restante": "还差",
+      "trofeo": "奖杯",
+      "corazon": "爱心",
+      "estrella": "星星"
     },
     "tipoSkin": {
       "overlays": "叠加层",
@@ -869,7 +881,13 @@
     "newSub": "新订阅",
     "kicksGifted": "{amount} Kicks",
     "keyboard": "键盘和鼠标",
-    "keyboardDesc": "实时显示你正在按下的键盘和鼠标按键"
+    "keyboardDesc": "实时显示你正在按下的键盘和鼠标按键",
+    "meta": {
+      "faltan": "还差 {monto}",
+      "faltanCorto": "还差",
+      "cumplida": "目标达成！",
+      "deMeta": "{actual} / {meta}"
+    }
   },
   "teclado": {
     "bindings": {
@@ -1058,7 +1076,8 @@
     "youtubeTmpSaved": "YouTube已保存为手动频道",
     "settingSaveFailed": "无法保存设置（{keys}）。请检查网络连接。",
     "seekNoDisponible": "这部分歌曲仍在下载中",
-    "testOverlaySent": "测试已发送到叠加层"
+    "testOverlaySent": "测试已发送到叠加层",
+    "testGoalSent": "已发送测试捐赠"
   },
   "dictLang": {
     "title": "允许的语言"
@@ -1737,6 +1756,7 @@
     "forward": "前进",
     "news": "最新动态",
     "discord": "TikLiveTTS Discord",
+    "tiktok": "TikLiveTTS 的 TikTok",
     "refresh": "刷新全部",
     "refreshed": "已全部刷新"
   },
@@ -2408,6 +2428,10 @@
       "entrada": {
         "titulo": "进入直播提醒",
         "desc": "欢迎进入直播间的观众"
+      },
+      "meta-donaciones": {
+        "titulo": "捐赠目标",
+        "desc": "汇总所有平台的捐赠目标进度条"
       }
     },
     "alerta": {
@@ -2592,6 +2616,8 @@
   "temporada": {
     "ahoraNo": "稍后再说",
     "saltar": "跳过",
+    "silenciarMusica": "静音音乐",
+    "activarMusica": "开启音乐",
     "proximamente": "敬请期待",
     "siguiente": "下一部分",
     "pestana": {
@@ -2714,7 +2740,12 @@
       "abrir": "开启",
       "coste": "每次转动",
       "oPulsa": "或按",
-      "espacio": "空格键"
+      "espacio": "空格键",
+      "repetido": {
+        "nombre": "你已经拥有它了！",
+        "descripcion": "我们用金币补偿你，继续转吧。"
+      },
+      "notaPro": "你的 Pro 将在当前套餐结束后开始。"
     },
     "banco": {
       "titulo": "Coin Bank",

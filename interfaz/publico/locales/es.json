@@ -742,7 +742,13 @@
       "disposicion": "Disposición",
       "imagenAlerta": "Imagen de la alerta",
       "posicionMouse": "Posición del mouse",
-      "colorTexto": "Color del texto"
+      "colorTexto": "Color del texto",
+      "metaMonto": "Monto de la meta",
+      "tituloMeta": "Texto de la meta (vacío: título por defecto)",
+      "monedaMeta": "Símbolo de moneda",
+      "formatoMeta": "Cifra principal",
+      "iconoMeta": "Icono",
+      "mostrarUltimo": "Mostrar quién donó último"
     },
     "opcion": {
       "300": "Fina",
@@ -828,7 +834,13 @@
       "regalo": "Regalo",
       "perfil": "Foto de perfil",
       "oscuro": "Oscuro",
-      "claro": "Claro"
+      "claro": "Claro",
+      "monto": "Recaudado",
+      "porcentaje": "Porcentaje",
+      "restante": "Lo que falta",
+      "trofeo": "Trofeo",
+      "corazon": "Corazón",
+      "estrella": "Estrella"
     },
     "tipoSkin": {
       "overlays": "Overlays",
@@ -905,7 +917,13 @@
     "newSub": "Nueva suscripción",
     "kicksGifted": "{amount} Kicks",
     "keyboard": "Teclado y mouse",
-    "keyboardDesc": "Muestra en vivo las teclas y botones de mouse que vas presionando"
+    "keyboardDesc": "Muestra en vivo las teclas y botones de mouse que vas presionando",
+    "meta": {
+      "faltan": "Faltan {monto}",
+      "faltanCorto": "faltan",
+      "cumplida": "¡Meta cumplida!",
+      "deMeta": "{actual} de {meta}"
+    }
   },
   "teclado": {
     "bindings": {
@@ -1094,7 +1112,8 @@
     "youtubeTmpSaved": "YouTube temporal guardado como manual",
     "settingSaveFailed": "No se pudo guardar el ajuste ({keys}). Revisá la conexión.",
     "seekNoDisponible": "Esa parte de la canción todavía se está descargando",
-    "testOverlaySent": "Test enviado al overlay"
+    "testOverlaySent": "Test enviado al overlay",
+    "testGoalSent": "Donación de prueba enviada"
   },
   "dictLang": {
     "title": "Idiomas permitidos"
@@ -1737,6 +1756,7 @@
     "forward": "Adelante",
     "news": "Novedades",
     "discord": "Discord de TikLiveTTS",
+    "tiktok": "TikTok de TikLiveTTS",
     "refresh": "Actualizar todo",
     "refreshed": "Todo actualizado"
   },
@@ -2408,6 +2428,10 @@
       "entrada": {
         "titulo": "Alerta de Entrada al Directo",
         "desc": "Da la bienvenida a quienes entran al directo"
+      },
+      "meta-donaciones": {
+        "titulo": "Meta de donaciones",
+        "desc": "Barra de progreso hacia tu meta de donaciones, con todas las plataformas"
       }
     },
     "alerta": {
@@ -2592,6 +2616,8 @@
   "temporada": {
     "ahoraNo": "Ahora no",
     "saltar": "Saltar",
+    "silenciarMusica": "Silenciar música",
+    "activarMusica": "Activar música",
     "proximamente": "Próximamente",
     "siguiente": "Siguiente sección",
     "pestana": {
@@ -2714,7 +2740,12 @@
       "abrir": "Abrir",
       "coste": "Cada giro",
       "oPulsa": "o pulsa",
-      "espacio": "Espacio"
+      "espacio": "Espacio",
+      "repetido": {
+        "nombre": "¡Ya lo tenías!",
+        "descripcion": "Te lo compensamos con monedas para que sigas girando."
+      },
+      "notaPro": "Tu Pro empezará cuando termine tu plan actual."
     },
     "banco": {
       "titulo": "Coin Bank",

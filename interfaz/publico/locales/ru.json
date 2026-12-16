@@ -706,7 +706,13 @@
       "disposicion": "Расположение",
       "imagenAlerta": "Изображение оповещения",
       "posicionMouse": "Положение мыши",
-      "colorTexto": "Цвет текста"
+      "colorTexto": "Цвет текста",
+      "metaMonto": "Сумма цели",
+      "tituloMeta": "Текст цели (пусто: стандартное название)",
+      "monedaMeta": "Символ валюты",
+      "formatoMeta": "Главная цифра",
+      "iconoMeta": "Значок",
+      "mostrarUltimo": "Показывать последнего донатера"
     },
     "opcion": {
       "300": "Тонкий",
@@ -792,7 +798,13 @@
       "regalo": "Подарок",
       "perfil": "Фото профиля",
       "oscuro": "Тёмная",
-      "claro": "Светлая"
+      "claro": "Светлая",
+      "monto": "Собрано",
+      "porcentaje": "Проценты",
+      "restante": "Осталось",
+      "trofeo": "Кубок",
+      "corazon": "Сердце",
+      "estrella": "Звезда"
     },
     "tipoSkin": {
       "overlays": "Оверлеи",
@@ -869,7 +881,13 @@
     "newSub": "Новая подписка",
     "kicksGifted": "{amount} Kicks",
     "keyboard": "Клавиатура и мышь",
-    "keyboardDesc": "Показывает в реальном времени, какие клавиши и кнопки мыши вы нажимаете"
+    "keyboardDesc": "Показывает в реальном времени, какие клавиши и кнопки мыши вы нажимаете",
+    "meta": {
+      "faltan": "Осталось {monto}",
+      "faltanCorto": "осталось",
+      "cumplida": "Цель достигнута!",
+      "deMeta": "{actual} из {meta}"
+    }
   },
   "teclado": {
     "bindings": {
@@ -1058,7 +1076,8 @@
     "youtubeTmpSaved": "YouTube сохранён как ручной канал",
     "settingSaveFailed": "Не удалось сохранить настройку ({keys}). Проверьте подключение.",
     "seekNoDisponible": "Эта часть песни ещё загружается",
-    "testOverlaySent": "Тест отправлен в оверлей"
+    "testOverlaySent": "Тест отправлен в оверлей",
+    "testGoalSent": "Тестовый донат отправлен"
   },
   "dictLang": {
     "title": "Разрешённые языки"
@@ -1737,6 +1756,7 @@
     "forward": "Вперёд",
     "news": "Что нового",
     "discord": "Discord TikLiveTTS",
+    "tiktok": "TikTok TikLiveTTS",
     "refresh": "Обновить всё",
     "refreshed": "Всё обновлено"
   },
@@ -2408,6 +2428,10 @@
       "entrada": {
         "titulo": "Оповещение о входе в эфир",
         "desc": "Приветствует зрителей, вошедших в эфир"
+      },
+      "meta-donaciones": {
+        "titulo": "Цель по донатам",
+        "desc": "Полоса прогресса к вашей цели по донатам со всех платформ"
       }
     },
     "alerta": {
@@ -2592,6 +2616,8 @@
   "temporada": {
     "ahoraNo": "Не сейчас",
     "saltar": "Пропустить",
+    "silenciarMusica": "Выключить музыку",
+    "activarMusica": "Включить музыку",
     "proximamente": "Скоро",
     "siguiente": "Следующий раздел",
     "pestana": {
@@ -2714,7 +2740,12 @@
       "abrir": "Открыть",
       "coste": "Вращение",
       "oPulsa": "или нажмите",
-      "espacio": "Пробел"
+      "espacio": "Пробел",
+      "repetido": {
+        "nombre": "У тебя это уже есть!",
+        "descripcion": "Мы компенсировали монетами, чтобы ты мог крутить дальше."
+      },
+      "notaPro": "Твой Pro начнётся после окончания текущего плана."
     },
     "banco": {
       "titulo": "Coin Bank",

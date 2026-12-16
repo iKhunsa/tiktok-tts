@@ -706,7 +706,13 @@
       "disposicion": "レイアウト",
       "imagenAlerta": "アラートの画像",
       "posicionMouse": "マウスの位置",
-      "colorTexto": "文字の色"
+      "colorTexto": "文字の色",
+      "metaMonto": "ゴールの金額",
+      "tituloMeta": "ゴールのテキスト（空欄：既定のタイトル）",
+      "monedaMeta": "通貨記号",
+      "formatoMeta": "メインの数字",
+      "iconoMeta": "アイコン",
+      "mostrarUltimo": "最後に寄付した人を表示"
     },
     "opcion": {
       "300": "細い",
@@ -792,7 +798,13 @@
       "regalo": "ギフト",
       "perfil": "プロフィール写真",
       "oscuro": "ダーク",
-      "claro": "ライト"
+      "claro": "ライト",
+      "monto": "集まった額",
+      "porcentaje": "パーセント",
+      "restante": "残り",
+      "trofeo": "トロフィー",
+      "corazon": "ハート",
+      "estrella": "星"
     },
     "tipoSkin": {
       "overlays": "オーバーレイ",
@@ -869,7 +881,13 @@
     "newSub": "新規サブスク",
     "kicksGifted": "Kicks {amount}個",
     "keyboard": "キーボードとマウス",
-    "keyboardDesc": "押しているキーとマウスボタンをリアルタイムで表示します"
+    "keyboardDesc": "押しているキーとマウスボタンをリアルタイムで表示します",
+    "meta": {
+      "faltan": "あと {monto}",
+      "faltanCorto": "あと",
+      "cumplida": "ゴール達成！",
+      "deMeta": "{actual} / {meta}"
+    }
   },
   "teclado": {
     "bindings": {
@@ -1058,7 +1076,8 @@
     "youtubeTmpSaved": "YouTubeを手動チャンネルとして保存しました",
     "settingSaveFailed": "設定（{keys}）を保存できませんでした。接続を確認してください。",
     "seekNoDisponible": "曲のその部分はまだダウンロード中です",
-    "testOverlaySent": "オーバーレイにテストを送信しました"
+    "testOverlaySent": "オーバーレイにテストを送信しました",
+    "testGoalSent": "テスト寄付を送信しました"
   },
   "dictLang": {
     "title": "許可する言語"
@@ -1737,6 +1756,7 @@
     "forward": "進む",
     "news": "新着情報",
     "discord": "TikLiveTTS の Discord",
+    "tiktok": "TikLiveTTS の TikTok",
     "refresh": "すべて更新",
     "refreshed": "すべて更新しました"
   },
@@ -2408,6 +2428,10 @@
       "entrada": {
         "titulo": "入室アラート",
         "desc": "配信に入室した人を歓迎"
+      },
+      "meta-donaciones": {
+        "titulo": "寄付ゴール",
+        "desc": "全プラットフォームの寄付を合計したゴールの進捗バー"
       }
     },
     "alerta": {
@@ -2592,6 +2616,8 @@
   "temporada": {
     "ahoraNo": "今はしない",
     "saltar": "スキップ",
+    "silenciarMusica": "音楽をミュート",
+    "activarMusica": "音楽をオンにする",
     "proximamente": "近日公開",
     "siguiente": "次のセクション",
     "pestana": {
@@ -2714,7 +2740,12 @@
       "abrir": "開ける",
       "coste": "1回",
       "oPulsa": "または",
-      "espacio": "スペースキー"
+      "espacio": "スペースキー",
+      "repetido": {
+        "nombre": "すでに持っています！",
+        "descripcion": "コインで補填しました。そのままスピンを続けましょう。"
+      },
+      "notaPro": "Proは現在のプランが終了してから始まります。"
     },
     "banco": {
       "titulo": "Coin Bank",

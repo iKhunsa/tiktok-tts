@@ -706,7 +706,13 @@
       "disposicion": "Anordnung",
       "imagenAlerta": "Bild der Benachrichtigung",
       "posicionMouse": "Mausposition",
-      "colorTexto": "Textfarbe"
+      "colorTexto": "Textfarbe",
+      "metaMonto": "Zielbetrag",
+      "tituloMeta": "Text des Ziels (leer: Standardtitel)",
+      "monedaMeta": "Währungssymbol",
+      "formatoMeta": "Hauptzahl",
+      "iconoMeta": "Symbol",
+      "mostrarUltimo": "Letzten Spender anzeigen"
     },
     "opcion": {
       "300": "Dünn",
@@ -792,7 +798,13 @@
       "regalo": "Geschenk",
       "perfil": "Profilbild",
       "oscuro": "Dunkel",
-      "claro": "Hell"
+      "claro": "Hell",
+      "monto": "Gesammelt",
+      "porcentaje": "Prozent",
+      "restante": "Noch offen",
+      "trofeo": "Pokal",
+      "corazon": "Herz",
+      "estrella": "Stern"
     },
     "tipoSkin": {
       "overlays": "Overlays",
@@ -869,7 +881,13 @@
     "newSub": "Neues Abo",
     "kicksGifted": "{amount} Kicks",
     "keyboard": "Tastatur & Maus",
-    "keyboardDesc": "Zeigt live, welche Tasten und Maustasten du gerade drückst"
+    "keyboardDesc": "Zeigt live, welche Tasten und Maustasten du gerade drückst",
+    "meta": {
+      "faltan": "Noch {monto}",
+      "faltanCorto": "fehlen",
+      "cumplida": "Ziel erreicht!",
+      "deMeta": "{actual} von {meta}"
+    }
   },
   "teclado": {
     "bindings": {
@@ -1058,7 +1076,8 @@
     "youtubeTmpSaved": "YouTube als manuellen Kanal gespeichert",
     "settingSaveFailed": "Einstellung ({keys}) konnte nicht gespeichert werden. Verbindung prüfen.",
     "seekNoDisponible": "Dieser Teil des Songs wird noch heruntergeladen",
-    "testOverlaySent": "Test an das Overlay gesendet"
+    "testOverlaySent": "Test an das Overlay gesendet",
+    "testGoalSent": "Test-Spende gesendet"
   },
   "dictLang": {
     "title": "Erlaubte Sprachen"
@@ -1737,6 +1756,7 @@
     "forward": "Vor",
     "news": "Neuigkeiten",
     "discord": "TikLiveTTS-Discord",
+    "tiktok": "TikLiveTTS auf TikTok",
     "refresh": "Alles aktualisieren",
     "refreshed": "Alles aktualisiert"
   },
@@ -2408,6 +2428,10 @@
       "entrada": {
         "titulo": "Beitritts-Alert",
         "desc": "Begrüßt alle, die dem Stream beitreten"
+      },
+      "meta-donaciones": {
+        "titulo": "Spendenziel",
+        "desc": "Fortschrittsbalken zu deinem Spendenziel, über alle Plattformen"
       }
     },
     "alerta": {
@@ -2592,6 +2616,8 @@
   "temporada": {
     "ahoraNo": "Jetzt nicht",
     "saltar": "Überspringen",
+    "silenciarMusica": "Musik stummschalten",
+    "activarMusica": "Musik einschalten",
     "proximamente": "Demnächst",
     "siguiente": "Nächster Bereich",
     "pestana": {
@@ -2714,7 +2740,12 @@
       "abrir": "Öffnen",
       "coste": "Pro Drehung",
       "oPulsa": "oder drücke",
-      "espacio": "Leertaste"
+      "espacio": "Leertaste",
+      "repetido": {
+        "nombre": "Das hattest du schon!",
+        "descripcion": "Wir gleichen es mit Münzen aus, damit du weiterdrehen kannst."
+      },
+      "notaPro": "Dein Pro startet, sobald dein aktueller Plan endet."
     },
     "banco": {
       "titulo": "Coin Bank",

@@ -706,7 +706,13 @@
       "disposicion": "배치",
       "imagenAlerta": "알림 이미지",
       "posicionMouse": "마우스 위치",
-      "colorTexto": "글자 색"
+      "colorTexto": "글자 색",
+      "metaMonto": "목표 금액",
+      "tituloMeta": "목표 문구 (비우면 기본 제목)",
+      "monedaMeta": "통화 기호",
+      "formatoMeta": "주요 숫자",
+      "iconoMeta": "아이콘",
+      "mostrarUltimo": "마지막 후원자 표시"
     },
     "opcion": {
       "300": "가늘게",
@@ -792,7 +798,13 @@
       "regalo": "선물",
       "perfil": "프로필 사진",
       "oscuro": "다크",
-      "claro": "라이트"
+      "claro": "라이트",
+      "monto": "모인 금액",
+      "porcentaje": "퍼센트",
+      "restante": "남은 금액",
+      "trofeo": "트로피",
+      "corazon": "하트",
+      "estrella": "별"
     },
     "tipoSkin": {
       "overlays": "오버레이",
@@ -869,7 +881,13 @@
     "newSub": "새 구독",
     "kicksGifted": "Kicks {amount}개",
     "keyboard": "키보드와 마우스",
-    "keyboardDesc": "지금 누르고 있는 키와 마우스 버튼을 실시간으로 보여줍니다"
+    "keyboardDesc": "지금 누르고 있는 키와 마우스 버튼을 실시간으로 보여줍니다",
+    "meta": {
+      "faltan": "{monto} 남음",
+      "faltanCorto": "남음",
+      "cumplida": "목표 달성!",
+      "deMeta": "{meta} 중 {actual}"
+    }
   },
   "teclado": {
     "bindings": {
@@ -1058,7 +1076,8 @@
     "youtubeTmpSaved": "YouTube를 수동 채널로 저장했습니다",
     "settingSaveFailed": "설정({keys})을 저장하지 못했습니다. 연결을 확인하세요.",
     "seekNoDisponible": "곡의 해당 부분은 아직 다운로드 중입니다",
-    "testOverlaySent": "오버레이에 테스트를 보냈습니다"
+    "testOverlaySent": "오버레이에 테스트를 보냈습니다",
+    "testGoalSent": "테스트 후원을 보냈습니다"
   },
   "dictLang": {
     "title": "허용 언어"
@@ -1737,6 +1756,7 @@
     "forward": "앞으로",
     "news": "새 소식",
     "discord": "TikLiveTTS 디스코드",
+    "tiktok": "TikLiveTTS 틱톡",
     "refresh": "모두 새로고침",
     "refreshed": "모두 새로고침되었습니다"
   },
@@ -2408,6 +2428,10 @@
       "entrada": {
         "titulo": "방송 입장 알림",
         "desc": "방송에 입장한 시청자를 환영"
+      },
+      "meta-donaciones": {
+        "titulo": "후원 목표",
+        "desc": "모든 플랫폼의 후원을 합산한 목표 진행 막대"
       }
     },
     "alerta": {
@@ -2592,6 +2616,8 @@
   "temporada": {
     "ahoraNo": "나중에",
     "saltar": "건너뛰기",
+    "silenciarMusica": "음악 음소거",
+    "activarMusica": "음악 켜기",
     "proximamente": "곧 공개",
     "siguiente": "다음 섹션",
     "pestana": {
@@ -2714,7 +2740,12 @@
       "abrir": "열기",
       "coste": "1회",
       "oPulsa": "또는",
-      "espacio": "스페이스바"
+      "espacio": "스페이스바",
+      "repetido": {
+        "nombre": "이미 가지고 있어요!",
+        "descripcion": "코인으로 보상해 드렸으니 계속 돌려 보세요."
+      },
+      "notaPro": "현재 플랜이 끝나면 Pro가 시작됩니다."
     },
     "banco": {
       "titulo": "Coin Bank",
