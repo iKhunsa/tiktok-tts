@@ -380,6 +380,15 @@
     }
 
     /* Banners del pie del sidebar (Discord + TikTok): carrusel con la proporcion de las imagenes, uno encima del otro con fundido. */
+    .winter-banner { position: relative; display: block; flex-shrink: 0; aspect-ratio: 1521 / 720; margin: auto 12px 8px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #000; cursor: pointer; transition: transform var(--dur-1) var(--ease-out); }
+    .winter-banner[hidden] { display: none; }
+    .winter-banner:active { transform: scale(0.98); }
+    .winter-banner:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .winter-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* La nieve de la temporada, a escala del banner: cae lo que mide la caja, no la ventana. */
+    .winter-banner .temporada-nieve span { animation-name: winter-banner-cae; animation-duration: calc(var(--d) * 0.45); width: calc(var(--t) * 0.6); height: calc(var(--t) * 0.6); }
+    @keyframes winter-banner-cae { from { transform: translate3d(0, -8px, 0); } to { transform: translate3d(var(--v), 100px, 0); } }
+    .winter-banner:not([hidden]) + .banner-lateral { margin-top: 0; }
     .banner-lateral { position: relative; display: grid; flex-shrink: 0; aspect-ratio: 1521 / 720; margin: auto 12px 2px; border-radius: 12px; overflow: hidden; }
     .community-banner,
     .tiktok-banner { grid-area: 1 / 1; display: block; min-height: 0; opacity: 0; transition: opacity 300ms var(--ease-out); }

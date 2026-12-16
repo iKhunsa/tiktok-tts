@@ -1,4 +1,5 @@
 import { abrirVentanaTemporada } from './abrir-ventana.js';
+import { crearNieve } from './nieve.js';
 
 const boton = () => document.getElementById('titlebarSeason');
 
@@ -6,6 +7,15 @@ const boton = () => document.getElementById('titlebarSeason');
 export function iniciarBotonTemporada(temporada) {
   boton().hidden = false;
   boton().addEventListener('click', () => abrirVentanaTemporada(temporada));
+  iniciarBannerTemporada(temporada);
+}
+
+/** Banner del sidebar sobre el de Discord: abre la temporada y lleva su propia nieve. */
+function iniciarBannerTemporada(temporada) {
+  const banner = document.getElementById('bannerTemporada');
+  banner.hidden = false;
+  crearNieve(banner, 14);
+  banner.addEventListener('click', () => abrirVentanaTemporada(temporada));
 }
 
 /** Punto rojo del boton: hay algo por reclamar (una mision completa). Lo enciende quien gestiona las misiones. */

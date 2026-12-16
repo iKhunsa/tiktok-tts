@@ -8,6 +8,8 @@ import {
 import { iniciarBotonTemporada } from './boton.js';
 import { mostrarAnuncio } from './anuncio.js';
 import { reproducirIntro } from './video-intro.js';
+import { alternarSilencio, alCambiarMusica, iniciarMusica, irACalma, musicaSilenciada, musicaSonando } from './musica.js';
+import { vincularBotonMusica } from './boton-musica.js';
 
 export { marcarTemporadaPendiente } from './boton.js';
 
@@ -27,6 +29,7 @@ export function iniciarTemporada() {
   const temporada = temporadaVigente(new Date(), forzada);
   if (!temporada) return darPorCerrada();
   iniciarBotonTemporada(temporada);
+  vincularBotonMusica({ sonando: musicaSonando, silenciada: musicaSilenciada, alternar: alternarSilencio, alCambiar: alCambiarMusica });
 
   const modo = temporadaModoPrueba();
   let resuelto = false;
@@ -44,7 +47,10 @@ function mostrarEntrada(temporada, repetir) {
   const anunciar = () => mostrarAnuncio(temporada, darPorCerrada);
   if (temporada.intro && (repetir || !videoVisto(temporada.id))) {
     marcarVideoVisto(temporada.id); // al empezar: cerrar la app a medias no lo repite
-    reproducirIntro(temporada.intro, anunciar);
+    reproducirIntro(temporada.intro, anunciar, {
+      alEmpezar: () => temporada.musica && iniciarMusica(temporada.musica, temporada.musica.inicioIntro),
+      alSaltar: irACalma,
+    });
   } else if (repetir || !temporadaAnunciada(temporada.id)) {
     anunciar();
   } else {

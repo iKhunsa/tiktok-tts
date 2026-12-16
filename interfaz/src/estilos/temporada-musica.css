@@ -1,0 +1,9 @@
+/* Boton de silencio de la musica de la temporada: esquina inferior izquierda, tenue hasta que se acerca el puntero. */
+.temporada-musica { position: fixed; left: 24px; bottom: 24px; z-index: 2700; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.4); color: #fafafa; cursor: pointer; opacity: 0.4; transition: opacity 200ms ease-out, transform 160ms ease-out; animation: temporada-musica-aparece 400ms ease-out both; -webkit-app-region: no-drag; }
+.temporada-musica img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
+.temporada-musica:active { transform: scale(0.97); }
+.temporada-musica:focus-visible { opacity: 1; outline: 2px solid #fafafa; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .temporada-musica:hover { opacity: 0.95; } }
+@keyframes temporada-musica-aparece { from { opacity: 0; } }
+/* En la ventana de la temporada la esquina izquierda lleva el aviso de fechas: el boton pasa a la derecha. */
+.temporada-ventana .temporada-musica { left: auto; right: 24px; }

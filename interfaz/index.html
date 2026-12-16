@@ -64,6 +64,7 @@
   <div class="titlebar-nav">
     <button id="titlebarBack" class="titlebar-btn" disabled data-i18n-title="titlebar.back" data-i18n-aria-label="titlebar.back"><img class="icon-inline" src="icons/arrow_back.svg" alt=""></button>
     <button id="titlebarForward" class="titlebar-btn" disabled data-i18n-title="titlebar.forward" data-i18n-aria-label="titlebar.forward"><img class="icon-inline" src="icons/arrow_forward.svg" alt=""></button>
+    <button id="titlebarRefresh" class="titlebar-btn" data-i18n-title="titlebar.refresh" data-i18n-aria-label="titlebar.refresh"><img class="icon-inline" src="icons/refresh.svg" alt=""></button>
   </div>
   <div class="titlebar-actions">
     <button id="titlebarSeason" class="titlebar-btn titlebar-season" hidden data-i18n-title="temporada.winter.abrir" data-i18n-aria-label="temporada.winter.abrir">
@@ -80,8 +81,9 @@
       <img class="icon-inline" src="icons/newspaper.svg" alt="">
       <span class="titlebar-news-label" data-i18n="titlebar.news">Novedades</span>
     </button>
-    <button id="titlebarRefresh" class="titlebar-btn" data-i18n-title="titlebar.refresh" data-i18n-aria-label="titlebar.refresh"><img class="icon-inline" src="icons/refresh.svg" alt=""></button>
     <button id="titlebarDiscord" class="titlebar-btn" data-i18n-title="titlebar.discord" data-i18n-aria-label="titlebar.discord"><img class="icon-inline" src="icons/discord.svg" alt=""></button>
+    <a id="titlebarTiktok" class="titlebar-btn" href="https://www.tiktok.com/@tiklivetts" target="_blank" rel="noopener" data-i18n-title="titlebar.tiktok" data-i18n-aria-label="titlebar.tiktok"><img class="icon-inline" src="icons/tiktok.svg" alt=""></a>
+    <button id="titlebarPortalView" class="titlebar-btn" onclick="togglePortalView()" data-i18n-title="footer.portalView" data-i18n-aria-label="footer.portalView"><img class="icon-inline" src="icons/public.svg" alt=""></button>
   </div>
 </header>
 
@@ -148,6 +150,10 @@
         <span data-i18n="nav.settings">Ajustes de voz</span>
       </button>
     </nav>
+
+    <button type="button" id="bannerTemporada" class="winter-banner" hidden data-i18n-aria-label="temporada.winter.abrir">
+      <img src="asset/ads/sidebar/winter-season.webp" width="1521" height="720" loading="lazy" decoding="async" alt="">
+    </button>
 
     <div class="banner-lateral" id="bannerLateral">
       <a href="https://discord.com/invite/mwY859tcQK" target="_blank" rel="noopener" class="community-banner">

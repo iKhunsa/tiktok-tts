@@ -3,13 +3,15 @@ import { crearNieve } from './nieve.js';
 import { abrirVentanaTemporada } from './abrir-ventana.js';
 import { marcarTemporadaAnunciada } from './estado.js';
 import { sugerirBotonTemporada } from './boton.js';
+import { detenerMusica } from './musica.js';
 
 const SALIDA_MS = 220;
 
 /**
  * Pantalla de bienvenida de una temporada, a ventana completa y con un unico boton grande ("Descubre mas") y, debajo, un
  * "Ahora no" discreto. Se muestra una sola vez por cuenta: cualquiera de las dos salidas (o Esc) la marca como vista.
- * Entrar abre la ventana de la temporada; "Ahora no" hace latir el boton de la barra de titulo para que sepan donde esta.
+ * Entrar abre la ventana de la temporada (la musica sigue hasta que se cierre); "Ahora no" (o Esc) corta la musica y hace latir
+ * el boton de la barra de titulo para que sepan donde esta.
  */
 export function mostrarAnuncio(temporada, alCerrar) {
   const overlay = document.createElement('div');
@@ -34,15 +36,16 @@ export function mostrarAnuncio(temporada, alCerrar) {
     overlay.classList.add('is-saliendo');
     setTimeout(() => { overlay.remove(); despues?.(); alCerrar?.(); }, SALIDA_MS);
   };
+  const rechazar = () => { detenerMusica(); cerrar(sugerirBotonTemporada); };
   function alTeclear(evento) {
     if (evento.key !== 'Escape') return;
     evento.preventDefault();
     evento.stopPropagation();
-    cerrar(sugerirBotonTemporada);
+    rechazar();
   }
   document.addEventListener('keydown', alTeclear, true);
   overlay.querySelector('[data-descubrir]').addEventListener('click', () => cerrar(() => abrirVentanaTemporada(temporada)));
-  overlay.querySelector('[data-ahora-no]').addEventListener('click', () => cerrar(sugerirBotonTemporada));
+  overlay.querySelector('[data-ahora-no]').addEventListener('click', rechazar);
   overlay.tabIndex = -1; // el foco entra al dialogo sin marcar el boton: Tab llega primero a "Descubre mas"
   overlay.focus({ preventScroll: true });
 }

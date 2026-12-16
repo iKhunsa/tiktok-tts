@@ -43,6 +43,8 @@
 .titlebar-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); color: var(--text); }
 .titlebar-btn:hover:not(:disabled) .icon-inline { opacity: 1; }
 .titlebar-btn:active:not(:disabled) { transform: scale(0.94); }
+.titlebar-btn.active { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+.titlebar-btn.active .icon-inline { opacity: 1; }
 .titlebar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .titlebar-btn:disabled { opacity: 0.3; cursor: default; }
 

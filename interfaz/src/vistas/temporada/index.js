@@ -7,6 +7,8 @@ import '../../estilos/temporada-aviso.css';
 import { cargarIdioma, idiomaGuardado, aplicarTraducciones, t } from '../../nucleo/i18n/i18n.js';
 import { TEMPORADAS } from '../../componentes/temporada/catalogo.js';
 import { crearNieve } from '../../componentes/temporada/nieve.js';
+import { vincularBotonMusica } from '../../componentes/temporada/boton-musica.js';
+import { musicaRemota } from '../../componentes/temporada/musica-remota.js';
 import { crearPanelInicio } from './paneles/inicio.js';
 import { crearPanelLuckyDrop } from './paneles/lucky-drop.js';
 import { crearPanelPase } from './paneles/pase.js';
@@ -98,6 +100,7 @@ function iniciarTeclado() {
 async function iniciar() {
   await Promise.all([cargarIdioma(idiomaGuardado() || 'es'), identificarCuenta()]); // la cuenta, antes de leer lo suyo
   montar();
+  vincularBotonMusica(musicaRemota); // si la musica de la temporada suena en la ventana principal, aqui se silencia
   iniciarTeclado();
 }
 
