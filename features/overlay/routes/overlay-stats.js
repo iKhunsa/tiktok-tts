@@ -5,9 +5,10 @@ const { rankTop } = require('../state/rank-top');
 const { MAX_TOP_ROWS } = require('../state/top-limits');
 const { totalViewerCount } = require('../state/total-viewer-count');
 
-function overlayStats(state) {
+function overlayStats(state, goal) {
   return (_req, res) => {
     res.json({
+      goal,
       followCount: state.followCount,
       baseFollowerCount: state.baseFollowerCount,
       viewerCount: totalViewerCount(state.viewerCountByChannel),

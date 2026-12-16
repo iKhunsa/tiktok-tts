@@ -28,6 +28,7 @@ const REQUIRED = [
   'overlay-evento.html',
   'overlay-gif.html',
   'overlay-contador-likes.html',
+  'overlay-meta-donaciones.html',
   'overlay-musica.html',
   'assets',
   path.join('locales', 'es.json'),

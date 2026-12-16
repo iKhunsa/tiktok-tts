@@ -26,6 +26,11 @@ const { totalViewerCount } = require('./state/total-viewer-count');
 const mcpRegistry = require('../../core/contracts/mcp-registry');
 const { getConfigSnapshot } = require('../../core/config-snapshot');
 
+const { createGoal } = require('./goal/goal-store');
+const { addDonation } = require('./goal/add-donation');
+const { donationUsd } = require('./goal/donation-usd');
+const { setGoal, resetGoal, testGoal } = require('./goal/goal-routes');
+
 const { overlayStats } = require('./routes/overlay-stats');
 const { giftsList } = require('./routes/gifts-list');
 const { testGift } = require('./routes/test-gift');
@@ -43,7 +48,15 @@ module.exports = {
   register({ app, bus, logger }) {
     const state = createOverlayState();
     state.likePendingTimers = new Map();
-    const deps = { state, bus, logger };
+    const goalStore = createGoal(logger);
+    goalStore.load();
+    const deps = { state, bus, logger, goalStore };
+
+    // La meta es de la cuenta: al cambiar de cuenta se carga la suya y los overlays abiertos se actualizan.
+    bus.on('account:changed', () => {
+      goalStore.load();
+      bus.emit('ws:broadcast', { type: 'goal', ...goalStore.goal });
+    }, 'overlay');
 
     app.get('/api/overlays/acceso', (_req, res) => {
       res.set('Cache-Control', 'no-store').json(overlayAccess(bus));
@@ -75,6 +88,7 @@ module.exports = {
         giftName: info.giftName, giftId: info.giftId, giftPictureUrl: info.giftPictureUrl,
         kind: info.kind, amount: info.amount, repeatCount: info.repeatCount, usdValue, avatar: info.avatar || null, timestamp: Date.now(),
       });
+      addDonation(deps, { user, avatar: info.avatar, platform: payload.platform, usd: donationUsd({ platform: payload.platform, kind: info.kind, amount: info.amount, usdValue }) });
     }, 'overlay');
 
     bus.on('canal:follow', (payload) => {
@@ -152,6 +166,7 @@ module.exports = {
           amount: raw.amount || '', color: raw.color || '', sticker: (raw.sticker && raw.sticker.url) || null,
           channel, timestamp: Date.now(),
         });
+        addDonation(deps, { user: cleanNick(authorName, null), platform, usd: donationUsd({ platform, kind: 'superchat', amount: raw.amount }) });
       }
     }, 'overlay');
 
@@ -192,7 +207,10 @@ module.exports = {
     }, 'overlay');
 
     // ── Rutas ─────────────────────────────────────────────────────────────
-    app.get('/api/overlay-stats', overlayStats(state));
+    app.get('/api/overlay-stats', overlayStats(state, goalStore.goal));
+    app.post('/api/goal/set', setGoal(deps));
+    app.post('/api/goal/reset', resetGoal(deps));
+    app.post('/api/test/goal', testGoal(deps));
     app.get('/api/gifts-list', giftsList(logger));
     app.post('/api/test/gift', testGift(deps));
     app.post('/api/test/follow', testFollow(deps));

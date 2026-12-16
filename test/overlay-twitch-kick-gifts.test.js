@@ -2,6 +2,12 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+
+// La meta de donaciones guarda su progreso en DATA_BASE: que apunte a una carpeta temporal, no al repo.
+process.env.TIKTOK_USER_DATA_PATH = fs.mkdtempSync(path.join(os.tmpdir(), 'tiklive-test-'));
 const overlay = require('../features/overlay');
 
 function registerOverlay() {
@@ -34,9 +40,9 @@ test('canal:gift de Twitch (cheer) llega al broadcast con kind/amount, sin usdVa
   resetOverlay();
   bus.emit('canal:gift', { platform: 'twitch', channel: 'kintsu99', raw: { kind: 'cheer', tags: { bits: '100', 'display-name': 'Fulano', 'user-id': '1' } } });
 
-  assert.strictEqual(broadcasts.length, 1);
-  const g = broadcasts[0];
-  assert.strictEqual(g.type, 'gift');
+  const regalos = broadcasts.filter((b) => b.type === 'gift');
+  assert.strictEqual(regalos.length, 1);
+  const g = regalos[0];
   assert.strictEqual(g.platform, 'twitch');
   assert.strictEqual(g.kind, 'cheer');
   assert.strictEqual(g.amount, 100);
@@ -52,9 +58,9 @@ test('plataforma:evento de Kick: kicks.gifted se remapea a canal:gift', () => {
     datos: { sender: { user_id: 55, username: 'kickuser' }, gift: { amount: 20 } },
   });
 
-  assert.strictEqual(broadcasts.length, 1);
-  const g = broadcasts[0];
-  assert.strictEqual(g.type, 'gift');
+  const regalos = broadcasts.filter((b) => b.type === 'gift');
+  assert.strictEqual(regalos.length, 1);
+  const g = regalos[0];
   assert.strictEqual(g.platform, 'kick');
   assert.strictEqual(g.kind, 'kicksgift');
   assert.strictEqual(g.amount, 20);

@@ -30,6 +30,7 @@ export default defineConfig({
         'overlay-social': entry('overlay-social.html'),
         'overlay-evento': entry('overlay-evento.html'),
         'overlay-contador-likes': entry('overlay-contador-likes.html'),
+        'overlay-meta-donaciones': entry('overlay-meta-donaciones.html'),
         'overlay-musica': entry('overlay-musica.html'),
         'overlay-gif': entry('overlay-gif.html'),
         'overlay-escena': entry('overlay-escena.html'),

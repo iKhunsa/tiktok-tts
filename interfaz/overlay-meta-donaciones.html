@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Overlay — Meta de donaciones</title>
+  <link rel="stylesheet" href="./compartido/tema-overlay.css">
+  <link rel="stylesheet" href="./compartido/estilo/estilo-texto.css">
+  <link rel="stylesheet" href="./compartido/estilo/skins-tarjeta.css">
+  <style>
+    /* html:root y no :root: Vite enlaza tema-overlay.css despues de este bloque y su :root ganaria. */
+    html:root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --accent-claro: color-mix(in srgb, var(--accent) 55%, #fff);
+    }
+    body {
+      background: transparent;
+      width: 420px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px 16px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      background: rgba(10, 10, 12, var(--bg-alpha));
+      color: #fff;
+    }
+
+    /* Insignia: icono base (mascara tenida con el color principal) o el GIF elegido */
+    .insignia {
+      position: relative;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 25%, var(--accent-claro), var(--accent) 62%, color-mix(in srgb, var(--accent) 70%, #000));
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+    .insignia.con-gif { background: none; box-shadow: none; overflow: hidden; }
+    .icono {
+      width: 34px;
+      height: 34px;
+      background: #fff;
+      -webkit-mask: var(--icono) center / contain no-repeat;
+      mask: var(--icono) center / contain no-repeat;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+    }
+    .con-gif .icono { display: none; }
+    .insignia::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid var(--accent);
+      opacity: 0;
+    }
+    .celebra .insignia { animation: festejo 0.6s var(--ease-out); }
+    .celebra .insignia::after { animation: halo 0.8s var(--ease-out); }
+    @keyframes festejo { 35% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    @keyframes halo { from { opacity: 0.85; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+
+    .cuerpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .titulo {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.3s var(--ease-out);
+    }
+    .chip[hidden] { display: none; }
+    .chip .check { display: none; width: 12px; height: 12px; background: #fff; -webkit-mask: url(icons/check.svg) center / contain no-repeat; mask: url(icons/check.svg) center / contain no-repeat; }
+    .cumplida .chip { background: var(--accent); }
+    .cumplida .chip .check { display: inline-block; }
+
+    .cifra { position: relative; display: flex; align-items: baseline; gap: 6px; line-height: 1.05; white-space: nowrap; }
+    .principal { font-size: 34px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+    .de { font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.68); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+    /* +N de la ultima donacion: sube y se desvanece */
+    .suma { position: absolute; right: 0; top: 2px; font-size: 14px; font-weight: 700; color: var(--accent-claro); opacity: 0; font-variant-numeric: tabular-nums; }
+    .suma.visible { animation: suma 1.3s var(--ease-out); }
+    @keyframes suma {
+      0% { opacity: 0; transform: translateY(6px); }
+      15% { opacity: 1; transform: none; }
+      70% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+
+    /* Barra: el relleno mide siempre el 100 % y se desliza (translateX), asi sus puntas no se deforman */
+    .barra { position: relative; height: 10px; overflow: hidden; border-radius: 5px; background: rgba(255, 255, 255, 0.14); }
+    .relleno {
+      position: absolute;
+      inset: 0;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-claro));
+      transform: translateX(calc((var(--p, 0) - 1) * 100%));
+      transition: transform 0.7s var(--ease-out);
+    }
+    .relleno::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+      transform: translateX(-100%);
+    }
+    .relleno.brilla::after { animation: brillo 0.9s var(--ease-out); }
+    @keyframes brillo { to { transform: translateX(100%); } }
+    .cumplida .relleno { box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent); }
+
+    /* Pie: "faltan X" o la ultima persona que dono; se alternan con un fundido con desenfoque */
+    .pie { display: grid; height: 20px; font-size: 13px; }
+    .pie > * { grid-area: 1 / 1; display: flex; align-items: center; min-width: 0; }
+    .resto { color: rgba(255, 255, 255, 0.75); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), filter 0.2s var(--ease-out); }
+    .ultimo { gap: 7px; opacity: 0; transform: translateY(5px); filter: blur(2px); transition: opacity 0.16s var(--ease-out), transform 0.16s var(--ease-out), filter 0.16s var(--ease-out); }
+    .ver-ultimo .resto { opacity: 0; transform: translateY(-5px); filter: blur(2px); }
+    .ver-ultimo .ultimo { opacity: 1; transform: none; filter: none; transition-duration: 0.22s; }
+    .avatar { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+    .ultimo .platform-icon { flex-shrink: 0; display: inline-flex; width: 12px; height: 12px; color: rgba(255, 255, 255, 0.75); }
+    .ultimo .platform-icon svg { width: 100%; height: 100%; }
+    .donante { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .monto { flex-shrink: 0; font-weight: 700; color: var(--accent-claro); font-variant-numeric: tabular-nums; }
+
+    /* Movimiento reducido: sin desplazamientos ni brillos; la barra sigue su valor y los cambios se funden */
+    body.reduce-motion .celebra .insignia, body.reduce-motion .celebra .insignia::after, body.reduce-motion .suma.visible, body.reduce-motion .relleno.brilla::after { animation: none; }
+    body.reduce-motion .relleno { transition: none; }
+    body.reduce-motion .resto, body.reduce-motion .ultimo, body.reduce-motion .ver-ultimo .resto, body.reduce-motion .ver-ultimo .ultimo { transform: none; filter: none; transition: opacity 0.2s linear; }
+    @media (prefers-reduced-motion: reduce) {
+      .celebra .insignia, .celebra .insignia::after, .suma.visible, .relleno.brilla::after { animation: none; }
+      .relleno { transition: none; }
+      .resto, .ultimo, .ver-ultimo .resto, .ver-ultimo .ultimo { transform: none; filter: none; transition: opacity 0.2s linear; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="tarjeta">
+    <div class="insignia" id="insignia" aria-hidden="true"><span class="icono" id="icono"></span></div>
+    <div class="cuerpo">
+      <div class="cabecera">
+        <div class="titulo" id="titulo" data-i18n="overlayCat.ov.meta-donaciones.titulo">Meta de donaciones</div>
+        <div class="chip" id="chip"><span class="check" aria-hidden="true"></span><span id="chipTexto">0%</span></div>
+      </div>
+      <div class="cifra">
+        <span class="principal" id="principal">0</span>
+        <span class="de" id="de"></span>
+        <span class="suma" id="suma"></span>
+      </div>
+      <div class="barra" id="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="relleno" id="relleno"></div>
+      </div>
+      <div class="pie">
+        <div class="resto" id="resto"></div>
+        <div class="ultimo" id="ultimo"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./overlay-meta-donaciones.js"></script>
+</body>
+</html>
