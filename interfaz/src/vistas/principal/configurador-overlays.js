@@ -132,6 +132,7 @@ async function testRanking(endpoint, sentKey) {
 
 export const testTopLikers = () => testRanking('/api/test/likes', 'toast.testLikesSent');
 export const testTopDonors = () => testRanking('/api/test/donors', 'toast.testDonorsSent');
+export const testMeta = () => testRanking('/api/test/goal', 'toast.testGoalSent');
 export const testViewers = () => testRanking('/api/test/viewers', 'toast.testViewersSent');
 
 async function enviarTest(endpoint, cuerpo, claveEnviado) {
@@ -165,6 +166,7 @@ const TESTS_OVERLAY = {
   likes: testTopLikers,
   viewers: testViewers,
   'contador-likes': testTopLikers,
+  'meta-donaciones': testMeta,
   musica: () => testEvento({ type: 'music-test' }),
 };
 

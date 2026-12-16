@@ -85,6 +85,18 @@ function ajustar() {
   }
 }
 
+// Un cambio que solo toca los ajustes propios de un .epik (`x.*`) se aplica en la pagina ya cargada: recargar el
+// iframe lo deja en blanco un instante en cada clic. true = aplicado; false = hay que recargar.
+const sinAjustesEpik = (url) => [...new URL(url).searchParams].filter(([clave]) => !clave.startsWith('x.')).join('&');
+function aplicarAjustesEpikEnVivo(iframe, anterior, nueva) {
+  if (sinAjustesEpik(anterior) !== sinAjustesEpik(nueva) || new URL(anterior).pathname !== new URL(nueva).pathname) return false;
+  try {
+    return iframe.contentWindow.__epikActualizar?.(new URL(nueva).search) === true;
+  } catch {
+    return false;
+  }
+}
+
 function agregar(id) {
   if (capas.has(id)) return;
   // Recien se agrega a ESTA escena (todavia no estaba en su lista de capas) y nadie la pre-sembro a mano
@@ -117,7 +129,7 @@ function agregar(id) {
       const nueva = sinZ(urlVistaPrevia(id));
       // Tras un gesto en vivo el overlay ya esta como dice la URL nueva: se recuerda sin recargar.
       if (estado.yaAplicada) estado.yaAplicada = false;
-      else if (nueva !== estado.url) iframe.src = urlVistaPrevia(id);
+      else if (nueva !== estado.url && !aplicarAjustesEpikEnVivo(iframe, estado.url, nueva)) iframe.src = urlVistaPrevia(id);
       estado.url = nueva;
       pintarCapas();
       aplicarOrden();

@@ -81,6 +81,15 @@ export async function montarEpik({ id, tipo, overlay = tipo, cfgBase, textos, pa
     else if (pendientes.push(mensaje) > MAX_PENDIENTES) pendientes.shift();
   };
 
+  // Gancho del editor de canvas: aplica en vivo los ajustes propios (`x.*`) sin recargar la pagina, que haria
+  // desaparecer el diseno un instante en cada cambio. false = todavia no esta listo: el editor recarga.
+  window.__epikActualizar = (query) => {
+    if (!listo) return false;
+    Object.assign(config, leerConfig(esquemaEpik(manifest.campos), new URLSearchParams(query)));
+    mandar({ epik: 1, tipo: 'config', datos: { config, textos } });
+    return true;
+  };
+
   window.addEventListener('message', ({ source, data }) => {
     if (source !== marco.contentWindow || data?.epik !== 1 || data.tipo !== 'listo') return;
     mandar({ epik: 1, tipo: 'config', datos: { config, textos } });

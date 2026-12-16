@@ -15,6 +15,7 @@ const FAMILIAS = {
   chat: ['chat', 'chat-tiktok', 'chat-twitch', 'chat-youtube', 'chat-kick'],
   creditos: ['creditos'],
   social: ['social'],
+  meta: ['meta-donaciones'],
 };
 const OVERLAYS_SOPORTADOS = Object.values(FAMILIAS).flat();
 /** Familia a la que pertenece un overlay (id del acordeon), o null si ese overlay no acepta .epik. */

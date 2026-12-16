@@ -38,7 +38,7 @@ test('una capa GIF se lee de su URL con los mismos campos con que se escribe', a
 test('las tres alertas aceptan un GIF, pero el campo no se dibuja en los ajustes de cada overlay', async () => {
   const { ESQUEMAS } = await importar('interfaz/compartido/estilo/esquemas.js');
   const { EVENTOS_ALERTA } = await importar('interfaz/compartido/eventos-alerta.js');
-  const alertas = ['alertas', 'alertas-social', ...Object.keys(EVENTOS_ALERTA)];
+  const alertas = ['alertas', 'alertas-social', 'meta-donaciones', ...Object.keys(EVENTOS_ALERTA)];
   for (const id of alertas) {
     const campo = ESQUEMAS[id].find(({ clave }) => clave === 'gifAlerta');
     assert.ok(campo, `${id} sin gifAlerta`);
@@ -100,7 +100,7 @@ test('las alertas aceptan un sonido y su volumen por la URL, y solo suena si es 
   const { ESQUEMAS } = await importar('interfaz/compartido/estilo/esquemas.js');
   const { EVENTOS_ALERTA } = await importar('interfaz/compartido/eventos-alerta.js');
   const { construirQuery, leerConfig } = await importar('interfaz/compartido/estilo/query.js');
-  const alertas = ['alertas', 'alertas-social', ...Object.keys(EVENTOS_ALERTA)];
+  const alertas = ['alertas', 'alertas-social', 'meta-donaciones', ...Object.keys(EVENTOS_ALERTA)];
   for (const id of alertas) {
     const sonido = ESQUEMAS[id].find(({ clave }) => clave === 'sonidoAlerta');
     const volumen = ESQUEMAS[id].find(({ clave }) => clave === 'sonidoVolumen');

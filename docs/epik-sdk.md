@@ -28,7 +28,7 @@ Templete Overlay/
 │  ├─ epik.js               ← SDK v1 (se copia solo dentro de cada paquete)
 │  └─ epik-animaciones.css  ← las animaciones de entrada/salida de la app (copia)
 ├─ plantillas/
-│  └─ <familia>/            ← una plantilla por familia (musica, ranking, contador, alerta, chat, creditos, social)
+│  └─ <familia>/            ← una plantilla por familia (musica, ranking, contador, alerta, chat, creditos, social, meta)
 ├─ herramientas/
 │  ├─ empaquetar.js         ← carpeta → archivo .epik (valida igual que la app)
 │  ├─ simulador.js/.html    ← prueba el diseño con datos de ejemplo, sin abrir la app
@@ -119,7 +119,7 @@ Si el ZIP trae todo dentro de una sola carpeta, la app lo aplana sola.
 | `formato` | sí | siempre `"epik"` |
 | `sdk` | sí | siempre `1` |
 | `id` | sí | minúsculas, números y guiones, 3 a 48 (`^[a-z0-9][a-z0-9-]{2,47}$`). **Mismo id = actualización** |
-| `overlay` | sí | familia del diseño (`musica`, `ranking`, `contador`, `alerta`, `chat`, `creditos`, `social`; ver sección 9) |
+| `overlay` | sí | familia del diseño (`musica`, `ranking`, `contador`, `alerta`, `chat`, `creditos`, `social`, `meta`; ver sección 9) |
 | `nombre` | sí | hasta 60. Es lo que ve el streamer en la lista y en el selector de skins |
 | `version` | sí | hasta 20 (usar semver: `1.2.0`) |
 | `autor` | no | hasta 60 (por defecto `Epik`) |
@@ -276,7 +276,7 @@ body:not(.epik-mostrar-barra) .barra { display: none; }
 | diseño → app | `listo` | — |
 | app → diseño | `config` | `{ config, textos }` |
 | app → diseño | `a11y` | `{ movimientoReducido }` |
-| app → diseño | los de su familia (`cancion`, `ranking`, `contador`, `alerta`, `mensaje`, `creditos`, `social`) | ver su ficha (sección 7) |
+| app → diseño | los de su familia (`cancion`, `ranking`, `contador`, `alerta`, `mensaje`, `creditos`, `social`, `meta`) | ver su ficha (sección 7) |
 
 Tipos desconocidos llegan igual como eventos (`epik.on('<tipo>', fn)`): así un diseño viejo no se rompe
 cuando la app agregue datos nuevos.
@@ -311,6 +311,7 @@ hay que respetar, los casos que hay que probar y el esqueleto de `script.js`:
 | `chat` | Chat unificado y los chats de TikTok, Twitch, YouTube y Kick | `mensaje` | `KIT/docs/tipos/chat.md` |
 | `creditos` | Créditos | `creditos` | `KIT/docs/tipos/creditos.md` |
 | `social` | Social (últimos seguidores y compartidos) | `social` | `KIT/docs/tipos/social.md` |
+| `meta` | Meta de donaciones | `meta` | `KIT/docs/tipos/meta.md` |
 
 Reglas comunes a todos los datos: nombres en español, URLs absolutas, foto con `avatarRespaldo` (nunca falla) y
 `null` en lo que no se sabe. Un diseño solo recibe lo de su familia.
@@ -348,6 +349,7 @@ Consecuencias prácticas:
 | `chat` | Chat unificado y los chats de TikTok, Twitch, YouTube y Kick | `mensaje` | `KIT/docs/tipos/chat.md` |
 | `creditos` | Créditos | `creditos` | `KIT/docs/tipos/creditos.md` |
 | `social` | Social (últimos seguidores y compartidos) | `social` | `KIT/docs/tipos/social.md` |
+| `meta` | Meta de donaciones | `meta` | `KIT/docs/tipos/meta.md` |
 
 Un `.epik` aparece en **todos** los overlays de su familia. Soltarlo en el acordeón de otra familia lo rechaza con un
 aviso que dice dónde va. Cada familia trae su plantilla integrada en la app (`plantilla-<familia>`, no se elimina,
@@ -431,6 +433,7 @@ cambio visible para el nativo) y el **anfitrión** de la familia traduce esos da
 | `alerta` | `overlay-alertas.js`, `overlay-alertas-social.js`, `overlay-evento.js` | `fuente-alerta.js` (+ `imagen-regalo.js`) | `anfitrion-alerta.js` (lleva la cola: `alerta` → `null` tras `duracion`) |
 | `chat` | `overlay-chat.js` (también los de una plataforma) | `fuente-chat.js` | `anfitrion-chat.js` |
 | `creditos` · `social` | `overlay-creditos.js`, `overlay-social.js` | `fuente-creditos.js` | `anfitrion-creditos.js` |
+| `meta` | `overlay-meta-donaciones.js` | `fuente-meta.js` (+ `calcular-meta.js`) | `anfitrion-meta.js` (suma el sonido de la donación: el `.epik` no tiene audio) |
 
 - Cada `overlay-*.js` llama `elegirEntrada({ nativo, epik })` (`compartido/epik/anfitrion.js`): con skin `epik:<id>`
   importa el anfitrión, si no corre `nativo()`.

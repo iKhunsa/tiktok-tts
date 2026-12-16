@@ -2,6 +2,7 @@ import { camposAnimacion, camposChat } from './campos-chat.js';
 import { camposRanking } from './campos-ranking.js';
 import { camposOverlayFijo } from './campos-overlay-fijo.js';
 import { camposMusica } from './campos-musica.js';
+import { camposMeta } from './campos-meta.js';
 import { valoresPorDefecto } from './query.js';
 import { EVENTOS_ALERTA } from '../eventos-alerta.js';
 
@@ -98,6 +99,8 @@ const BASE = {
   ],
   'alertas-social': [campoImagenAlerta('icono'), campoPosicionTexto(), campoGifAlerta(), ...camposGifAlertaMedida(), ...camposSonidoAlerta(), colorAcento, opacidadFondo(0.9), ...camposOverlayFijo({ texto: true }), ...ANIMACION_ALERTA],
   'contador-likes': [colorAcento, opacidadFondo(0.8), ...camposOverlayFijo({ texto: false })],
+  // GIF y sonido son los mismos campos ocultos de las alertas: sus paneles del editor se activan solos al verlos aqui.
+  'meta-donaciones': [...camposMeta(), campoGifAlerta(), ...camposGifAlertaMedida(), ...camposSonidoAlerta(), colorAcento, opacidadFondo(0.85), ...camposOverlayFijo({ texto: false })],
   teclado: [
     { clave: 'tema', param: 'tema', tipo: 'opcion', def: 'oscuro', opciones: ['oscuro', 'claro'], opcionesTraducidas: ['oscuro', 'claro'], ui: 'botones', grupo: 'base' },
     { clave: 'posicionMouse', param: 'mp', tipo: 'opcion', def: 'derecha', opciones: ['derecha', 'izquierda'], opcionesTraducidas: ['derecha', 'izquierda'], ui: 'botones', grupo: 'base' },
@@ -119,7 +122,7 @@ const CON_EPIK = new Set([
   'musica', 'likes', 'donadores', 'viewers', 'contador-likes',
   'alertas', 'alertas-social', ...Object.keys(EVENTOS_ALERTA),
   'chat', ...Object.keys(CHATS_POR_PLATAFORMA),
-  'creditos', 'social',
+  'creditos', 'social', 'meta-donaciones',
 ]);
 const conEpik = (esquema) => esquema.map((campo) => (campo.clave === 'skin' ? { ...campo, aceptaEpik: true } : campo));
 
