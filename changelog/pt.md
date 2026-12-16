@@ -1,4 +1,31 @@
-## [1.12.2] — 2026-11-19
+## [1.13.0] — 2026-12-15
+
+### Winter Season
+- Nova temporada de inverno, ativa de 1.º de dezembro a 15 de janeiro: botão na barra de título, anúncio de boas-vindas e janela própria do evento.
+- **Pass de missões**: 9 missões que dão moedas: seguir o TikLiveTTS no TikTok, se inscrever no YouTube, entrar no Discord, transmitir por 4 e 8 horas, usar 3 skins diferentes, fazer multistream, ler 100 mensagens do chat com o TTS e tocar 15 músicas pedidas pelo chat.
+- Seguir no TikTok é verificado de verdade numa janela dentro do app, mesmo que você ainda não nos seguisse. YouTube e Discord abrem no seu navegador e contam ao apertar o botão.
+- **Lucky Drop**, **Mystery Ball** e **Shop** com a coleção de gengibre: Globo de neve, Árvore de luzes, Chat de gengibre e Fita de gengibre.
+- **Coin Bank**: compre moedas com a Polar. Seu saldo e suas compras ficam ligados à sua conta.
+
+### Ajustes dos overlays
+- Os ajustes de cada overlay agora ficam em 5 acordeões: Geral, Aparência, Animações, Posição e Avançado.
+- Novo modo **Básico / Avançado** em todos os overlays.
+- O **editor de canvas** unificado agora está disponível para todos.
+
+### Ajustes de voz
+- Reorganizados em 5 abas: Voz, Avisos e frases, Filtros, Atalhos e Doações.
+- Novo design dos **Filtros de idioma**.
+
+### Loja, chat e planos
+- **Navegador** como plugin da loja, que você pode adicionar à barra lateral, e botão Navegador nas ações rápidas do chat ao vivo.
+- Modal de assinaturas e banner Pro do chat redesenhados.
+
+### Conexão e conta
+- TikTok: se você digitar um nome de exibição em vez do @usuário, o app recusa e avisa; um canal sem live é informado como tal; ele tenta de novo sozinho se a primeira conexão cair.
+- Kick: a vinculação agora pede a permissão de leitura do canal que faltava.
+- Chega de logouts fantasma, e agora há um limite de tentativas ao iniciar sessão.
+- O tutorial inicial começa depois de entrar ou criar a conta.
+- Se uma atualização for interrompida, o app recria sozinho os atalhos que faltavam.
 
 ### Um único link do OBS para todas as suas cenas
 - **Copiar link para o OBS** agora permite escolher entre **«Todas as minhas cenas em uma fonte»** (recomendado), que mostra a cena ativa e troca com um atalho de teclado sem mexer no OBS, e **«Só esta cena»**.
@@ -17,9 +44,15 @@
 - **Overlay de teclado e mouse** personalizável: adicione ou remova teclas (até 20), mude a largura, use presets (WASD, MOBA, FPS…) ou salve os seus, e coloque o mouse à esquerda.
 
 ### Correções
+- A janela de pagamento da Polar se fecha sozinha ao terminar.
+- O Lucky Drop mostra o wallpaper ganho.
+- A página de confirmação do Google não promete mais fechar sozinha.
 - O alerta de **compartilhar** do TikTok agora mostra a foto de perfil.
 - Os atalhos com **Shift + número** (Shift+1) agora podem ser atribuídos, e uma troca de atalho rejeitada não deixa mais a cena sem atalho.
 - Foram corrigidos textos que apareciam com «?» em vários idiomas.
+
+### Videos de YouTube
+- [Ver vídeo das novidades](https://youtu.be/ghTy9olrfiw)
 
 ## [1.12.0] — 2026-10-21
 

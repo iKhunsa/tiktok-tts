@@ -1,4 +1,31 @@
-## [1.12.2] — 2026-11-19
+## [1.13.0] — 2026-12-15
+
+### Winter Season
+- New winter season, active from December 1 to January 15: a button in the title bar, a welcome announcement and its own event window.
+- **Mission Pass**: 9 missions that earn coins: follow TikLiveTTS on TikTok, subscribe on YouTube, join Discord, stream for 4 and 8 hours, use 3 different skins, stream to several platforms at once, have the TTS read 100 chat messages and play 15 songs requested by chat.
+- Following on TikTok is really verified in a window inside the app, even if you didn’t follow us yet. YouTube and Discord open in your browser and count when you press the button.
+- **Lucky Drop**, **Mystery Ball** and **Shop** with the gingerbread collection: Snow globe, Light tree, Gingerbread chat and Gingerbread cassette.
+- **Coin Bank**: buy coins with Polar. Your balance and purchases are tied to your account.
+
+### Overlay settings
+- Each overlay’s settings now live in 5 accordions: General, Appearance, Animations, Position and Advanced.
+- New **Basic / Advanced** mode in every overlay.
+- The unified **canvas editor** is now available to everyone.
+
+### Voice settings
+- Reorganized into 5 tabs: Voice, Alerts and phrases, Filters, Shortcuts and Donations.
+- New design for the **Language filters**.
+
+### Store, chat and plans
+- **Browser** as a store plugin you can add to the sidebar, and a Browser button in the live chat quick actions.
+- Redesigned subscriptions modal and chat Pro banner.
+
+### Connection and account
+- TikTok: if you type a display name instead of the @username, the app rejects it and tells you; a channel that isn’t live is reported as such; it retries on its own if the first connection drops.
+- Kick: linking now asks for the channel read permission that was missing.
+- No more phantom sign-outs, and there is now a limit on sign-in attempts.
+- The welcome tutorial starts after you sign in or sign up.
+- If an update is interrupted, the app recreates the missing shortcuts on its own.
 
 ### One OBS link for all your scenes
 - **Copy link for OBS** now lets you choose between **“All my scenes in one source”** (recommended), which shows the active scene and switches with a keyboard shortcut without touching OBS, and **“This scene only”**.
@@ -17,9 +44,15 @@
 - Customizable **keyboard and mouse overlay**: add or remove keys (up to 20), change their width, use presets (WASD, MOBA, FPS…) or save your own, and put the mouse on the left.
 
 ### Fixes
+- The Polar payment window closes by itself when it finishes.
+- The Lucky Drop shows the wallpaper you won.
+- Google’s confirmation page no longer promises to close by itself.
 - The TikTok **share** alert now shows the profile picture.
 - Shortcuts with **Shift + number** (Shift+1) can now be assigned, and a rejected shortcut change no longer leaves the scene without a shortcut.
 - Fixed texts that showed “?” in several languages.
+
+### Videos de YouTube
+- [Watch the update video](https://youtu.be/ghTy9olrfiw)
 
 ## [1.12.0] — 2026-10-21
 

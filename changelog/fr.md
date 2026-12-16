@@ -1,4 +1,31 @@
-## [1.12.2] — 2026-11-19
+## [1.13.0] — 2026-12-15
+
+### Winter Season
+- Nouvelle saison d’hiver, active du 1er décembre au 15 janvier : un bouton dans la barre de titre, une annonce de bienvenue et sa propre fenêtre d’événement.
+- **Pass de missions** : 9 missions qui rapportent des pièces : suivre TikLiveTTS sur TikTok, s’abonner sur YouTube, rejoindre Discord, streamer 4 et 8 heures, utiliser 3 skins différentes, faire du multistream, faire lire 100 messages du chat par le TTS et jouer 15 chansons demandées par le chat.
+- Le suivi sur TikTok est vraiment vérifié dans une fenêtre à l’intérieur de l’app, même si vous ne nous suiviez pas encore. YouTube et Discord s’ouvrent dans votre navigateur et comptent quand vous appuyez sur le bouton.
+- **Lucky Drop**, **Mystery Ball** et **Shop** avec la collection pain d’épices : Boule à neige, Sapin lumineux, Chat pain d’épices et Cassette pain d’épices.
+- **Coin Bank** : achetez des pièces avec Polar. Votre solde et vos achats sont liés à votre compte.
+
+### Réglages des overlays
+- Les réglages de chaque overlay sont désormais dans 5 accordéons : Général, Apparence, Animations, Position et Avancé.
+- Nouveau mode **Basique / Avancé** dans tous les overlays.
+- L’**éditeur de canvas** unifié est maintenant disponible pour tous.
+
+### Réglages de la voix
+- Réorganisés en 5 onglets : Voix, Alertes et phrases, Filtres, Raccourcis et Dons.
+- Nouveau design des **Filtres de langue**.
+
+### Boutique, chat et forfaits
+- **Navigateur** comme plugin de la boutique, que vous pouvez ajouter à la barre latérale, et bouton Navigateur dans les actions rapides du chat en direct.
+- Fenêtre des abonnements et bannière Pro du chat repensées.
+
+### Connexion et compte
+- TikTok : si vous saisissez un nom d’affichage à la place du @utilisateur, l’app le refuse et vous prévient ; une chaîne sans direct est signalée comme telle ; elle réessaie toute seule si la première connexion tombe.
+- Kick : la liaison demande maintenant l’autorisation de lecture de la chaîne qui manquait.
+- Fini les déconnexions fantômes, et les tentatives de connexion sont désormais limitées.
+- Le tutoriel de démarrage se lance après la connexion ou l’inscription.
+- Si une mise à jour est interrompue, l’app recrée toute seule les raccourcis manquants.
 
 ### Un seul lien OBS pour toutes vos scènes
 - **Copier le lien pour OBS** permet maintenant de choisir entre **« Toutes mes scènes dans une source »** (recommandé), qui affiche la scène active et change avec un raccourci clavier sans toucher à OBS, et **« Cette scène uniquement »**.
@@ -17,9 +44,15 @@
 - **Overlay clavier et souris** personnalisable : ajoutez ou retirez des touches (jusqu'à 20), changez leur largeur, utilisez des préréglages (WASD, MOBA, FPS…) ou enregistrez les vôtres, et mettez la souris à gauche.
 
 ### Corrections
+- La fenêtre de paiement Polar se ferme toute seule à la fin.
+- Le Lucky Drop affiche le wallpaper gagné.
+- La page de confirmation de Google ne promet plus de se fermer toute seule.
 - L'alerte de **partage** TikTok affiche maintenant la photo de profil.
 - Les raccourcis avec **Shift + chiffre** (Shift+1) peuvent maintenant être attribués, et un changement de raccourci refusé ne laisse plus la scène sans raccourci.
 - Des textes qui s'affichaient avec « ? » ont été corrigés dans plusieurs langues.
+
+### Videos de YouTube
+- [Voir la vidéo des nouveautés](https://youtu.be/ghTy9olrfiw)
 
 ## [1.12.0] — 2026-10-21
 

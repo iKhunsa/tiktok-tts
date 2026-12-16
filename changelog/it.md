@@ -1,4 +1,31 @@
-## [1.12.2] — 2026-11-19
+## [1.13.0] — 2026-12-15
+
+### Winter Season
+- Nuova stagione invernale, attiva dal 1° dicembre al 15 gennaio: un pulsante nella barra del titolo, un annuncio di benvenuto e una finestra dedicata all’evento.
+- **Pass delle missioni**: 9 missioni che danno monete: seguire TikLiveTTS su TikTok, iscriversi su YouTube, entrare su Discord, trasmettere per 4 e 8 ore, usare 3 skin diverse, fare multistream, far leggere al TTS 100 messaggi della chat e riprodurre 15 canzoni richieste dalla chat.
+- Il follow su TikTok viene verificato davvero in una finestra dentro l’app, anche se prima non ci seguivi. YouTube e Discord si aprono nel tuo browser e contano quando premi il pulsante.
+- **Lucky Drop**, **Mystery Ball** e **Shop** con la collezione pan di zenzero: Palla di neve, Albero di luci, Chat di pan di zenzero e Cassetta di pan di zenzero.
+- **Coin Bank**: compra monete con Polar. Il tuo saldo e i tuoi acquisti sono legati al tuo account.
+
+### Impostazioni degli overlay
+- Le impostazioni di ogni overlay ora sono in 5 sezioni a fisarmonica: Generale, Aspetto, Animazioni, Posizione e Avanzate.
+- Nuova modalità **Base / Avanzata** in tutti gli overlay.
+- L’**editor canvas** unificato ora è disponibile per tutti.
+
+### Impostazioni vocali
+- Riorganizzate in 5 schede: Voce, Avvisi e frasi, Filtri, Scorciatoie e Donazioni.
+- Nuovo design dei **Filtri della lingua**.
+
+### Negozio, chat e piani
+- **Browser** come plugin dello store, che puoi aggiungere alla barra laterale, e pulsante Browser nelle azioni rapide della chat dal vivo.
+- Rinnovati il modale degli abbonamenti e il banner Pro della chat.
+
+### Connessione e account
+- TikTok: se scrivi un nome visualizzato al posto dell’@utente, l’app lo rifiuta e ti avvisa; un canale senza diretta viene segnalato come tale; riprova da sola se la prima connessione cade.
+- Kick: il collegamento ora richiede il permesso di lettura del canale che mancava.
+- Niente più disconnessioni fantasma, e ora c’è un limite ai tentativi di accesso.
+- Il tutorial iniziale parte dopo l’accesso o la registrazione.
+- Se un aggiornamento si interrompe, l’app ricrea da sola i collegamenti che mancavano.
 
 ### Un solo link OBS per tutte le tue scene
 - **Copia il link per OBS** ora permette di scegliere tra **«Tutte le mie scene in una sola sorgente»** (consigliato), che mostra la scena attiva e cambia con una scorciatoia da tastiera senza toccare OBS, e **«Solo questa scena»**.
@@ -17,9 +44,15 @@
 - **Overlay di tastiera e mouse** personalizzabile: aggiungi o rimuovi tasti (fino a 20), cambia la larghezza, usa i preset (WASD, MOBA, FPS…) o salva i tuoi, e metti il mouse a sinistra.
 
 ### Correzioni
+- La finestra di pagamento di Polar si chiude da sola al termine.
+- Il Lucky Drop mostra il wallpaper vinto.
+- La pagina di conferma di Google non promette più di chiudersi da sola.
 - L'avviso di **condivisione** di TikTok ora mostra la foto profilo.
 - Le scorciatoie con **Shift + numero** (Shift+1) ora si possono assegnare, e una modifica rifiutata non lascia più la scena senza scorciatoia.
 - Corretti testi che apparivano con «?» in diverse lingue.
+
+### Videos de YouTube
+- [Guarda il video delle novità](https://youtu.be/ghTy9olrfiw)
 
 ## [1.12.0] — 2026-10-21
 

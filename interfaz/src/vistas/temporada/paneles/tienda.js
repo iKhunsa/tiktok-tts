@@ -10,13 +10,13 @@ import { nuevoPanel } from './nuevo-panel.js';
 
 // Coleccion de la temporada: archivos .epik que viajan con la app (epik/tienda-*.epik, ver features/epik/store.js).
 // `overlay` es donde se ve la muestra en vivo y `arte` la miniatura que trae el propio paquete.
-const producto = ([productId, { epik, overlay, clave, arte }]) => ({
+const producto = ([productId, { epik, overlay, clave, arte, miniatura }]) => ({
   skin: skinDeEpik(epik),
   productId,
   overlay,
   claveNombre: `temporada.tienda.jengibre.${clave}`,
   seccion: 'temporada.tienda.jengibre.titulo',
-  arte: `<img src="/epik/${epik}/${arte}" alt="">`,
+  arte: `<img src="${miniatura ?? `/epik/${epik}/${arte}`}" alt="">`,
 });
 // En el orden de la tienda: alertas, ranking, chat, musica.
 const PRODUCTOS = Object.entries(OVERLAYS_TEMPORADA).map(producto);

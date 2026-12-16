@@ -4,7 +4,34 @@ Todas las novedades relevantes de este proyecto se documentan aquí.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
-## [1.12.2] — 2026-11-19
+## [1.13.0] — 2026-12-15
+
+### Winter Season
+- Nueva temporada de invierno, activa del 1 de diciembre al 15 de enero: botón en la barra de título, anuncio de bienvenida y ventana propia del evento.
+- **Pase de misiones**: 9 misiones que dan monedas: seguir a TikLiveTTS en TikTok, suscribirte en YouTube, unirte a Discord, transmitir 4 y 8 horas, usar 3 skins distintas, hacer multistream, que el TTS lea 100 mensajes del chat y reproducir 15 canciones pedidas por chat.
+- Seguir en TikTok se verifica de verdad en una ventana dentro de la app, incluso si todavía no nos seguías. YouTube y Discord se abren en tu navegador y cuentan al pulsar el botón.
+- **Lucky Drop**, **Mystery Ball** y **Shop** con la colección de jengibre: Globo de nieve, Árbol de luces, Chat de jengibre y Casete de jengibre.
+- **Coin Bank**: compra monedas con Polar. Tu saldo y tus compras van ligados a tu cuenta.
+
+### Ajustes de overlays
+- Los ajustes de cada overlay ahora están en 5 acordeones: General, Apariencia, Animaciones, Posición y Avanzado.
+- Nuevo modo **Básico / Avanzado** en todos los overlays.
+- El **editor de canvas** unificado ya está disponible para todos.
+
+### Ajustes de voz
+- Reorganizados en 5 pestañas: Voz, Avisos y frases, Filtros, Atajos y Donaciones.
+- Nuevo diseño de **Filtros de idioma**.
+
+### Tienda, chat y planes
+- **Navegador** como plugin de la tienda, que puedes agregar al sidebar, y botón Navegador en las acciones rápidas del chat en vivo.
+- Modal de suscripciones y banner Pro del chat rediseñados.
+
+### Conexión y cuenta
+- TikTok: si escribes un nombre de pantalla en lugar del @usuario, la app lo rechaza y te avisa; un canal sin directo se informa como tal; se reintenta solo si la primera conexión se corta.
+- Kick: la vinculación ahora pide el permiso de lectura del canal que faltaba.
+- Se acabaron los deslogueos fantasma y hay un freno de intentos al iniciar sesión.
+- El tutorial de inicio arranca tras iniciar sesión o registrarte.
+- Si una actualización se corta, la app recrea sola los accesos directos que faltaban.
 
 ### Un solo enlace de OBS para todas tus escenas
 - **Copiar enlace para OBS** ahora deja elegir entre **«Todas mis escenas en una fuente»** (recomendado), que muestra la escena activa y cambia con un atajo de teclado sin tocar OBS, y **«Solo esta escena»**.
@@ -23,9 +50,15 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y e
 - **Overlay de teclado y mouse** personalizable: agrega o quita teclas (hasta 20), cambia su ancho, usa presets (WASD, MOBA, FPS…) o guarda los tuyos, y pon el mouse a la izquierda.
 
 ### Arreglos
+- La ventana de pago de Polar se cierra sola al terminar.
+- El Lucky Drop muestra el wallpaper ganado.
+- La página de confirmación de Google ya no promete cerrarse sola.
 - La alerta de **compartir** de TikTok ahora muestra la foto de perfil.
 - Los atajos con **Shift + número** (Shift+1) ya se pueden asignar, y un cambio de atajo rechazado ya no deja la escena sin atajo.
 - Se corrigieron textos que se veían con «?» en varios idiomas.
+
+### Videos de YouTube
+- [Ver video de novedades](https://youtu.be/ghTy9olrfiw)
 
 ## [1.12.0] — 2026-10-21
 

@@ -1,4 +1,31 @@
-## [1.12.2] — 2026-11-19
+## [1.13.0] — 2026-12-15
+
+### Winter Season
+- Neue Wintersaison, aktiv vom 1. Dezember bis 15. Januar: ein Button in der Titelleiste, eine Willkommensanzeige und ein eigenes Event-Fenster.
+- **Missions-Pass**: 9 Missionen, die Münzen bringen: TikLiveTTS auf TikTok folgen, auf YouTube abonnieren, Discord beitreten, 4 und 8 Stunden streamen, 3 verschiedene Skins nutzen, Multistream machen, 100 Chat-Nachrichten vom TTS vorlesen lassen und 15 per Chat gewünschte Songs abspielen.
+- Das Folgen auf TikTok wird in einem Fenster innerhalb der App wirklich geprüft, auch wenn du uns vorher noch nicht gefolgt bist. YouTube und Discord öffnen sich in deinem Browser und zählen, sobald du den Button drückst.
+- **Lucky Drop**, **Mystery Ball** und **Shop** mit der Lebkuchen-Kollektion: Schneekugel, Lichterbaum, Lebkuchen-Chat und Lebkuchen-Kassette.
+- **Coin Bank**: Kaufe Münzen mit Polar. Dein Guthaben und deine Käufe sind an dein Konto gebunden.
+
+### Overlay-Einstellungen
+- Die Einstellungen jedes Overlays sind jetzt in 5 Akkordeons: Allgemein, Aussehen, Animationen, Position und Erweitert.
+- Neuer Modus **Einfach / Erweitert** in allen Overlays.
+- Der einheitliche **Canvas-Editor** ist jetzt für alle verfügbar.
+
+### Spracheinstellungen
+- Neu in 5 Tabs gegliedert: Stimme, Hinweise und Sätze, Filter, Kürzel und Spenden.
+- Neues Design der **Sprachfilter**.
+
+### Shop, Chat und Tarife
+- **Browser** als Shop-Plugin, das du in die Seitenleiste legen kannst, und ein Browser-Button in den Schnellaktionen des Live-Chats.
+- Abo-Fenster und Pro-Banner im Chat neu gestaltet.
+
+### Verbindung und Konto
+- TikTok: Gibst du einen Anzeigenamen statt des @Benutzernamens ein, lehnt die App ihn ab und sagt es dir; ein Kanal ohne Livestream wird als solcher gemeldet; bei einem Abbruch der ersten Verbindung versucht die App es selbst erneut.
+- Kick: Beim Verknüpfen wird jetzt die fehlende Leseberechtigung für den Kanal angefragt.
+- Schluss mit Phantom-Abmeldungen, und es gibt jetzt ein Limit für Anmeldeversuche.
+- Das Einführungs-Tutorial startet nach Anmeldung oder Registrierung.
+- Wird ein Update unterbrochen, legt die App fehlende Verknüpfungen selbst neu an.
 
 ### Ein OBS-Link für alle deine Szenen
 - **Link für OBS kopieren** bietet jetzt die Wahl zwischen **„Alle meine Szenen in einer Quelle“** (empfohlen), die die aktive Szene zeigt und per Tastenkürzel wechselt, ohne OBS anzufassen, und **„Nur diese Szene“**.
@@ -17,9 +44,15 @@
 - Anpassbares **Tastatur- und Maus-Overlay**: Tasten hinzufügen oder entfernen (bis zu 20), ihre Breite ändern, Presets nutzen (WASD, MOBA, FPS…) oder eigene speichern und die Maus nach links setzen.
 
 ### Korrekturen
+- Das Polar-Zahlungsfenster schließt sich am Ende von selbst.
+- Der Lucky Drop zeigt das gewonnene Wallpaper.
+- Die Bestätigungsseite von Google verspricht nicht mehr, sich von selbst zu schließen.
 - Die TikTok-**Teilen**-Meldung zeigt jetzt das Profilbild.
 - Tastenkürzel mit **Umschalt + Zahl** (Umschalt+1) lassen sich jetzt zuweisen, und eine abgelehnte Änderung lässt die Szene nicht mehr ohne Tastenkürzel.
 - Texte, die in mehreren Sprachen mit „?“ erschienen, wurden korrigiert.
+
+### Videos de YouTube
+- [Video zu den Neuerungen ansehen](https://youtu.be/ghTy9olrfiw)
 
 ## [1.12.0] — 2026-10-21
 

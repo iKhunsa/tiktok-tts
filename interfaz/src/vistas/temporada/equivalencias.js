@@ -7,12 +7,13 @@ export const ID_PREMIO = {
 };
 const ID_MISTERIOSO = { meme: 'meme', wallpaper: 'wallpaper', no_ads: 'sinAds', overlay: 'overlay' };
 // Overlays de la temporada: id del servidor -> paquete .epik que viaja con la app, donde se ve su muestra en vivo
-// (`overlay`), su texto (`temporada.tienda.jengibre.<clave>`) y la miniatura que trae el propio paquete (`arte`).
+// (`overlay`), su texto (`temporada.tienda.jengibre.<clave>`) y la miniatura que trae el propio paquete (`arte`). `miniatura` es la
+// carta del Shop: la misma imagen sin el fondo morado, para que se vea sobre el contenedor gris de la carta.
 export const OVERLAYS_TEMPORADA = {
-  winter_alerts: { epik: 'tiklivetts-jengibre-alerta', overlay: 'alertas', clave: 'globo', arte: 'assets/globo.webp' },
-  winter_goals: { epik: 'tiklivetts-arbol-ranking', overlay: 'likes', clave: 'arbol', arte: 'preview.webp' },
-  winter_chat: { epik: 'tiklivetts-jengibre-chat', overlay: 'chat', clave: 'chat', arte: 'preview.webp' },
-  winter_music: { epik: 'tiklivetts-jengibre-musica', overlay: 'musica', clave: 'casete', arte: 'preview.webp' },
+  winter_alerts: { epik: 'tiklivetts-jengibre-alerta', overlay: 'alertas', clave: 'globo', arte: 'assets/globo.webp', miniatura: null },
+  winter_goals: { epik: 'tiklivetts-arbol-ranking', overlay: 'likes', clave: 'arbol', arte: 'preview.webp', miniatura: 'img/eventos/winter/tienda/arbol.webp' },
+  winter_chat: { epik: 'tiklivetts-jengibre-chat', overlay: 'chat', clave: 'chat', arte: 'preview.webp', miniatura: 'img/eventos/winter/tienda/chat.webp' },
+  winter_music: { epik: 'tiklivetts-jengibre-musica', overlay: 'musica', clave: 'casete', arte: 'preview.webp', miniatura: 'img/eventos/winter/tienda/casete.webp' },
 };
 export const EPIK_DE_PRODUCTO = Object.fromEntries(Object.entries(OVERLAYS_TEMPORADA).map(([id, { epik }]) => [id, epik]));
 
