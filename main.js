@@ -23,6 +23,7 @@ const { crearAbridorEpik } = require('./electron-shell/abrir-epik');
 const { createWindow, showMainWindow, waitForServer, puertoActual } = require('./electron-shell/window');
 const { createTray, buildTrayMenu, showStartupError } = require('./electron-shell/tray');
 const { setupAutoUpdater, installUpdate } = require('./electron-shell/updater');
+const { actualizarAlArrancar } = require('./electron-shell/actualizar-al-arrancar');
 const { attachIpcBridge } = require('./electron-shell/ipc-bridge');
 const { createPortalViewController } = require('./electron-shell/portal-view/controller');
 const { attachPortalViewIpc } = require('./electron-shell/portal-view/ipc');
@@ -159,7 +160,7 @@ function trayCallbacks() {
   };
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   if (serverLoadError) {
     // Intenta actualizar primero — si hay un fix disponible, se descarga e
     // instala automaticamente sin que el usuario tenga que reinstalar a mano.
@@ -175,6 +176,13 @@ app.whenReady().then(() => {
     showStartupError(serverLoadError);
     return;
   }
+
+  // Version estable nueva: se instala antes de abrir nada, sin preguntar (beta/alpha preguntan en updater.js).
+  const alArrancar = await actualizarAlArrancar({ app, bus, logger, iconPath: ICON_PATH }).catch((err) => {
+    logger.log('warn', 'electron-shell', 'main.js#actualizarAlArrancar', 'electron_shell.updater.arranque_fallido', `Fallo inesperado al actualizar al arrancar: ${err.message}`, { error: err.message });
+    return 'continuar';
+  });
+  if (alArrancar === 'instalando') return;
 
   waitForServer(() => {
     mainWindow = createWindow({

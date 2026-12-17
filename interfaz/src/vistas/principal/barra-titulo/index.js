@@ -1,5 +1,5 @@
 import { switchView, historialVistas } from '../vistas-router.js';
-import { novedadVigente } from '../novedades/vigencia.js';
+import { novedadVigente, versionActualizada } from '../novedades/vigencia.js';
 import { abrirNovedades, iniciarModalNovedades } from '../novedades/modal.js';
 import { leerEstadoUi } from '../../../nucleo/estado/estado-ui.js';
 import { openDiscordModal, openBugReportModal } from '../modales-avisos.js';
@@ -34,7 +34,11 @@ function iniciarBotonNovedades() {
   const boton = document.getElementById('titlebarNews');
   boton.addEventListener('click', abrirNovedades);
   window.electronAPI?.getAppVersion?.()
-    .then((version) => boton.classList.toggle('is-expanded', novedadVigente(version)))
+    .then((version) => {
+      const actualizada = versionActualizada(version); // antes de novedadVigente, que registra la version
+      boton.classList.toggle('is-expanded', novedadVigente(version));
+      if (actualizada) abrirNovedades(); // recien actualizada: se muestra lo nuevo
+    })
     .catch(() => {});
 }
 

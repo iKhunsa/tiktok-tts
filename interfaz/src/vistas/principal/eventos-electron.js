@@ -48,7 +48,7 @@ function pintarFlow(estado, info) {
   if (!els.modal) return;
   const bloqueado = estado === 'downloading' || estado === 'installing';
   if (els.close) els.close.style.display = bloqueado ? 'none' : '';
-  if (els.barWrap) els.barWrap.style.display = 'none';
+  if (els.barWrap) { els.barWrap.style.display = 'none'; els.barWrap.classList.remove('indeterminate'); }
   if (els.pct) els.pct.style.display = 'none';
   if (els.spd) els.spd.style.display = 'none';
   els.primary.hidden = true;
@@ -79,9 +79,11 @@ function pintarFlow(estado, info) {
   } else if (estado === 'installing') {
     els.title.textContent = t('update.installing');
     els.desc.textContent = t('update.installingDesc');
+    // El instalador tarda en copiar y borrar la version vieja: barra sin porcentaje para que no parezca colgado.
+    if (els.barWrap) { els.barWrap.style.display = 'block'; els.barWrap.classList.add('indeterminate'); }
   } else if (estado === 'error') {
     els.title.textContent = t('update.errorTitle');
-    els.desc.textContent = t('update.rollback.error');
+    els.desc.textContent = t('update.errorDesc');
     els.secondary.hidden = false; els.secondary.textContent = t('cuentaModal.close'); els.secondary.onclick = () => closeUpdateFlowModal();
   }
 }

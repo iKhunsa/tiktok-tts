@@ -2,6 +2,7 @@
 
 const { listarReleases, compararVersiones } = require('./github-releases');
 const { descargarInstalador, ejecutarInstalador } = require('./instalar-version');
+const { rolDeSesion } = require('./rol-de-sesion');
 
 // Logica propia en vez del mecanismo de "canales" de electron-updater: ese
 // solo deja mirar UN canal fijo (latest.yml/beta.yml/...) a la vez, y acá
@@ -12,18 +13,6 @@ function tagsPermitidos(rol) {
   if (rol === 'admin') return [null, 'beta', 'alpha'];
   if (rol === 'beta') return [null, 'beta'];
   return [null]; // 'user' (default) — solo estables
-}
-
-// `auth:get` es el contrato sincrono expuesto por features/auth/index.js.
-// Se lee fresco en cada chequeo, asi un login/logout entre chequeos se
-// respeta solo, sin tener que engancharse a eventos de sesion.
-function rolDeSesion(bus) {
-  let rol = 'user';
-  bus.emit('auth:get', (sesion) => {
-    const r = sesion && sesion.user && sesion.user.rolCanal;
-    if (r === 'beta' || r === 'admin') rol = r;
-  });
-  return rol;
 }
 
 // Busca, entre los releases reales de GitHub, el mas nuevo que el rol de
@@ -134,6 +123,9 @@ function setupAutoUpdater({ app, bus, logger, getMainWindow, getTray, buildTrayM
   _buildTrayMenu = buildTrayMenu;
   _onPendingVersion = onPendingVersion;
 
+  // Los usuarios normales se actualizan al abrir la app (actualizar-al-arrancar.js), sin preguntar;
+  // este chequeo automatico, con su pregunta, es solo para beta/alpha.
+  if (rolDeSesion(bus) === 'user') return;
   chequear().catch((err) => logger.log(
     'warn', 'electron-shell', 'electron-shell/updater.js#setupAutoUpdater', 'electron_shell.updater.chequeo_fallido',
     `Fallo el chequeo de actualizaciones: ${err.message}`, { error: err.message }

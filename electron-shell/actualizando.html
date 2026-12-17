@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>TikLiveTTS</title>
+<style>
+  :root { --bg: #141414; --fg: #F2F2F2; --muted: #898989; --brand: #F0213A; --track: rgba(255, 255, 255, 0.08); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--fg); overflow: hidden; user-select: none; -webkit-app-region: drag;
+    font: 17px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px 36px; text-align: center; }
+  img { width: 48px; height: 48px; margin-bottom: 6px; }
+  h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.43px; }
+  p { font-size: 13px; color: var(--muted); min-height: 18px; }
+  .bar { width: 100%; height: 6px; margin-top: 6px; border-radius: 99px; background: var(--track); overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 99px; background: var(--brand); transition: width 0.2s ease-out; }
+  .bar.indeterminate .fill { width: 35%; transition: none; animation: pasar 1.4s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+  @keyframes pasar { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar.indeterminate .fill { width: 100%; animation: latir 1.6s ease-in-out infinite; }
+    @keyframes latir { 50% { opacity: 0.45; } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img id="logo" alt="">
+  <h1 id="titulo"></h1>
+  <p id="detalle"></p>
+  <div class="bar" id="barra"><div class="fill" id="relleno"></div></div>
+</main>
+<script>
+  document.getElementById('logo').src = new URLSearchParams(location.search).get('icono') || '';
+  window.pintar = ({ detalle, porcentaje, indeterminada }) => {
+    document.getElementById('detalle').textContent = detalle || '';
+    document.getElementById('barra').classList.toggle('indeterminate', Boolean(indeterminada));
+    document.getElementById('relleno').style.width = indeterminada ? '' : `${porcentaje || 0}%`;
+  };
+</script>
+</body>
+</html>

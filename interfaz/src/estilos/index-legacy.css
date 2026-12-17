@@ -2696,6 +2696,13 @@
       height: 100%; background: var(--brand);
       border-radius: 99px; transition: width 0.4s ease; width: 0%;
     }
+    /* Instalando: sin porcentaje real, una franja que recorre la barra para que no parezca colgado. */
+    #update-bar-wrap.indeterminate #update-bar-fill { width: 35%; transition: none; animation: update-bar-indeterminate 1.4s var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)) infinite; }
+    @keyframes update-bar-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+    @media (prefers-reduced-motion: reduce) {
+      #update-bar-wrap.indeterminate #update-bar-fill { width: 100%; animation: update-bar-pulse 1.6s ease-in-out infinite; }
+      @keyframes update-bar-pulse { 50% { opacity: 0.45; } }
+    }
     .update-flow-meta { display: flex; justify-content: space-between; font-size: var(--text-2xs); color: var(--text-muted); margin-bottom: 20px; }
     .update-flow-meta #update-percent { font-weight: 700; color: var(--brand); }
     .update-flow-actions { display: flex; flex-direction: column; gap: 8px; }
