@@ -4,6 +4,8 @@ const { listarReleases, compararVersiones } = require('./github-releases');
 const { descargarInstalador, ejecutarInstalador } = require('./instalar-version');
 const { rolDeSesion } = require('./rol-de-sesion');
 const { tagsPermitidos } = require('./tags-permitidos');
+const { abrirIntento, marcarInstalando, cerrarIntento, props } = require('./intento-actualizacion');
+const { causaDeError } = require('./causa-de-error');
 
 // Logica propia en vez del mecanismo de "canales" de electron-updater: ese
 // solo deja mirar UN canal fijo (latest.yml/beta.yml/...) a la vez, y acá
@@ -39,6 +41,16 @@ function sendUpdate(data) {
   if (win && !win.isDestroyed()) win.webContents.send('update-event', data);
 }
 
+// Intento (version nueva de principio a fin) del flujo del banner. Sus eventos viajan por el bus; la
+// telemetria los traduce a updates.* (features/telemetria/connectors/updates.js).
+function intentoDe(version) {
+  return abrirIntento(_app.getPath('userData'), { from: _app.getVersion(), to: version, mode: 'manual_banner' });
+}
+
+function emitirIntento(evento, intento, extra = {}) {
+  _bus.emit(evento, { ...props(intento), ...extra, at: new Date().toISOString() });
+}
+
 // Solo BUSCA y avisa si hay algo nuevo -- nunca descarga sola. Bajar el
 // instalador es una accion explicita del usuario (confirmarDescarga), tanto
 // desde el chequeo automatico al arrancar como desde "Buscar actualizaciones".
@@ -63,7 +75,8 @@ async function chequear() {
 
   _disponible = disponible;
   const prerelease = disponible.tag !== null;
-  _bus.emit('update:available', { from: _app.getVersion(), to: disponible.version });
+  const { intento, nuevo } = intentoDe(disponible.version);
+  if (nuevo) emitirIntento('update:available', intento); // una vez por intento, no en cada arranque
   sendUpdate({ type: 'available', version: disponible.version, prerelease });
 }
 
@@ -74,6 +87,8 @@ async function confirmarDescarga() {
   const disponible = _disponible;
   const prerelease = disponible.tag !== null;
 
+  const { intento } = intentoDe(disponible.version);
+  emitirIntento('update:download-started', intento);
   _abortController = new AbortController();
   try {
     const destino = await descargarInstalador(_app, disponible.asset, (p) => {
@@ -82,7 +97,7 @@ async function confirmarDescarga() {
     _abortController = null;
     _pendiente = { destino, version: disponible.version };
     _onPendingVersion(disponible.version);
-    _bus.emit('update:downloaded', { from: _app.getVersion(), to: disponible.version });
+    emitirIntento('update:downloaded', intento);
 
     // Reconstruye el menu de tray con el atajo de instalar — funciona
     // incluso si el preload/banner no esta disponible.
@@ -93,10 +108,15 @@ async function confirmarDescarga() {
   } catch (err) {
     _abortController = null;
     if (err.name === 'AbortError') {
+      emitirIntento('update:cancelled', intento, { cause: 'user_cancel' });
+      cerrarIntento(_app.getPath('userData'));
       sendUpdate({ type: 'cancelled' });
       return;
     }
-    _bus.emit('update:error', { message: err.message });
+    const cause = causaDeError(err);
+    emitirIntento('update:failed', intento, { cause });
+    cerrarIntento(_app.getPath('userData'));
+    _bus.emit('update:error', { ...props(intento), cause, message: err.message });
     sendUpdate({ type: 'error', message: err.message });
     _logger.log(
       'error', 'electron-shell', 'electron-shell/updater.js#confirmarDescarga', 'electron_shell.updater.error',
@@ -140,10 +160,15 @@ function checkForUpdates() {
 // archivo que el instalador todavia esta reemplazando).
 async function installUpdate() {
   if (!_pendiente) return;
+  const { intento } = intentoDe(_pendiente.version);
   sendUpdate({ type: 'installing', version: _pendiente.version });
   try {
+    emitirIntento('update:install-started', intento);
+    marcarInstalando(_app.getPath('userData')); // si al abrir seguimos en la version vieja, el instalador fallo
     ejecutarInstalador(_pendiente.destino);
   } catch (err) {
+    emitirIntento('update:failed', intento, { cause: 'installer_launch' });
+    cerrarIntento(_app.getPath('userData'));
     sendUpdate({ type: 'error', message: err.message });
     _logger.log(
       'error', 'electron-shell', 'electron-shell/updater.js#installUpdate', 'electron_shell.updater.instalacion_fallida',

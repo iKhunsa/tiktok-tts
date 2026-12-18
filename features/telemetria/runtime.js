@@ -42,9 +42,27 @@ const runtime = {
   recovering: false,
 };
 
-function track(connector, name, props = {}) {
-  if (!runtime.enabled) return;
-  runtime.buffer.push({ connector, name, ts: new Date().toISOString(), props, sid: runtime.identity.sessionId });
+// Eventos que ocurren antes de init() (el actualizador de arranque, por ejemplo) se
+// guardan en memoria, acotados, y entran en la cola al inicializar. Si la telemetria
+// nunca se inicializa (sin Terminos aceptados) no salen de aqui.
+const MAX_PREINIT = 200;
+const preInit = [];
+const MAX_TS_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+// `ts` opcional: un evento reemitido tras un reinicio conserva la fecha en que ocurrio.
+function eventTs(ts) {
+  const at = ts ? Date.parse(ts) : NaN;
+  const valid = Number.isFinite(at) && at <= Date.now() + 5 * 60 * 1000 && Date.now() - at <= MAX_TS_AGE_MS;
+  return new Date(valid ? at : Date.now()).toISOString();
+}
+
+function track(connector, name, props = {}, { ts } = {}) {
+  const event = { connector, name, ts: eventTs(ts), props };
+  if (!runtime.enabled) {
+    if (preInit.length < MAX_PREINIT) preInit.push(event);
+    return;
+  }
+  runtime.buffer.push({ ...event, sid: runtime.identity.sessionId });
 }
 
 function creatorCache() {
@@ -189,6 +207,7 @@ function init({ url, token, appVersion, dataDir, creatorDataDir = dataDir, bus, 
       onCredentialRejected: () => { runtime.identity.ingestSecret = null; runtime.credentialState = 'rejected'; },
     });
     runtime.enabled = true;
+    for (const event of preInit.splice(0)) runtime.buffer.push({ ...event, sid: runtime.identity.sessionId });
     // Hasta que el servidor confirme el secreto se envia solo con el token
     // compartido; el primer flush espera a esta comprobacion.
     ensureCredential();

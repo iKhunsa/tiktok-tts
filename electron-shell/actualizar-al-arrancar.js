@@ -5,7 +5,9 @@ const { descargarInstalador, ejecutarInstalador } = require('./instalar-version'
 const { rolDeSesion } = require('./rol-de-sesion');
 const { tagsPermitidos } = require('./tags-permitidos');
 const { decidirActualizacion, reconciliarEstado } = require('./decidir-actualizacion');
-const { leerEstado, guardarEstado } = require('./estado-actualizacion');
+const { leerEstado, guardarEstado, actualizarEstado } = require('./estado-actualizacion');
+const { abrirIntento, marcarInstalando, cerrarIntento, emitirEventos, props } = require('./intento-actualizacion');
+const { causaDeError } = require('./causa-de-error');
 const { cargarTextos } = require('./textos-actualizando');
 const { limpiarInstaladores } = require('./limpiar-instaladores');
 
@@ -64,21 +66,49 @@ async function actualizarAlArrancar({ app, bus, logger, iconPath, alError = () =
   const decision = decidirActualizacion({ release, versionActual: app.getVersion(), estado, ahora: d.ahora() });
   if (!decision.instalar) return 'continuar';
 
-  const textos = cargarTextos(app);
-  const ventana = d.abrirVentana({ iconPath, titulo: textos.titulo(release.version) });
-  try {
-    const destino = await d.descargarInstalador(app, release.asset, (p) => {
-      ventana.pintar({ detalle: textos.descargando(p.transferido, p.total, p.percent), porcentaje: p.percent });
-    }, undefined, { estancamientoMs: ESTANCAMIENTO_MS });
-    ventana.pintar({ detalle: textos.preparando, indeterminada: true });
-    guardarEstado(carpeta, { ...estado, intentando: release.version });
-    d.ejecutarInstalador(destino, { silencioso: false });
-  } catch (err) {
-    ventana.cerrar();
-    guardarEstado(carpeta, { ...estado, fallos: estado.fallos + 1, ultimoFallo: d.ahora(), intentando: null });
+  // Intento de esta version: sus eventos van al bus (la telemetria los guarda hasta arrancar) y, como
+  // la app se va a cerrar para instalar, tambien a `pendientes` del estado: el arranque siguiente los envia.
+  const { intento, nuevo } = abrirIntento(carpeta, { from: app.getVersion(), to: release.version, mode: 'auto_launch', ahora: d.ahora() });
+  const eventos = [];
+  const emitir = (nombre, extra = {}) => {
+    const evento = { nombre, payload: { ...props(intento), ...extra, at: new Date(d.ahora()).toISOString() } };
+    eventos.push(evento);
+    emitirEventos(bus, [evento]);
+  };
+  const fallar = (err, causa) => {
+    emitir('failed', { cause: causa || causaDeError(err) });
+    cerrarIntento(carpeta);
+    actualizarEstado(carpeta, { fallos: estado.fallos + 1, ultimoFallo: d.ahora(), intentando: null });
     alError(`fallo la descarga de v${release.version}: ${err.message}`);
     logger.log('warn', 'electron-shell', 'electron-shell/actualizar-al-arrancar.js#descarga', 'electron_shell.updater.arranque_fallido',
       `Fallo la actualizacion al arrancar (v${release.version}): ${err.message}`, { error: err.message, version: release.version });
+  };
+
+  if (nuevo) emitir('available');
+  const textos = cargarTextos(app);
+  const ventana = d.abrirVentana({ iconPath, titulo: textos.titulo(release.version) });
+  let destino;
+  try {
+    emitir('download-started');
+    destino = await d.descargarInstalador(app, release.asset, (p) => {
+      ventana.pintar({ detalle: textos.descargando(p.transferido, p.total, p.percent), porcentaje: p.percent });
+    }, undefined, { estancamientoMs: ESTANCAMIENTO_MS });
+    emitir('downloaded');
+    ventana.pintar({ detalle: textos.preparando, indeterminada: true });
+  } catch (err) {
+    ventana.cerrar();
+    fallar(err);
+    return 'continuar';
+  }
+
+  try {
+    actualizarEstado(carpeta, { intentando: release.version });
+    emitir('install-started');
+    marcarInstalando(carpeta, eventos); // la app se cierra: estos eventos salen en el proximo arranque
+    d.ejecutarInstalador(destino, { silencioso: false });
+  } catch (err) {
+    ventana.cerrar();
+    fallar(err, 'installer_launch');
     return 'continuar';
   }
 
