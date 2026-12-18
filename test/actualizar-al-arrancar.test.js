@@ -13,6 +13,7 @@ const { decidirActualizacion, reconciliarEstado, PAUSA_MS } = require('../electr
 const { actualizarAlArrancar } = require('../electron-shell/actualizar-al-arrancar');
 const { descargarInstalador } = require('../electron-shell/instalar-version');
 const { idiomaDe } = require('../electron-shell/textos-actualizando');
+const { limpiarInstaladores } = require('../electron-shell/limpiar-instaladores');
 
 const release = (version, tag = null) => ({ version, tag, asset: { name: `Setup-${version}.exe`, size: 4, browser_download_url: 'x' } });
 const estable = (version) => release(version);
@@ -126,4 +127,13 @@ test('descarga: reanuda el .part con Range y rechaza un tamaño que no coincide'
     await assert.rejects(descargarInstalador(app, { name: 'b.exe', size: 99, browser_download_url: url }), /incompleto/);
     assert.equal(fs.existsSync(path.join(carpeta, 'b.exe.part')), false);
   } finally { servidor.close(); }
+});
+
+test('limpieza: borra instaladores de versiones iguales o anteriores y conserva los de una mas nueva', () => {
+  const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'lim-'));
+  const crear = (n) => fs.writeFileSync(path.join(carpeta, n), 'x');
+  ['TikLiveTTS-Setup-1.0.0.exe', 'TikLiveTTS-Setup-0.9.0-beta.2.exe', 'TikLiveTTS-Setup-0.9.5.exe.part', 'TikLiveTTS-Setup-1.1.0.exe.part', 'otro.exe'].forEach(crear);
+  const borrados = limpiarInstaladores({ getPath: () => carpeta, getVersion: () => '1.0.0' });
+  assert.equal(borrados, 3);
+  assert.deepEqual(fs.readdirSync(carpeta).sort(), ['TikLiveTTS-Setup-1.1.0.exe.part', 'otro.exe']);
 });

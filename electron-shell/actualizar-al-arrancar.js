@@ -7,6 +7,7 @@ const { tagsPermitidos } = require('./tags-permitidos');
 const { decidirActualizacion, reconciliarEstado } = require('./decidir-actualizacion');
 const { leerEstado, guardarEstado } = require('./estado-actualizacion');
 const { cargarTextos } = require('./textos-actualizando');
+const { limpiarInstaladores } = require('./limpiar-instaladores');
 
 // Candado: el usuario normal NO recibe este flujo hasta que se decida abrirlo (basta con anadir 'user' aqui).
 const ROLES_CON_ACTUALIZACION_AUTOMATICA = ['beta', 'admin'];
@@ -45,6 +46,7 @@ async function actualizarAlArrancar({ app, bus, logger, iconPath, deps = {} }) {
   const carpeta = app.getPath('userData');
   const estado = reconciliarEstado(leerEstado(carpeta), app.getVersion(), d.ahora());
   guardarEstado(carpeta, estado);
+  limpiarInstaladores(app); // los instaladores de versiones que ya no hacen falta ocupaban ~350 MB cada uno
 
   let release;
   try {
