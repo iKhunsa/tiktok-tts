@@ -200,6 +200,11 @@ app.whenReady().then(async () => {
       },
     });
 
+    // El instalador relanza la app con --updated tras una actualizacion automatica (solo beta/admin por ahora): se muestran las novedades.
+    if (process.argv.includes('--updated')) {
+      mainWindow.webContents.once('did-finish-load', () => mainWindow.webContents.send('update-event', { type: 'actualizada' }));
+    }
+
     abridorEpik = crearAbridorEpik({ port: puertoActual(), logger });
     abridorEpik.conectar(mainWindow);
     abridorEpik.desdeArgumentos(process.argv); // la app se abrio con doble clic en un .epik

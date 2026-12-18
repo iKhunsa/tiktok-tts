@@ -6,6 +6,7 @@ import { showToast } from '../../componentes/toast.js';
 import { alAbrirEpik } from './epik/seccion.js';
 import { escaparHtml as escapeHtml } from '../../../compartido/escapar-html.js';
 import { guardarEscenaActivaInmediato } from '../../nucleo/estado/ajustes-app.js';
+import { abrirNovedades } from './novedades/modal.js';
 
 function fmtBytes(b) {
   if (b > 1048576) return (b / 1048576).toFixed(1) + ' MB';
@@ -222,6 +223,9 @@ export function iniciarEventosElectron() {
             if (btnView) btnView.style.display = 'inline-block';
             if (btnLater) btnLater.style.display = 'inline-block';
           }
+          break;
+        case 'actualizada':
+          abrirNovedades(); // recien actualizada por el instalador automatico: se muestra lo nuevo
           break;
         case 'not-available':
           banner.classList.remove('visible');

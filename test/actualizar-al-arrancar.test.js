@@ -14,28 +14,31 @@ const { actualizarAlArrancar } = require('../electron-shell/actualizar-al-arranc
 const { descargarInstalador } = require('../electron-shell/instalar-version');
 const { idiomaDe } = require('../electron-shell/textos-actualizando');
 
-const estable = (version) => ({ version, tag: null, asset: { name: `Setup-${version}.exe`, size: 4, browser_download_url: 'x' } });
-const limpio = { fallos: 0, ultimoFallo: 0, intentando: null };
+const release = (version, tag = null) => ({ version, tag, asset: { name: `Setup-${version}.exe`, size: 4, browser_download_url: 'x' } });
+const estable = (version) => release(version);
+const limpio = { fallos: 0, ultimoFallo: 0, intentando: null, omitirHasta: null };
 
-test('decidir: solo usuarios normales, solo estables mas nuevas, y pausa de 24 h tras 2 fallos', () => {
-  const base = { rol: 'user', release: estable('1.1.0'), versionActual: '1.0.0', estado: limpio, ahora: 1e12 };
+test('decidir: solo versiones mas nuevas, pausa de 24 h tras 2 fallos y version fijada tras volver atras', () => {
+  const base = { release: estable('1.1.0'), versionActual: '1.0.0', estado: limpio, ahora: 1e12 };
   assert.equal(decidirActualizacion(base).instalar, true);
-  assert.equal(decidirActualizacion({ ...base, rol: 'beta' }).motivo, 'rol');
-  assert.equal(decidirActualizacion({ ...base, release: { ...estable('1.1.0'), tag: 'beta' } }).motivo, 'sin_estable');
+  assert.equal(decidirActualizacion({ ...base, release: null }).motivo, 'sin_release');
   assert.equal(decidirActualizacion({ ...base, versionActual: '1.1.0' }).motivo, 'al_dia');
-  const fallado = { fallos: 2, ultimoFallo: base.ahora - 1000, intentando: null };
+  const fallado = { ...limpio, fallos: 2, ultimoFallo: base.ahora - 1000 };
   assert.equal(decidirActualizacion({ ...base, estado: fallado }).motivo, 'pausa');
   assert.equal(decidirActualizacion({ ...base, estado: fallado, ahora: base.ahora + PAUSA_MS }).instalar, true);
+  const fijada = { ...limpio, omitirHasta: '1.1.0' }; // volvio atras a proposito desde 1.1.0
+  assert.equal(decidirActualizacion({ ...base, estado: fijada }).motivo, 'fijada');
+  assert.equal(decidirActualizacion({ ...base, release: estable('1.2.0'), estado: fijada }).instalar, true);
 });
 
-test('reconciliar: instalada = se limpia; sigue en la vieja = cuenta un fallo', () => {
-  const intento = { ...limpio, fallos: 1, intentando: '1.1.0' };
-  assert.deepEqual(reconciliarEstado(intento, '1.1.0', 5), limpio);
-  assert.deepEqual(reconciliarEstado(intento, '1.0.0', 5), { fallos: 2, ultimoFallo: 5, intentando: null });
+test('reconciliar: instalada = se limpia; sigue en la vieja = cuenta un fallo; conserva la version fijada', () => {
+  const intento = { ...limpio, fallos: 1, intentando: '1.1.0', omitirHasta: '1.0.5' };
+  assert.deepEqual(reconciliarEstado(intento, '1.1.0', 5), { ...limpio, omitirHasta: '1.0.5' });
+  assert.deepEqual(reconciliarEstado(intento, '1.0.0', 5), { fallos: 2, ultimoFallo: 5, intentando: null, omitirHasta: '1.0.5' });
   assert.equal(reconciliarEstado(limpio, '1.0.0', 5), limpio);
 });
 
-function entorno({ releases, descarga, rol = 'user' }) {
+function entorno({ releases, descarga, rol = 'admin' }) {
   const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'upd-'));
   const llamadas = { instalador: [], salir: 0, ventana: [] };
   const app = { isPackaged: true, getVersion: () => '1.0.0', getPath: () => carpeta, getLocale: () => 'es-419' };
@@ -48,23 +51,42 @@ function entorno({ releases, descarga, rol = 'user' }) {
     esperarInstalador: async () => {}, salir: () => { llamadas.salir += 1; }, ahora: () => 1e12,
     abrirVentana: () => ({ pintar: (d) => llamadas.ventana.push(d), cerrar() {} }),
   };
-  return { carpeta, llamadas, correr: () => actualizarAlArrancar({ app, bus, logger, iconPath: 'i.png', deps }) };
+  return { carpeta, llamadas, deps, correr: () => actualizarAlArrancar({ app, bus, logger, iconPath: 'i.png', deps }) };
 }
 const estadoEn = (carpeta) => JSON.parse(fs.readFileSync(path.join(carpeta, 'update-state.json'), 'utf8'));
 
-test('arranque: version estable nueva -> instalador sin /S, se cierra la app y queda anotado el intento', async () => {
-  const e = entorno({ releases: [estable('1.1.0')] });
+test('arranque (beta): version nueva -> instalador sin /S, se cierra la app y queda anotado el intento', async () => {
+  const e = entorno({ releases: [estable('1.1.0')], rol: 'beta' });
   assert.equal(await e.correr(), 'instalando');
   assert.deepEqual(e.llamadas.instalador, [{ destino: 'tmp/Setup.exe', opciones: { silencioso: false } }]);
   assert.equal(e.llamadas.salir, 1);
   assert.equal(estadoEn(e.carpeta).intentando, '1.1.0');
 });
 
-test('arranque: sin nada nuevo, o rol beta, abre la app normal sin tocar nada', async () => {
-  assert.equal(await entorno({ releases: [estable('1.0.0')] }).correr(), 'continuar');
-  const beta = entorno({ releases: [estable('1.1.0')], rol: 'beta' });
-  assert.equal(await beta.correr(), 'continuar');
-  assert.deepEqual(beta.llamadas.instalador, []);
+test('arranque: el usuario normal no recibe nada (ni red, ni archivos, ni instalador)', async () => {
+  let consultas = 0;
+  const e = entorno({ releases: [estable('1.1.0')], rol: 'user' });
+  e.deps.listarReleases = async () => { consultas += 1; return [estable('1.1.0')]; };
+  assert.equal(await e.correr(), 'continuar');
+  assert.equal(consultas, 0);
+  assert.deepEqual(e.llamadas.instalador, []);
+  assert.equal(fs.existsSync(path.join(e.carpeta, 'update-state.json')), false);
+});
+
+test('arranque: cada rol ve solo sus canales (beta: estable y beta; admin: tambien alpha)', async () => {
+  const todas = [estable('1.1.0'), release('1.2.0-beta.1', 'beta'), release('1.3.0-alpha.1', 'alpha')];
+  const versionInstalada = async (rol) => {
+    let elegida = null;
+    const e = entorno({ releases: todas, rol, descarga: async (_a, asset) => { elegida = asset.name; return 'tmp/x'; } });
+    await e.correr();
+    return elegida;
+  };
+  assert.equal(await versionInstalada('beta'), 'Setup-1.2.0-beta.1.exe');
+  assert.equal(await versionInstalada('admin'), 'Setup-1.3.0-alpha.1.exe');
+});
+
+test('arranque: sin nada nuevo abre la app normal', async () => {
+  assert.equal(await entorno({ releases: [estable('1.0.0')], rol: 'admin' }).correr(), 'continuar');
 });
 
 test('arranque: si la descarga falla abre la app normal, cuenta el fallo y no instala', async () => {
@@ -77,7 +99,7 @@ test('arranque: si la descarga falla abre la app normal, cuenta el fallo y no in
 
 test('arranque: sin internet (la consulta falla) abre la app normal', async () => {
   const e = entorno({ releases: null });
-  e.correr = () => actualizarAlArrancar({ app: { isPackaged: true, getVersion: () => '1.0.0', getPath: () => e.carpeta, getLocale: () => 'es' }, bus: { emit() {} }, logger: { log() {} }, iconPath: 'i', deps: { listarReleases: async () => { throw new Error('offline'); } } });
+  e.correr = () => actualizarAlArrancar({ app: { isPackaged: true, getVersion: () => '1.0.0', getPath: () => e.carpeta, getLocale: () => 'es' }, bus: { emit: (ev, cb) => { if (ev === 'auth:get') cb({ user: { rolCanal: 'admin' } }); } }, logger: { log() {} }, iconPath: 'i', deps: { listarReleases: async () => { throw new Error('offline'); } } });
   assert.equal(await e.correr(), 'continuar');
 });
 

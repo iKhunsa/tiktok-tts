@@ -63,8 +63,13 @@ jobs:
           @{ appKey = "${{ secrets.APTABASE_APP_KEY }}"; host = "https://aptabase.tiklivetts.es" } | ConvertTo-Json | Set-Content aptabase-config.generated.json
           @{ googleClientId = "${{ secrets.GOOGLE_CLIENT_ID }}"; twitchClientId = "${{ secrets.TWITCH_CLIENT_ID }}"; kickClientId = "${{ secrets.KICK_CLIENT_ID }}" } | ConvertTo-Json | Set-Content oauth-config.generated.json
 
+      # Instalador "un clic" (con ventana de progreso) SOLO en alpha/beta: una estable sale con el instalador asistido de siempre.
       - name: Build & publish installer
-        run: npm run build:electron -- --publish always
+        shell: pwsh
+        run: |
+          $extra = @()
+          if ("${{ github.ref_name }}" -match '-(alpha|beta)\.') { $extra += '-c.nsis.oneClick=true' }
+          npm run build:electron -- --publish always @extra
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: false

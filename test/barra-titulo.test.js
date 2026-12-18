@@ -33,16 +33,6 @@ test('novedades: expandido 4 días desde la primera vez que se ve la versión', 
   assert.equal(novedadVigente('1.1.0', 5 * dia, storage), true); // versión nueva reinicia el plazo
 });
 
-test('novedades: solo una version distinta de la guardada cuenta como "recien actualizada" (una instalacion nueva no)', async () => {
-  const { novedadVigente, versionActualizada } = await front('vistas/principal/novedades/vigencia.js');
-  const valores = new Map();
-  const storage = { getItem: (k) => valores.get(k) ?? null, setItem: (k, v) => valores.set(k, v) };
-  assert.equal(versionActualizada('1.0.0', storage), false); // instalacion nueva: nada guardado
-  novedadVigente('1.0.0', 0, storage);
-  assert.equal(versionActualizada('1.0.0', storage), false); // misma version
-  assert.equal(versionActualizada('1.1.0', storage), true); // se actualizo
-});
-
 test('changelog: parsea versiones, secciones y viñetas multilínea del CHANGELOG real', async () => {
   const { parsearChangelog } = await front('vistas/principal/novedades/parse-changelog.js');
   const versiones = parsearChangelog(fs.readFileSync(path.join(__dirname, '..', 'CHANGELOG.md'), 'utf8'));

@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const VACIO = { fallos: 0, ultimoFallo: 0, intentando: null };
+const VACIO = { fallos: 0, ultimoFallo: 0, intentando: null, omitirHasta: null };
 
 const archivo = (carpeta) => path.join(carpeta, 'update-state.json');
 

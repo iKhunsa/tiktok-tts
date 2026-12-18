@@ -3,18 +3,13 @@
 const { listarReleases, compararVersiones } = require('./github-releases');
 const { descargarInstalador, ejecutarInstalador } = require('./instalar-version');
 const { rolDeSesion } = require('./rol-de-sesion');
+const { tagsPermitidos } = require('./tags-permitidos');
 
 // Logica propia en vez del mecanismo de "canales" de electron-updater: ese
 // solo deja mirar UN canal fijo (latest.yml/beta.yml/...) a la vez, y acá
 // necesitamos que el admin vea estable+beta+alpha sumados, el beta tester
 // estable+beta, y el usuario normal solo estable — sin que subir una build
 // alpha obligue a publicar tambien una beta o una estable.
-function tagsPermitidos(rol) {
-  if (rol === 'admin') return [null, 'beta', 'alpha'];
-  if (rol === 'beta') return [null, 'beta'];
-  return [null]; // 'user' (default) — solo estables
-}
-
 // Busca, entre los releases reales de GitHub, el mas nuevo que el rol de
 // esta cuenta puede ver y que ademas sea mas nuevo que la version actual.
 async function buscarDisponible(bus, versionActual) {
@@ -123,9 +118,8 @@ function setupAutoUpdater({ app, bus, logger, getMainWindow, getTray, buildTrayM
   _buildTrayMenu = buildTrayMenu;
   _onPendingVersion = onPendingVersion;
 
-  // Los usuarios normales se actualizan al abrir la app (actualizar-al-arrancar.js), sin preguntar;
-  // este chequeo automatico, con su pregunta, es solo para beta/alpha.
-  if (rolDeSesion(bus) === 'user') return;
+  // La actualizacion normal ocurre al abrir la app, sin preguntar (actualizar-al-arrancar.js). Este chequeo
+  // es la salida de emergencia: si ese flujo no pudo instalar (fallo, pausa de 24 h), aqui se le pregunta al usuario.
   chequear().catch((err) => logger.log(
     'warn', 'electron-shell', 'electron-shell/updater.js#setupAutoUpdater', 'electron_shell.updater.chequeo_fallido',
     `Fallo el chequeo de actualizaciones: ${err.message}`, { error: err.message }

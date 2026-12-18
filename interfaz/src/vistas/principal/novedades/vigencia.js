@@ -14,14 +14,3 @@ export function novedadVigente(version, ahora = Date.now(), storage = globalThis
   }
   return ahora - guardado.desde < VIGENCIA_MS;
 }
-
-/**
- * ¿Es la primera vez que se abre esta version DESPUES de otra anterior? (una instalacion nueva no
- * tiene version guardada, asi que no cuenta.) Llamar antes de `novedadVigente`, que la registra.
- */
-export function versionActualizada(version, storage = globalThis.localStorage) {
-  try {
-    const guardado = JSON.parse(storage.getItem(CLAVE));
-    return Boolean(guardado && guardado.version && guardado.version !== version);
-  } catch (_) { return false; }
-}

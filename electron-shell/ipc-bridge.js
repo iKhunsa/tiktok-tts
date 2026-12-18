@@ -122,7 +122,7 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
     const onProgress = (p) => {
       if (win && !win.isDestroyed()) win.webContents.send('update-event', { type: 'rollback-downloading', version, ...p });
     };
-    return require('./rollback').rollbackAVersion(app, version, onProgress)
+    return require('./rollback').rollbackAVersion(app, version, onProgress, bus)
       .then(() => ({ ok: true }))
       .catch((err) => {
         if (win && !win.isDestroyed()) win.webContents.send('update-event', { type: 'rollback-error', message: err.message });
