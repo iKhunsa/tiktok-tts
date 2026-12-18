@@ -9,7 +9,11 @@
 //   401 / 403      autenticacion: se conserva y se pausa (5 min).
 //   408 / 429 / 5xx recuperable: se conserva y se pausa segun Retry-After y backoff.
 //   413            se parte el lote; un solo evento que no cabe se descarta.
-//   otros 4xx      el payload es invalido, reintentar no lo arregla: se descarta.
+//   409            solo se descarta si el servidor dice que la sesion es de otra
+//                  maquina (code); cualquier otro 409 se conserva y se limita por intentos.
+//   400            payload invalido: se descarta.
+//   otros 4xx      reintentar no lo arregla: se descarta.
+// Todo lo que se descarta se cuenta por causa en Buffer.stats.
 // Entrega "al menos una vez": cada evento lleva un event_id estable, pero la
 // deduplicacion depende del servidor.
 
@@ -19,6 +23,11 @@ const { isRetryableStatus, retryAfterMs, pauseMs } = require('./reintento');
 const BATCH_SIZE = 50;
 const RETRY_DELAYS = [1000, 4000, 15000];
 const AUTH_PAUSE_MS = 5 * 60 * 1000;
+// Codigo del cuerpo de un 409 de /ingest que significa "este session_id es de otra maquina".
+const SESSION_CONFLICT_CODE = 'session_owned_by_other_machine';
+// Un 409 sin significado conocido se reintenta pocas veces: un lote que nunca
+// se acepta no puede bloquear la cola para siempre.
+const MAX_UNKNOWN_CONFLICTS = 5;
 
 // Forma en la que un evento de la cola viaja al servidor.
 function toWireEvent({ id, connector, name, ts, props }) {
@@ -70,7 +79,9 @@ class Transport {
         const outcome = await this.send(batch, deadline, retries);
         if (outcome === 'split') continue;
         if (outcome === 'retry') return false;
-        this.buffer.remove(batch.events.map((event) => event.id)); // entregado o descartado
+        const ids = batch.events.map((event) => event.id);
+        if (outcome === 'delivered') this.buffer.remove(ids);
+        else this.buffer.discard(ids, outcome.slice('discard:'.length));
       }
       return true;
     } finally {
@@ -135,7 +146,34 @@ class Transport {
     this.logger.log(level, 'telemetria', 'telemetria/transport.js#send', event, message, data);
   }
 
-  // Devuelve 'delivered' | 'discarded' | 'split' | 'retry'. No lanza.
+  pauseAndRetry(res, reason) {
+    this.failures += 1;
+    const waitMs = pauseMs(this.failures, retryAfterMs(res.headers.get('retry-after')));
+    this.pausedUntil = Date.now() + waitMs;
+    this.log('warn', 'telemetria.envio.reintento',
+      `Servidor de telemetria no pudo atender el batch: ${reason}. Se conservan los eventos; proximo intento en ${Math.round(waitMs / 1000)} s`,
+      { statusHttp: res.status, esperaMs: waitMs, fallosSeguidos: this.failures });
+    return 'retry';
+  }
+
+  // 409 de /ingest: depende de lo que el servidor diga que significa.
+  async conflictOutcome(res, batch) {
+    const body = await res.json().catch(() => ({}));
+    if (body && body.code === SESSION_CONFLICT_CODE) {
+      this.log('warn', 'telemetria.envio.sesion_ajena', 'El servidor indica que la sesion pertenece a otra maquina: se descarta el lote',
+        { statusHttp: 409, count: batch.events.length });
+      return 'discard:httpPermanent';
+    }
+    const tries = this.buffer.bumpTries(batch.events.map((event) => event.id));
+    if (tries >= MAX_UNKNOWN_CONFLICTS) {
+      this.log('warn', 'telemetria.envio.conflicto_desconocido', `409 sin significado conocido tras ${tries} intentos: se descarta el lote`,
+        { statusHttp: 409, intentos: tries });
+      return 'discard:other';
+    }
+    return this.pauseAndRetry(res, '409 sin significado conocido');
+  }
+
+  // Devuelve 'delivered' | 'split' | 'retry' | 'discard:<causa>'. Lanza solo en respuestas raras (3xx).
   async outcomeOf(res, batch) {
     const count = batch.events.length;
 
@@ -149,15 +187,9 @@ class Transport {
       return 'retry';
     }
 
-    if (isRetryableStatus(res.status)) {
-      this.failures += 1;
-      const waitMs = pauseMs(this.failures, retryAfterMs(res.headers.get('retry-after')));
-      this.pausedUntil = Date.now() + waitMs;
-      this.log('warn', 'telemetria.envio.reintento',
-        `Servidor de telemetria no pudo atender el batch: HTTP ${res.status}. Se conservan los eventos; proximo intento en ${Math.round(waitMs / 1000)} s`,
-        { statusHttp: res.status, esperaMs: waitMs, fallosSeguidos: this.failures });
-      return 'retry';
-    }
+    if (isRetryableStatus(res.status)) return this.pauseAndRetry(res, `HTTP ${res.status}`);
+
+    if (res.status === 409) return this.conflictOutcome(res, batch);
 
     if (res.status === 413) {
       if (count > 1) {
@@ -166,7 +198,7 @@ class Transport {
         return 'split';
       }
       this.log('warn', 'telemetria.envio.evento_descartado', 'Un evento no cabe en el limite del servidor y se descarta', { statusHttp: 413 });
-      return 'discarded';
+      return 'discard:oversize';
     }
 
     // Otro 4xx = el servidor rechaza este payload: reintentarlo no lo arregla.
@@ -174,7 +206,7 @@ class Transport {
       const bodyPreview = await res.text().then((t) => t.slice(0, 300)).catch(() => '');
       this.log('warn', 'telemetria.envio.rechazado', `Servidor de telemetria rechazo el batch: HTTP ${res.status}`,
         { statusHttp: res.status, bodyPreview });
-      return 'discarded';
+      return res.status === 400 ? 'discard:invalid' : 'discard:httpPermanent';
     }
 
     if (!res.ok) throw new Error(`HTTP ${res.status}`); // 3xx y similares: se trata como fallo de red

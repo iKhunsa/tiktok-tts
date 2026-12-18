@@ -213,9 +213,9 @@ test('si la cola desborda mientras se envia, solo se borran los eventos entregad
   const accepted = [];
   let t;
   const srv = await fakeServer((req, body) => {
-    if (first) { // mientras este lote esta "en vuelo" entran 600 eventos y desbordan la cola
+    if (first) { // mientras este lote esta "en vuelo" entran mas eventos de los que caben y desbordan la cola
       first = false;
-      for (let i = 0; i < 600; i++) t.buffer.push({ connector: 'app', name: `n${i}`, ts: new Date().toISOString(), props: {}, sid: CURRENT });
+      for (let i = 0; i < MAX_QUEUED + 100; i++) t.buffer.push({ connector: 'app', name: `n${i}`, ts: new Date().toISOString(), props: {}, sid: CURRENT });
     }
     accepted.push(...body.events.map((e) => e.name));
     return [202, {}];

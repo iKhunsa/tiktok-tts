@@ -47,6 +47,11 @@ function creatorCache() {
   return runtime.creators;
 }
 
+// Metricas de la cola (null si la telemetria no esta inicializada).
+function queueHealth() {
+  return runtime.buffer ? runtime.buffer.health() : null;
+}
+
 function platformsUsed() {
   return [...runtime.platformsUsed];
 }
@@ -179,6 +184,7 @@ module.exports = {
   creatorCache,
   markPlatform,
   platformsUsed,
+  queueHealth,
   sessionMinutes,
   switchCreatorDataDir,
   setAccountId,
