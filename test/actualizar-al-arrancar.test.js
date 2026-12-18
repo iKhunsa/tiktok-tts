@@ -52,7 +52,8 @@ function entorno({ releases, descarga, rol = 'admin' }) {
     esperarInstalador: async () => {}, salir: () => { llamadas.salir += 1; }, ahora: () => 1e12,
     abrirVentana: () => ({ pintar: (d) => llamadas.ventana.push(d), cerrar() {} }),
   };
-  return { carpeta, llamadas, deps, correr: () => actualizarAlArrancar({ app, bus, logger, iconPath: 'i.png', deps }) };
+  const errores = [];
+  return { carpeta, llamadas, deps, errores, correr: () => actualizarAlArrancar({ app, bus, logger, iconPath: 'i.png', alError: (m) => errores.push(m), deps }) };
 }
 const estadoEn = (carpeta) => JSON.parse(fs.readFileSync(path.join(carpeta, 'update-state.json'), 'utf8'));
 
@@ -95,6 +96,15 @@ test('arranque: si la descarga falla abre la app normal, cuenta el fallo y no in
   assert.equal(await e.correr(), 'continuar');
   assert.deepEqual(e.llamadas.instalador, []);
   assert.equal(e.llamadas.salir, 0);
+  assert.equal(estadoEn(e.carpeta).fallos, 1);
+  assert.match(e.errores[0], /fallo la descarga de v1\.1\.0: red caida/);
+});
+
+test('arranque: avisa si el instalador del arranque anterior no actualizo la app', async () => {
+  const e = entorno({ releases: [estable('1.0.0')] }); // la app sigue en 1.0.0
+  fs.writeFileSync(path.join(e.carpeta, 'update-state.json'), JSON.stringify({ fallos: 0, ultimoFallo: 0, intentando: '1.1.0', omitirHasta: null }));
+  await e.correr();
+  assert.match(e.errores[0], /instalador de v1\.1\.0 no actualizo/);
   assert.equal(estadoEn(e.carpeta).fallos, 1);
 });
 

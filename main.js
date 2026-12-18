@@ -178,7 +178,8 @@ app.whenReady().then(async () => {
   }
 
   // Version estable nueva: se instala antes de abrir nada, sin preguntar (beta/alpha preguntan en updater.js).
-  const alArrancar = await actualizarAlArrancar({ app, bus, logger, iconPath: ICON_PATH }).catch((err) => {
+  const erroresActualizacion = []; // la telemetria aun no existe: se emiten cuando arranque (ver mas abajo)
+  const alArrancar = await actualizarAlArrancar({ app, bus, logger, iconPath: ICON_PATH, alError: (mensaje) => erroresActualizacion.push(mensaje) }).catch((err) => {
     logger.log('warn', 'electron-shell', 'main.js#actualizarAlArrancar', 'electron_shell.updater.arranque_fallido', `Fallo inesperado al actualizar al arrancar: ${err.message}`, { error: err.message });
     return 'continuar';
   });
@@ -259,6 +260,7 @@ app.whenReady().then(async () => {
       });
     }
     if (telemetryRuntime.enabled) glitchtip.setTelemetryIdentity(telemetryRuntime.identity);
+    erroresActualizacion.forEach((message) => bus.emit('update:error', { message }));
 
     startUiohook(logger, bus);
 

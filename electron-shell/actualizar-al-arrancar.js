@@ -32,8 +32,10 @@ const masNuevaPermitida = (releases, rol) => releases
  * tambien beta/alpha), sin preguntar, la descarga (ventana "Instalando nueva
  * version vX") y lanza el instalador. Devuelve 'instalando' (la app debe terminar de cerrarse) o
  * 'continuar' (sin novedades, o algo fallo: se abre la app normal y se reintenta en el siguiente arranque).
+ * `alError(mensaje)` avisa de un fallo (descarga, o instalador del arranque anterior que no actualizo): como la
+ * telemetria aun no arranco, quien llama lo guarda y lo emite despues.
  */
-async function actualizarAlArrancar({ app, bus, logger, iconPath, deps = {} }) {
+async function actualizarAlArrancar({ app, bus, logger, iconPath, alError = () => {}, deps = {} }) {
   if (!app.isPackaged) return 'continuar';
   const rol = rolDeSesion(bus);
   if (!ROLES_CON_ACTUALIZACION_AUTOMATICA.includes(rol)) return 'continuar'; // sin red, sin archivos: nada cambia
@@ -44,8 +46,10 @@ async function actualizarAlArrancar({ app, bus, logger, iconPath, deps = {} }) {
   };
 
   const carpeta = app.getPath('userData');
-  const estado = reconciliarEstado(leerEstado(carpeta), app.getVersion(), d.ahora());
+  const previo = leerEstado(carpeta);
+  const estado = reconciliarEstado(previo, app.getVersion(), d.ahora());
   guardarEstado(carpeta, estado);
+  if (previo.intentando && estado.fallos > previo.fallos) alError(`el instalador de v${previo.intentando} no actualizo la app`);
   limpiarInstaladores(app); // los instaladores de versiones que ya no hacen falta ocupaban ~350 MB cada uno
 
   let release;
@@ -72,6 +76,7 @@ async function actualizarAlArrancar({ app, bus, logger, iconPath, deps = {} }) {
   } catch (err) {
     ventana.cerrar();
     guardarEstado(carpeta, { ...estado, fallos: estado.fallos + 1, ultimoFallo: d.ahora(), intentando: null });
+    alError(`fallo la descarga de v${release.version}: ${err.message}`);
     logger.log('warn', 'electron-shell', 'electron-shell/actualizar-al-arrancar.js#descarga', 'electron_shell.updater.arranque_fallido',
       `Fallo la actualizacion al arrancar (v${release.version}): ${err.message}`, { error: err.message, version: release.version });
     return 'continuar';
