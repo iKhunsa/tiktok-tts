@@ -31,6 +31,11 @@ const runtime = {
   // listener de auth/index.js en /telemetria se engancha temprano, igual que
   // el resto de conectores) y Transport la lee fresca en cada envio.
   accountId: null,
+  // Credencial por instalacion: `secret` es el local; solo pasa a
+  // identity.ingestSecret (y se firma con el) cuando el servidor lo confirma.
+  credential: null,
+  credentialCheck: null,
+  mismatchLogged: false,
 };
 
 function track(connector, name, props = {}) {
@@ -70,6 +75,30 @@ function handleDirectives(directives) {
   }
 }
 
+// Registra/verifica el secreto local. Una sola comprobacion a la vez; se repite
+// en cada latido mientras no este verificada (p. ej. tras una recuperacion
+// administrativa o si el servidor estaba caido).
+function ensureCredential() {
+  if (runtime.credentialCheck) return runtime.credentialCheck;
+  const { secret, url, token } = runtime.credential || {};
+  if (!secret) return null;
+  runtime.credentialCheck = registerSecret({
+    url, token, machineId: runtime.identity.machineId, secret, logger: runtime.logger,
+  }).then((status) => {
+    runtime.identity.ingestSecret = status === 'verified' ? secret : null;
+    if (status === 'verified') runtime.mismatchLogged = false;
+    if (status === 'mismatch' && !runtime.mismatchLogged) {
+      runtime.mismatchLogged = true;
+      runtime.logger.log(
+        'warn', 'telemetria', 'telemetria/runtime.js#ensureCredential', 'telemetria.credencial.desincronizada',
+        'El servidor tiene otra credencial para esta instalacion: se envia sin firma hasta resincronizarla',
+        { machineId: runtime.identity.machineId }
+      );
+    }
+  }).catch(() => {}).finally(() => { runtime.credentialCheck = null; });
+  return runtime.credentialCheck;
+}
+
 function flush(options) {
   if (!runtime.enabled) return Promise.resolve(true);
   return runtime.transport.flush(options).catch(() => false);
@@ -84,19 +113,19 @@ function init({ url, token, appVersion, dataDir, creatorDataDir = dataDir, bus, 
 
   try {
     runtime.identity = { machineId: machineId(), sessionId: sessionId(), os: osInfo() };
-    runtime.identity.ingestSecret = loadOrCreateSecret(dataDir);
+    runtime.credential = { secret: loadOrCreateSecret(dataDir), url, token };
     runtime.buffer = new Buffer(dataDir, logger);
     runtime.creators = new CreatorCache(creatorDataDir, logger);
     runtime.transport = new Transport({
       url, token, buffer: runtime.buffer, identity: runtime.identity, appVersion,
       getAccountId, onDirectives: handleDirectives, logger,
+      credentialReady: () => runtime.credentialCheck,
+      onCredentialRejected: () => { runtime.identity.ingestSecret = null; },
     });
     runtime.enabled = true;
-    // Fire-and-forget: si falla, el envio sigue con el token compartido y se
-    // reintenta en el proximo arranque (409 = ya registrado).
-    registerSecret({
-      url, token, machineId: runtime.identity.machineId, secret: runtime.identity.ingestSecret, logger,
-    }).catch(() => {});
+    // Hasta que el servidor confirme el secreto se envia solo con el token
+    // compartido; el primer flush espera a esta comprobacion.
+    ensureCredential();
   } catch (error) {
     logger.log(
       'error', 'telemetria', 'telemetria/runtime.js#init', 'telemetria.init.fallido',
@@ -111,6 +140,7 @@ function init({ url, token, appVersion, dataDir, creatorDataDir = dataDir, bus, 
   runtime.heartbeatTimer = setInterval(() => {
     bus.emit('telemetry:heartbeat');
     track('app', 'heartbeat', {});
+    if (!runtime.identity.ingestSecret) ensureCredential();
     flush();
   }, HEARTBEAT_MS);
   if (runtime.heartbeatTimer.unref) runtime.heartbeatTimer.unref();

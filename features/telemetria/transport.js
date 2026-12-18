@@ -8,9 +8,13 @@ const crypto = require('crypto');
 
 const BATCH_SIZE = 50;
 const RETRY_DELAYS = [1000, 4000, 15000];
+const AUTH_PAUSE_MS = 5 * 60 * 1000;
 
 class Transport {
-  constructor({ url, token, buffer, identity, appVersion, getAccountId, onDirectives, logger }) {
+  constructor({
+    url, token, buffer, identity, appVersion, getAccountId, onDirectives, logger,
+    credentialReady, onCredentialRejected,
+  }) {
     this.url = url;
     this.token = token;
     this.buffer = buffer;
@@ -21,15 +25,29 @@ class Transport {
     this.getAccountId = getAccountId || (() => null);
     this.onDirectives = onDirectives || (() => {});
     this.logger = logger;
+    // Promesa en curso de la verificacion de la credencial (o null): el primer
+    // envio espera a saber si puede firmar. Nunca bloquea mas que el plazo del flush.
+    this.credentialReady = credentialReady || (() => null);
+    this.onCredentialRejected = onCredentialRejected || (() => {});
     this.sending = false;
+    this.pausedUntil = 0;
+  }
+
+  async waitForCredential(deadline) {
+    const pending = this.credentialReady();
+    if (!pending) return;
+    const remaining = Math.max(0, deadline - Date.now());
+    await Promise.race([pending.catch(() => {}), new Promise((r) => setTimeout(r, remaining))]);
   }
 
   async flush({ timeoutMs = 10000, retries = RETRY_DELAYS.length } = {}) {
     if (this.sending || !this.buffer.size) return true;
+    if (Date.now() < this.pausedUntil) return false;
     this.sending = true;
     const deadline = Date.now() + timeoutMs;
 
     try {
+      await this.waitForCredential(deadline);
       while (this.buffer.size && Date.now() < deadline) {
         const events = this.buffer.take(BATCH_SIZE);
         const sent = await this.send(events, deadline, retries);
@@ -42,8 +60,8 @@ class Transport {
     }
   }
 
-  // X-Ingest-Token siempre (respaldo si el servidor aun no tiene el secreto);
-  // la firma HMAC por instalacion se suma cuando hay credencial (BE-027).
+  // X-Ingest-Token siempre; la firma HMAC por instalacion se suma solo cuando
+  // el servidor confirmo la credencial (identity.ingestSecret, BE-027).
   headers() {
     const headers = { 'Content-Type': 'application/json' };
     if (this.token) headers['X-Ingest-Token'] = this.token;
@@ -59,26 +77,56 @@ class Transport {
     return headers;
   }
 
+  // Un 401/403 con firma puede ser solo una credencial desincronizada: se deja
+  // de firmar y se reenvia ese mismo lote con el token compartido.
+  async post(events, remaining) {
+    const attempt = async () => {
+      const headers = this.headers();
+      const res = await fetch(this.url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          schema: 2,
+          machine_id: this.identity.machineId,
+          session_id: this.identity.sessionId,
+          account_id: this.getAccountId(),
+          app_version: this.appVersion,
+          os: this.identity.os,
+          events,
+        }),
+        signal: AbortSignal.timeout(Math.min(remaining, 8000)),
+      });
+      return { res, signed: Boolean(headers['X-Ingest-Signature']) };
+    };
+
+    const first = await attempt();
+    if ((first.res.status === 401 || first.res.status === 403) && first.signed) {
+      this.onCredentialRejected();
+      return (await attempt()).res;
+    }
+    return first.res;
+  }
+
   async send(events, deadline, retries) {
     for (let attempt = 0; attempt <= retries; attempt++) {
       const remaining = deadline - Date.now();
       if (remaining <= 0) return false;
 
       try {
-        const res = await fetch(this.url, {
-          method: 'POST',
-          headers: this.headers(),
-          body: JSON.stringify({
-            schema: 2,
-            machine_id: this.identity.machineId,
-            session_id: this.identity.sessionId,
-            account_id: this.getAccountId(),
-            app_version: this.appVersion,
-            os: this.identity.os,
-            events,
-          }),
-          signal: AbortSignal.timeout(Math.min(remaining, 8000)),
-        });
+        const res = await this.post(events, remaining);
+
+        // 401/403: el servidor no acepto la autenticacion, no el contenido.
+        // Los eventos se conservan (la cola esta acotada) y se pausa el envio;
+        // el servidor rechaza antes de procesar, asi que reintentar no duplica.
+        if (res.status === 401 || res.status === 403) {
+          this.pausedUntil = Date.now() + AUTH_PAUSE_MS;
+          this.logger.log(
+            'warn', 'telemetria', 'telemetria/transport.js#send', 'telemetria.envio.no_autorizado',
+            `Servidor de telemetria no acepto la autenticacion: HTTP ${res.status}. Se conservan los eventos y se reintenta mas tarde`,
+            { statusHttp: res.status }
+          );
+          return false;
+        }
 
         // 4xx = el servidor rechaza este payload — fixea el punto mas ciego
         // de la auditoria: antes esto se trataba como exito silencioso.
