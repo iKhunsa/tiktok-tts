@@ -40,7 +40,7 @@ const runtime = {
 
 function track(connector, name, props = {}) {
   if (!runtime.enabled) return;
-  runtime.buffer.push({ connector, name, ts: new Date().toISOString(), props });
+  runtime.buffer.push({ connector, name, ts: new Date().toISOString(), props, sid: runtime.identity.sessionId });
 }
 
 function creatorCache() {

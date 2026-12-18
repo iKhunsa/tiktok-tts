@@ -190,5 +190,5 @@ test('la cola de reintento esta acotada: al desbordar se descartan los mas viejo
   const buffer = new EventBuffer(dir, silentLogger());
   for (let i = 0; i < MAX_QUEUED + 50; i++) buffer.push({ n: i });
   assert.equal(buffer.size, MAX_QUEUED);
-  assert.equal(buffer.take(1)[0].n, 50);
+  assert.equal(buffer.items[0].n, 50);
 });
