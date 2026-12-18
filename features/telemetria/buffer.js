@@ -47,26 +47,42 @@ class Buffer {
     this.load();
   }
 
+  // Un archivo corrupto (corte de luz, disco, edicion manual) no se pierde en
+  // silencio ni se vuelve a leer en cada arranque: se aparta a un archivo aparte
+  // para poder inspeccionarlo y la cola empieza vacia. Solo se conserva el ultimo.
+  quarantine(reason, detail) {
+    const aside = path.join(path.dirname(this.file), 'telemetry-queue.corrupt.json');
+    try {
+      fs.renameSync(this.file, aside);
+    } catch (_) { /* si no se puede apartar, se sobrescribira en el siguiente guardado */ }
+    this.items = [];
+    this.logger.log(
+      'warn', 'telemetria', 'telemetria/buffer.js#load', 'telemetria.buffer.corrupto',
+      `Cola de telemetria corrupta (${reason}), se aparta y se empieza vacia: ${detail}`, { path: this.file, reason, detail }
+    );
+  }
+
   load() {
+    // Un .tmp suelto es una escritura interrumpida: el archivo real sigue intacto.
+    try { fs.rmSync(`${this.file}.tmp`, { force: true }); } catch (_) { /* sin permisos: no importa */ }
+    let parsed;
     try {
       if (!fs.existsSync(this.file)) return;
-      const parsed = JSON.parse(fs.readFileSync(this.file, 'utf8'));
-      if (Array.isArray(parsed)) {
-        const valid = parsed.filter((item) => item && typeof item === 'object');
-        this.stats.invalid += parsed.length - valid.length;
-        this.stats.overflow += Math.max(0, valid.length - MAX_QUEUED);
-        this.items = valid
-          .slice(-MAX_QUEUED)
-          .map((item) => (item.id ? item : { ...item, id: crypto.randomUUID() }));
-      }
+      parsed = JSON.parse(fs.readFileSync(this.file, 'utf8'));
     } catch (error) {
-      // Archivo corrupto: se descarta. La telemetria nunca debe romper la app.
-      this.items = [];
-      this.logger.log(
-        'warn', 'telemetria', 'telemetria/buffer.js#load', 'telemetria.buffer.corrupto',
-        `Cola de telemetria corrupta, se descarta: ${error.message}`, { path: this.file, error: error.message }
-      );
+      this.quarantine('json_invalido', error.message);
+      return;
     }
+    if (!Array.isArray(parsed)) {
+      this.quarantine('no_es_una_lista', typeof parsed);
+      return;
+    }
+    const valid = parsed.filter((item) => item && typeof item === 'object' && !Array.isArray(item));
+    this.stats.invalid += parsed.length - valid.length;
+    this.stats.overflow += Math.max(0, valid.length - MAX_QUEUED);
+    this.items = valid
+      .slice(-MAX_QUEUED)
+      .map((item) => (item.id ? item : { ...item, id: crypto.randomUUID() }));
   }
 
   persist() {

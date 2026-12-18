@@ -206,18 +206,22 @@ class Transport {
   // 409 de /ingest: depende de lo que el servidor diga que significa.
   async conflictOutcome(res, batch) {
     const body = await res.json().catch(() => ({}));
+    const count = batch.events.length;
     if (body && body.code === SESSION_CONFLICT_CODE) {
       this.log('warn', 'telemetria.envio.sesion_ajena', 'El servidor indica que la sesion pertenece a otra maquina: se descarta el lote',
-        { statusHttp: 409, count: batch.events.length });
+        { statusHttp: 409, count, code: SESSION_CONFLICT_CODE });
       return 'discard:httpPermanent';
     }
+    // Causa tal como la declara el servidor (texto corto de error o codigo), para poder diagnosticarla.
+    const cause = String((body && (body.code || body.error)) || 'sin_detalle').slice(0, 100);
     const tries = this.buffer.bumpTries(batch.events.map((event) => event.id));
     if (tries >= MAX_UNKNOWN_CONFLICTS) {
-      this.log('warn', 'telemetria.envio.conflicto_desconocido', `409 sin significado conocido tras ${tries} intentos: se descarta el lote`,
-        { statusHttp: 409, intentos: tries });
+      this.log('warn', 'telemetria.envio.conflicto_desconocido',
+        `409 sin significado conocido tras ${tries} intentos: se descartan ${count} evento(s) no entregados. Causa: ${cause}`,
+        { statusHttp: 409, intentos: tries, count, cause });
       return 'discard:other';
     }
-    return this.pauseAndRetry(res, '409 sin significado conocido');
+    return this.pauseAndRetry(res, `409 sin significado conocido (${cause}), intento ${tries}/${MAX_UNKNOWN_CONFLICTS}`);
   }
 
   // Devuelve 'delivered' | 'split' | 'retry' | 'discard:<causa>'. Lanza solo en respuestas raras (3xx).
