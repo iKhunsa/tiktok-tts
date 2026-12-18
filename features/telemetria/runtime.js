@@ -9,7 +9,9 @@ const { machineId, sessionId, osInfo } = require('./identity');
 const { Buffer } = require('./buffer');
 const { Transport } = require('./transport');
 const { CreatorCache } = require('./creator-cache');
-const { loadOrCreateSecret, registerSecret } = require('./credential');
+const fs = require('fs');
+const { loadOrCreateSecret, registerSecret, secretFile } = require('./credential');
+const { crearPrimeraSesion, NOOP: PRIMERA_SESION_INERTE } = require('./primera-sesion/crear-primera-sesion');
 const { recoverCredential, resolvePending } = require('./recuperar-credencial');
 
 const HEARTBEAT_MS = 5 * 60 * 1000;
@@ -40,6 +42,7 @@ const runtime = {
   // checking | verified | mismatch | unverified | error | rejected | no_local_secret
   credentialState: 'checking',
   recovering: false,
+  firstSession: PRIMERA_SESION_INERTE,
 };
 
 // Eventos que ocurren antes de init() (el actualizador de arranque, por ejemplo) se
@@ -72,6 +75,11 @@ function creatorCache() {
 // Metricas de la cola (null si la telemetria no esta inicializada).
 function queueHealth() {
   return runtime.buffer ? runtime.buffer.health() : null;
+}
+
+// Paso del embudo de las primeras 24 h de una instalacion nueva. Inerte si no es nueva.
+function registrarPrimeraSesion(nombre, props) {
+  runtime.firstSession.registrar(nombre, props);
 }
 
 function platformsUsed() {
@@ -197,7 +205,10 @@ function init({ url, token, appVersion, dataDir, creatorDataDir = dataDir, bus, 
 
   try {
     runtime.identity = { machineId: machineId(), sessionId: sessionId(), os: osInfo() };
+    // La credencial nace en el primer init: si ya existia, la instalacion no es nueva (primera sesion).
+    const usoPrevio = fs.existsSync(secretFile(dataDir));
     runtime.credential = { secret: loadOrCreateSecret(dataDir), url, token, dataDir };
+    runtime.firstSession = crearPrimeraSesion({ dataDir, url, token, identity: runtime.identity, appVersion, usoPrevio, logger });
     runtime.buffer = new Buffer(dataDir, logger);
     runtime.creators = new CreatorCache(creatorDataDir, logger);
     runtime.transport = new Transport({
@@ -220,6 +231,7 @@ function init({ url, token, appVersion, dataDir, creatorDataDir = dataDir, bus, 
   }
 
   track('app', 'startup', { locale: runtime.identity.os.locale });
+  registrarPrimeraSesion('app.first_open');
   bus.emit('telemetry:ready'); // conectores con trabajo diferido (blocked-words) arrancan aqui
 
   runtime.heartbeatTimer = setInterval(() => {
@@ -253,6 +265,7 @@ async function shutdown({ timeoutMs = 1500 } = {}) {
   track('app', 'shutdown', { duration_minutes: sessionMinutes(), platforms_used: platformsUsed() });
 
   await flush({ timeoutMs, retries: 0 });
+  await Promise.race([runtime.firstSession.enviar().catch(() => {}), new Promise((r) => setTimeout(r, 800))]);
   runtime.buffer.persist();
 }
 
@@ -265,6 +278,7 @@ module.exports = {
   markPlatform,
   platformsUsed,
   queueHealth,
+  registrarPrimeraSesion,
   status,
   recoverWithCode,
   sessionMinutes,

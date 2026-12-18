@@ -14,4 +14,5 @@ module.exports = [
   require('./blocked-words'),
   require('./auth'),
   require('./queue-health'),
+  require('./primera-sesion'),
 ];

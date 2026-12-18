@@ -22,7 +22,7 @@ const RENDERER_TELEMETRY_EVENTS = new Set([
   'tts:skipped', 'tts:queue-overflow', 'ui:language-set', 'ui:discord-opened', 'ui:discord-joined',
   'ui:view-opened', 'ui:overlay-copied', 'ui:promo-code-opened', 'ui:promo-code-copied', 'ui:promo-plans-clicked',
   'ui:tiktok-banner-clicked', 'ui:plans-opened', 'ui:news-opened', 'ui:donations-opened', 'ui:portalview-opened',
-  'ui:tour-started', 'ui:event-fx-toggled', 'ui:soundpad-played',
+  'ui:tour-started', 'ui:event-fx-toggled', 'ui:soundpad-played', 'ui:onboarding-shown',
 ]);
 
 function normalizeShortcut(shortcut) {

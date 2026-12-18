@@ -5,7 +5,7 @@
 // barato mientras runtime.enabled sea false, asi que enganchar temprano es
 // seguro y evita que /electron-shell tenga que coordinar el orden.
 const runtime = require('./runtime');
-const { track, creatorCache, markPlatform, platformsUsed, queueHealth } = runtime;
+const { track, creatorCache, markPlatform, platformsUsed, queueHealth, registrarPrimeraSesion } = runtime;
 const connectors = require('./connectors');
 const { accountDataDir } = require('../../core/account-data-path');
 const { getEstado } = require('./routes/get-estado');
@@ -22,7 +22,7 @@ module.exports = {
     let attached = 0;
     for (const connector of connectors) {
       try {
-        connector.attach(bus, track, { creatorCache, platformsUsed, markPlatform, queueHealth, isEnabled: () => runtime.enabled, logger });
+        connector.attach(bus, track, { creatorCache, platformsUsed, markPlatform, queueHealth, registrarPrimeraSesion, isEnabled: () => runtime.enabled, logger });
         attached++;
       } catch (error) {
         logger.log(
