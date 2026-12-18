@@ -23,7 +23,10 @@ const REGISTRA_TOOL = /mcpRegistry\.registerTool\s*\(|mcp\.registerTool\s*\(/;
 // que un agente deba disparar solo.
 // temporada: POST /api/temporada/overlay-usado es el eco de que la persona eligio "Usar" una skin en la tienda de
 // Winter Season (campos-overlay/index.js#aplicarSkin) -- progreso de una mision, no una accion que un agente deba fingir.
-const EXENTOS = new Set(['chat', 'reporte-bug', 'sugerencias', 'gifs', 'imagenes', 'temporada']);
+// telemetria: POST /api/telemetria/recuperar rota la credencial de ingesta de esta instalacion con un codigo de un solo
+// uso que da soporte. Es una accion de seguridad que la persona hace a mano en Ajustes; un agente MCP (que puede ser remoto
+// con token) no debe poder dispararla ni probar codigos.
+const EXENTOS = new Set(['chat', 'reporte-bug', 'sugerencias', 'gifs', 'imagenes', 'temporada', 'telemetria']);
 
 function check() {
   const problemas = [];

@@ -10,6 +10,7 @@ const { Buffer } = require('./buffer');
 const { Transport } = require('./transport');
 const { CreatorCache } = require('./creator-cache');
 const { loadOrCreateSecret, registerSecret } = require('./credential');
+const { recoverCredential, resolvePending } = require('./recuperar-credencial');
 
 const HEARTBEAT_MS = 5 * 60 * 1000;
 
@@ -36,6 +37,9 @@ const runtime = {
   credential: null,
   credentialCheck: null,
   mismatchLogged: false,
+  // checking | verified | mismatch | unverified | error | rejected | no_local_secret
+  credentialState: 'checking',
+  recovering: false,
 };
 
 function track(connector, name, props = {}) {
@@ -80,28 +84,85 @@ function handleDirectives(directives) {
   }
 }
 
+async function verifyCredential() {
+  const { url, token, dataDir } = runtime.credential;
+  const { machineId: machine } = runtime.identity;
+
+  // Una recuperacion interrumpida (cierre, corte de red) puede haber rotado ya
+  // el secreto en el servidor: el pendiente manda.
+  const resolved = await resolvePending({ url, token, machineId: machine, dataDir, logger: runtime.logger });
+  if (resolved) runtime.credential.secret = resolved;
+
+  const { secret } = runtime.credential;
+  const status = await registerSecret({ url, token, machineId: machine, secret, logger: runtime.logger });
+  runtime.identity.ingestSecret = status === 'verified' ? secret : null;
+  runtime.credentialState = status;
+  if (status === 'verified') runtime.mismatchLogged = false;
+  if (status === 'mismatch' && !runtime.mismatchLogged) {
+    runtime.mismatchLogged = true;
+    runtime.logger.log(
+      'warn', 'telemetria', 'telemetria/runtime.js#ensureCredential', 'telemetria.credencial.desincronizada',
+      'El servidor tiene otra credencial para esta instalacion: se envia sin firma hasta resincronizarla',
+      { machineId: machine }
+    );
+  }
+}
+
 // Registra/verifica el secreto local. Una sola comprobacion a la vez; se repite
 // en cada latido mientras no este verificada (p. ej. tras una recuperacion
-// administrativa o si el servidor estaba caido).
+// o si el servidor estaba caido).
 function ensureCredential() {
   if (runtime.credentialCheck) return runtime.credentialCheck;
-  const { secret, url, token } = runtime.credential || {};
-  if (!secret) return null;
-  runtime.credentialCheck = registerSecret({
-    url, token, machineId: runtime.identity.machineId, secret, logger: runtime.logger,
-  }).then((status) => {
-    runtime.identity.ingestSecret = status === 'verified' ? secret : null;
-    if (status === 'verified') runtime.mismatchLogged = false;
-    if (status === 'mismatch' && !runtime.mismatchLogged) {
-      runtime.mismatchLogged = true;
-      runtime.logger.log(
-        'warn', 'telemetria', 'telemetria/runtime.js#ensureCredential', 'telemetria.credencial.desincronizada',
-        'El servidor tiene otra credencial para esta instalacion: se envia sin firma hasta resincronizarla',
-        { machineId: runtime.identity.machineId }
-      );
-    }
-  }).catch(() => {}).finally(() => { runtime.credentialCheck = null; });
+  if (runtime.recovering) return null;
+  if (!runtime.credential || !runtime.credential.secret) {
+    runtime.credentialState = 'no_local_secret';
+    return null;
+  }
+  runtime.credentialState = 'checking';
+  runtime.credentialCheck = verifyCredential()
+    .catch(() => { runtime.credentialState = 'error'; })
+    .finally(() => { runtime.credentialCheck = null; });
   return runtime.credentialCheck;
+}
+
+// Recuperacion autorizada con el codigo que da soporte. Devuelve solo el nombre
+// del desenlace: el secreto nuevo no sale de este modulo.
+async function recoverWithCode(code) {
+  if (!runtime.enabled) return { result: 'disabled' };
+  if (runtime.recovering) return { result: 'busy' };
+  runtime.recovering = true;
+  try {
+    if (runtime.credentialCheck) await runtime.credentialCheck;
+    const { url, token, dataDir } = runtime.credential;
+    const outcome = await recoverCredential({
+      url, token, machineId: runtime.identity.machineId, dataDir, code, logger: runtime.logger,
+    });
+    if (outcome.result === 'recovered') {
+      runtime.credential.secret = outcome.secret;
+      runtime.identity.ingestSecret = outcome.secret;
+      runtime.credentialState = 'verified';
+      runtime.mismatchLogged = false;
+      runtime.transport.pausedUntil = 0;
+      flush();
+    }
+    return { result: outcome.result };
+  } finally {
+    runtime.recovering = false;
+  }
+}
+
+// Foto para la pantalla de diagnostico. Sin secretos ni codigos.
+function status() {
+  if (!runtime.enabled) return { enabled: false };
+  return {
+    enabled: true,
+    machineId: runtime.identity.machineId,
+    credential: runtime.credentialState,
+    recovering: runtime.recovering,
+    connection: runtime.transport.connectionState(),
+    lastSuccessAt: runtime.transport.lastSuccessAt || null,
+    queued: runtime.buffer.size,
+  };
 }
 
 function flush(options) {
@@ -118,14 +179,14 @@ function init({ url, token, appVersion, dataDir, creatorDataDir = dataDir, bus, 
 
   try {
     runtime.identity = { machineId: machineId(), sessionId: sessionId(), os: osInfo() };
-    runtime.credential = { secret: loadOrCreateSecret(dataDir), url, token };
+    runtime.credential = { secret: loadOrCreateSecret(dataDir), url, token, dataDir };
     runtime.buffer = new Buffer(dataDir, logger);
     runtime.creators = new CreatorCache(creatorDataDir, logger);
     runtime.transport = new Transport({
       url, token, buffer: runtime.buffer, identity: runtime.identity, appVersion,
       getAccountId, onDirectives: handleDirectives, logger,
       credentialReady: () => runtime.credentialCheck,
-      onCredentialRejected: () => { runtime.identity.ingestSecret = null; },
+      onCredentialRejected: () => { runtime.identity.ingestSecret = null; runtime.credentialState = 'rejected'; },
     });
     runtime.enabled = true;
     // Hasta que el servidor confirme el secreto se envia solo con el token
@@ -185,6 +246,8 @@ module.exports = {
   markPlatform,
   platformsUsed,
   queueHealth,
+  status,
+  recoverWithCode,
   sessionMinutes,
   switchCreatorDataDir,
   setAccountId,

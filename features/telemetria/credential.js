@@ -11,6 +11,10 @@ const { atomicWriteFileSync } = require('../../core/atomic-write');
 // un secreto que el servidor confirma que es el suyo.
 
 const FILE_NAME = 'ingest-credential.json';
+const PENDING_FILE_NAME = 'ingest-credential.pending.json';
+
+const secretFile = (dataDir) => path.join(dataDir, FILE_NAME);
+const pendingFile = (dataDir) => path.join(dataDir, PENDING_FILE_NAME);
 
 function readSecret(file) {
   try {
@@ -20,25 +24,33 @@ function readSecret(file) {
   return null;
 }
 
-// Devuelve null si el secreto no se pudo dejar en disco: registrar uno que se
+// true solo si el secreto quedo realmente en disco: registrar uno que se
 // perderia al cerrar la app crearia justo la desincronizacion que se evita.
+function persistSecret(file, secret) {
+  try {
+    atomicWriteFileSync(file, JSON.stringify({ secret }));
+  } catch (_) { return false; }
+  return readSecret(file) === secret;
+}
+
+// Devuelve null si el secreto no se pudo dejar en disco.
 function loadOrCreateSecret(dataDir) {
-  const file = path.join(dataDir, FILE_NAME);
+  const file = secretFile(dataDir);
   const existing = readSecret(file);
   if (existing) return existing;
 
   const secret = crypto.randomBytes(32).toString('hex');
-  try {
-    atomicWriteFileSync(file, JSON.stringify({ secret }));
-  } catch (_) { return null; }
-  return readSecret(file) === secret ? secret : null;
+  return persistSecret(file, secret) ? secret : null;
 }
 
-// Misma URL de ingesta, con /register colgando debajo: .../api/ingest -> .../api/ingest/register
-// (el backend expone POST /api/ingest/register, no /api/register).
-function registerUrl(url) {
-  return url.replace(/\/+$/, '') + '/register';
+// Misma URL de ingesta con un segmento colgando: .../api/ingest -> .../api/ingest/register
+// (el backend expone POST /api/ingest/register y /api/ingest/recover, no /api/register).
+function ingestSubUrl(url, segment) {
+  return url.replace(/\/+$/, '') + '/' + segment;
 }
+
+const registerUrl = (url) => ingestSubUrl(url, 'register');
+const recoverUrl = (url) => ingestSubUrl(url, 'recover');
 
 // 'verified'   el servidor tiene este secreto (recien registrado o ya era el mismo).
 // 'mismatch'   el servidor tiene otro: no se firma; hace falta recuperacion administrativa.
@@ -69,4 +81,7 @@ async function registerSecret({ url, token, machineId, secret, logger }) {
   }
 }
 
-module.exports = { loadOrCreateSecret, registerSecret, registerUrl };
+module.exports = {
+  loadOrCreateSecret, registerSecret, registerUrl, recoverUrl,
+  readSecret, persistSecret, secretFile, pendingFile,
+};

@@ -8,11 +8,13 @@ const runtime = require('./runtime');
 const { track, creatorCache, markPlatform, platformsUsed, queueHealth } = runtime;
 const connectors = require('./connectors');
 const { accountDataDir } = require('../../core/account-data-path');
+const { getEstado } = require('./routes/get-estado');
+const { postRecuperar } = require('./routes/post-recuperar');
 
 module.exports = {
   name: 'telemetria',
 
-  register({ bus, logger }) {
+  register({ app, bus, logger }) {
     bus.on('account:changed', ({ current } = {}) => {
       require('./runtime').switchCreatorDataDir(accountDataDir());
       require('./runtime').setAccountId(current);
@@ -29,6 +31,9 @@ module.exports = {
         );
       }
     }
-    return { rutas: 0, listeners: attached };
+    // Pantalla Ajustes -> Telemetria. Como todo /api/*, solo desde esta maquina.
+    app.get('/api/telemetria/estado', getEstado(runtime));
+    app.post('/api/telemetria/recuperar', postRecuperar(runtime, logger));
+    return { rutas: 2, listeners: attached };
   },
 };

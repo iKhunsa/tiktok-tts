@@ -57,6 +57,23 @@ class Transport {
     this.pausedUntil = 0;
     this.failures = 0; // fallos recuperables seguidos, para el backoff
     this.batchLimit = BATCH_SIZE;
+    this.lastSuccessAt = 0;
+    this.lastFailure = null; // { kind: 'auth' | 'retry' | 'network', at }
+  }
+
+  // Estado resumido para la pantalla de diagnostico (sin datos de usuario).
+  //   ok | idle (aun no se envio nada) | retrying | offline | unauthorized
+  connectionState(now = Date.now()) {
+    const failure = this.lastFailure;
+    if (failure && failure.at >= this.lastSuccessAt) {
+      if (failure.kind === 'auth') return 'unauthorized';
+      return failure.kind === 'network' ? 'offline' : 'retrying';
+    }
+    return this.lastSuccessAt ? 'ok' : 'idle';
+  }
+
+  markFailure(kind) {
+    this.lastFailure = { kind, at: Date.now() };
   }
 
   async waitForCredential(deadline) {
@@ -150,6 +167,7 @@ class Transport {
     this.failures += 1;
     const waitMs = pauseMs(this.failures, retryAfterMs(res.headers.get('retry-after')));
     this.pausedUntil = Date.now() + waitMs;
+    this.markFailure('retry');
     this.log('warn', 'telemetria.envio.reintento',
       `Servidor de telemetria no pudo atender el batch: ${reason}. Se conservan los eventos; proximo intento en ${Math.round(waitMs / 1000)} s`,
       { statusHttp: res.status, esperaMs: waitMs, fallosSeguidos: this.failures });
@@ -181,6 +199,7 @@ class Transport {
     // antes de procesar, asi que reintentar no duplica.
     if (res.status === 401 || res.status === 403) {
       this.pausedUntil = Date.now() + AUTH_PAUSE_MS;
+      this.markFailure('auth');
       this.log('warn', 'telemetria.envio.no_autorizado',
         `Servidor de telemetria no acepto la autenticacion: HTTP ${res.status}. Se conservan los eventos y se reintenta mas tarde`,
         { statusHttp: res.status });
@@ -212,6 +231,7 @@ class Transport {
     if (!res.ok) throw new Error(`HTTP ${res.status}`); // 3xx y similares: se trata como fallo de red
 
     this.failures = 0;
+    this.lastSuccessAt = Date.now();
     try {
       const body = await res.json();
       if (body && body.directives) this.onDirectives(body.directives);
@@ -231,7 +251,7 @@ class Transport {
         this.log('warn', 'telemetria.envio.fallido',
           `Intento ${attempt + 1}/${retries + 1} de envio de telemetria fallo: ${error.message}`,
           { intentoNumero: attempt + 1, retriesTotal: retries + 1, error: error.message, stack: error.stack });
-        if (attempt === retries) return 'retry';
+        if (attempt === retries) { this.markFailure('network'); return 'retry'; }
         const wait = Math.min(RETRY_DELAYS[attempt], Math.max(0, deadline - Date.now()));
         if (wait <= 0) return 'retry';
         await new Promise((r) => setTimeout(r, wait));

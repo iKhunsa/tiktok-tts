@@ -743,3 +743,97 @@
     }
 
   
+
+    /* TELEMETRIA: panel de conexion y recuperacion de credencial */
+    .tele-hint {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 14px 0 0;
+    }
+    .tele-hint[hidden], .tele-form[hidden], #telemetryActions[hidden], #telemetryInfo[hidden] { display: none; }
+
+    .tele-state::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 8px;
+      background: var(--text-muted);
+    }
+    .tele-state[data-tone="ok"] { color: var(--ok); }
+    .tele-state[data-tone="ok"]::before { background: var(--ok); }
+    .tele-state[data-tone="warn"] { color: var(--warn); }
+    .tele-state[data-tone="warn"]::before { background: var(--warn); }
+    .tele-state[data-tone="bad"] { color: var(--danger); }
+    .tele-state[data-tone="bad"]::before { background: var(--danger); }
+
+    .tele-id { display: inline-flex; align-items: center; gap: 6px; }
+    .tele-copy { padding: 4px 8px; line-height: 1; }
+
+    .tele-actions { display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+    .tele-btn {
+      background: var(--bg-button);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 9999px;
+      padding: 8px 22px;
+      min-height: 36px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+    }
+    .tele-btn:hover { border-color: var(--text-muted); }
+    .tele-btn:active { transform: scale(0.97); }
+    .tele-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .tele-btn-primary:not(:disabled) { border-color: var(--text); }
+    .tele-btn:focus-visible, .tele-copy:focus-visible, #telemetryCancel:focus-visible {
+      outline: 2px solid var(--accent-a60);
+      outline-offset: 2px;
+    }
+
+    .tele-form { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .tele-label {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .tele-field { display: flex; gap: 10px; align-items: center; }
+    .tele-field input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-button);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: 'Source Code Pro', monospace;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      outline: none;
+      transition: border-color var(--dur-2) var(--ease-out);
+    }
+    .tele-field input[type="text"]:focus { border-color: var(--accent-a50); }
+    .tele-field input[type="text"][aria-invalid="true"] { border-color: var(--danger); }
+    .tele-field input[type="text"]::placeholder { color: var(--text-muted); }
+    .tele-field input[type="text"]:disabled { opacity: 0.6; }
+
+    .tele-result { font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.5; margin-top: 12px; min-height: 1.2em; }
+    .tele-result[data-tone="ok"] { color: var(--ok); }
+    .tele-result[data-tone="error"] { color: var(--danger); }
+
+    @media (max-width: 600px) {
+      .tele-field { flex-wrap: wrap; }
+      .tele-field input[type="text"] { flex-basis: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tele-btn { transition: opacity var(--dur-2) linear; }
+      .tele-btn:active { transform: none; }
+    }
