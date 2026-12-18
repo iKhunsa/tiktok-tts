@@ -25,6 +25,10 @@ const RETRY_DELAYS = [1000, 4000, 15000];
 const AUTH_PAUSE_MS = 5 * 60 * 1000;
 // Codigo del cuerpo de un 409 de /ingest que significa "este session_id es de otra maquina".
 const SESSION_CONFLICT_CODE = 'session_owned_by_other_machine';
+// Codigo del 401 cuando la firma es valida pero X-Ingest-Ts cae fuera de la ventana del servidor.
+const STALE_TIMESTAMP_CODE = 'stale_timestamp';
+// Un desfase mayor que esto no es un reloj desajustado: se ignora y no se corrige.
+const MAX_CLOCK_OFFSET_MS = 30 * 24 * 60 * 60 * 1000;
 // Un 409 sin significado conocido se reintenta pocas veces: un lote que nunca
 // se acepta no puede bloquear la cola para siempre.
 const MAX_UNKNOWN_CONFLICTS = 5;
@@ -59,6 +63,9 @@ class Transport {
     this.batchLimit = BATCH_SIZE;
     this.lastSuccessAt = 0;
     this.lastFailure = null; // { kind: 'auth' | 'retry' | 'network', at }
+    // Diferencia entre el reloj del servidor y el de este equipo, aprendida de un
+    // 401 stale_timestamp. Solo vive en esta sesion y solo afecta a X-Ingest-Ts.
+    this.clockOffsetMs = 0;
   }
 
   // Estado resumido para la pantalla de diagnostico (sin datos de usuario).
@@ -118,7 +125,7 @@ class Transport {
     if (this.token) headers['X-Ingest-Token'] = this.token;
     const { ingestSecret, machineId } = this.identity;
     if (ingestSecret) {
-      const ts = Date.now().toString();
+      const ts = (Date.now() + this.clockOffsetMs).toString();
       const nonce = crypto.randomBytes(8).toString('hex');
       headers['X-Ingest-Signature'] = crypto.createHmac('sha256', ingestSecret)
         .update(`${machineId}.${sessionId}.${ts}.${nonce}`).digest('hex');
@@ -128,8 +135,11 @@ class Transport {
     return headers;
   }
 
-  // Un 401/403 con firma puede ser solo una credencial desincronizada: se deja
-  // de firmar y se reenvia ese mismo lote con el token compartido.
+  // Un 401 por timestamp caducado (code stale_timestamp) es un reloj desajustado, no
+  // una credencial mala: se corrige el desfase con la hora del servidor y se vuelve
+  // a firmar UNA vez. Nunca se reenvia sin firma (equivaldria a aceptar el timestamp
+  // caducado con solo el token). Otro 401/403 con firma puede ser una credencial
+  // desincronizada: se deja de firmar y se reenvia el lote con el token compartido.
   async post(batch, remaining) {
     const sessionId = batch.sessionId || this.identity.sessionId;
     const attempt = async () => {
@@ -152,11 +162,30 @@ class Transport {
     };
 
     const first = await attempt();
-    if ((first.res.status === 401 || first.res.status === 403) && first.signed) {
-      this.onCredentialRejected();
+    if (!first.signed || (first.res.status !== 401 && first.res.status !== 403)) return first.res;
+
+    const { stale, serverTime } = await this.readStaleTimestamp(first.res);
+    if (serverTime !== null) {
+      this.clockOffsetMs = serverTime - Date.now();
+      this.log('warn', 'telemetria.envio.reloj_desfasado',
+        `El reloj de este equipo esta desfasado ${Math.round(this.clockOffsetMs / 1000)} s respecto al servidor: se corrige la firma y se reintenta una vez`,
+        { desfaseSegundos: Math.round(this.clockOffsetMs / 1000) });
       return (await attempt()).res;
     }
-    return first.res;
+    if (stale) return first.res; // desfase absurdo o sin hora: ni se corrige ni se reenvia sin firma
+
+    this.onCredentialRejected();
+    return (await attempt()).res;
+  }
+
+  // { stale, serverTime }: stale = el 401 es por timestamp caducado; serverTime = la hora
+  // del servidor (epoch ms) si ademas el desfase es creible, si no null.
+  async readStaleTimestamp(res) {
+    const body = await res.clone().json().catch(() => null);
+    if (!body || body.code !== STALE_TIMESTAMP_CODE) return { stale: false, serverTime: null };
+    const serverTime = Number(body.server_time);
+    const creible = Number.isFinite(serverTime) && Math.abs(serverTime - Date.now()) <= MAX_CLOCK_OFFSET_MS;
+    return { stale: true, serverTime: creible ? serverTime : null };
   }
 
   log(level, event, message, data) {
