@@ -14,6 +14,7 @@ function addChannel(deps) {
   return async (req, res) => {
     const { platform, channel } = req.body || {};
     if (!platform || !channel) return res.status(400).json({ error: 'Se requiere platform y channel' });
+    if (deps.bus) deps.bus.emit('canal:enviado', { platform }); // la persona envio un canal (telemetria de primera sesion)
     try {
       if (platform === 'tiktok') {
         const cleanUsername = await connectTiktokChannel(deps, channel);

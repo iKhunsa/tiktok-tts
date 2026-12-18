@@ -11,6 +11,7 @@ import { saveGeneral } from './config-general.js';
 import { downloadAllLogs } from './logs.js';
 import { refreshStatus, iniciarPollingEstado } from './estado-servidor.js';
 import { iniciarCargaInicial } from './carga-inicial.js';
+import { iniciarTelemetria } from './telemetria.js';
 
 // ─── Puente onclick/onchange: el markup los invoca como globales ──────────
 Object.assign(window, {
@@ -29,7 +30,7 @@ async function iniciarI18n() {
 
 function iniciarArranque() {
   iniciarCapturaErroresCliente();
-  iniciarI18n();
+  iniciarI18n().then(iniciarTelemetria); // el panel pinta con t(): espera al idioma
   iniciarCargaInicial();
   refreshStatus();
   iniciarPollingEstado();

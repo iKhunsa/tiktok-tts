@@ -44,15 +44,32 @@ const BUS_COUNTED = [
   ['tts:queue-overflow', 'tts', 'queue_overflow'],
 ];
 
+// Tope de combinaciones distintas por latido: reason/lang vienen de datos
+// del usuario y no deben hacer crecer la memoria sin limite.
+const MAX_COUNTERS = 200;
+const MAX_DIM_LENGTH = 40;
+
+function dimension(value) {
+  return typeof value === 'string' && value ? value.slice(0, MAX_DIM_LENGTH) : '';
+}
+
 function attach(bus, track) {
-  // clave "conector.nombre" -> { count, props }
+  // clave "conector.nombre|reason|lang" -> { connector, name, reason, lang, count }.
+  // Cada combinacion tiene su propio contador: antes se mezclaban y el evento
+  // enviado llevaba el motivo/idioma del ultimo.
   const counters = new Map();
 
-  const bump = (connector, name, props) => {
-    const key = `${connector}.${name}`;
-    const entry = counters.get(key) || { connector, name, count: 0, props: {} };
+  const bump = (connector, name, dims = {}) => {
+    let reason = dimension(dims.reason);
+    let lang = dimension(dims.lang);
+    let key = `${connector}.${name}|${reason}|${lang}`;
+    if (!counters.has(key) && counters.size >= MAX_COUNTERS) {
+      reason = 'other';
+      lang = '';
+      key = `${connector}.${name}|${reason}|${lang}`;
+    }
+    const entry = counters.get(key) || { connector, name, reason, lang, count: 0 };
     entry.count++;
-    if (props && typeof props === 'object') Object.assign(entry.props, props);
     counters.set(key, entry);
   };
 
@@ -61,19 +78,17 @@ function attach(bus, track) {
     const match = LOG_ENTRY_COUNTED.find(([event]) => event === logEntry.event);
     if (!match) return;
     const [, connector, name] = match;
-    const props = {};
-    if (logEntry.data && logEntry.data.motivo) props.reason = logEntry.data.motivo;
-    if (logEntry.data && logEntry.data.voice) props.lang = logEntry.data.voice;
-    bump(connector, name, props);
+    const data = logEntry.data || {};
+    bump(connector, name, { reason: data.motivo, lang: data.voice });
   });
 
   for (const [event, connector, name] of BUS_COUNTED) {
-    bus.on(event, (props) => bump(connector, name, props));
+    bus.on(event, (props) => bump(connector, name, props && typeof props === 'object' ? props : {}));
   }
 
   bus.on('telemetry:heartbeat', () => {
-    for (const entry of counters.values()) {
-      track(entry.connector, entry.name, { ...entry.props, count: entry.count });
+    for (const { connector, name, reason, lang, count } of counters.values()) {
+      track(connector, name, { ...(reason && { reason }), ...(lang && { lang }), count });
     }
     counters.clear();
   });

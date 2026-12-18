@@ -24,6 +24,7 @@ const { createWindow, showMainWindow, waitForServer, puertoActual } = require('.
 const { createTray, buildTrayMenu, showStartupError } = require('./electron-shell/tray');
 const { setupAutoUpdater, installUpdate } = require('./electron-shell/updater');
 const { actualizarAlArrancar } = require('./electron-shell/actualizar-al-arrancar');
+const { cerrarIntentoPrevio } = require('./electron-shell/cerrar-intento-previo');
 const { attachIpcBridge } = require('./electron-shell/ipc-bridge');
 const { createPortalViewController } = require('./electron-shell/portal-view/controller');
 const { attachPortalViewIpc } = require('./electron-shell/portal-view/ipc');
@@ -176,6 +177,10 @@ app.whenReady().then(async () => {
     showStartupError(serverLoadError);
     return;
   }
+
+  // Como acabo la actualizacion del arranque anterior (instalada o fallida): sus eventos salen ahora y, si se
+  // instalo, first_run_ok a los 60 s de uso. Va ANTES de abrir un intento nuevo para no mezclarlos.
+  if (app.isPackaged) cerrarIntentoPrevio({ app, bus });
 
   // Version estable nueva: se instala antes de abrir nada, sin preguntar (beta/alpha preguntan en updater.js).
   const erroresActualizacion = []; // la telemetria aun no existe: se emiten cuando arranque (ver mas abajo)

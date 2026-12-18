@@ -41,6 +41,54 @@
     </div>
   </div>
 
+  <!-- ═══ TELEMETRÍA: conexión y credencial de esta instalación ═══ -->
+  <div class="panel panel-telemetry" id="telemetryPanel" aria-labelledby="telemetryTitle">
+    <div class="panel-title"><img class="icon-inline" src="icons/sync_alt.svg" alt=""> <span id="telemetryTitle" data-i18n="adv.telemetryTitle">Telemetría</span></div>
+    <div class="panel-desc" data-i18n="adv.telemetryDesc">Estado de la conexión y de la credencial de esta instalación</div>
+
+    <p class="tele-hint" id="telemetryDisabled" hidden data-i18n="adv.telemetryDisabled">La telemetría está desactivada en esta instalación.</p>
+
+    <div class="conn-info" id="telemetryInfo" hidden>
+      <div class="conn-row">
+        <span class="conn-key" data-i18n="adv.telemetryConnection">Conexión con el servidor</span>
+        <span class="conn-val tele-state" id="telemetryConn" data-tone="muted">—</span>
+      </div>
+      <div class="conn-row">
+        <span class="conn-key" data-i18n="adv.telemetryCredential">Credencial de la instalación</span>
+        <span class="conn-val tele-state" id="telemetryCred" data-tone="muted">—</span>
+      </div>
+      <div class="conn-row">
+        <span class="conn-key" data-i18n="adv.telemetryQueuedLabel">Eventos pendientes de enviar</span>
+        <span class="conn-val" id="telemetryQueued">0</span>
+      </div>
+      <div class="conn-row">
+        <span class="conn-key" data-i18n="adv.telemetryInstallId">ID de instalación</span>
+        <span class="conn-val tele-id">
+          <span id="telemetryId">—</span>
+          <button type="button" class="btn-refresh tele-copy" id="telemetryCopy" data-i18n-title="adv.telemetryCopyId" data-i18n-aria-label="adv.telemetryCopyId" title="Copiar ID" aria-label="Copiar ID"><img class="icon-inline" src="icons/content_copy.svg" alt=""></button>
+        </span>
+      </div>
+    </div>
+
+    <div id="telemetryActions" hidden>
+      <p class="tele-hint" data-i18n="adv.telemetryRecoverHint">Si el soporte de TikLiveTTS te ha dado un código de recuperación, introdúcelo para volver a sincronizar la credencial. No hace falta si la credencial figura como verificada.</p>
+      <div class="tele-actions">
+        <button type="button" class="tele-btn" id="telemetryRecoverBtn" aria-expanded="false" aria-controls="telemetryForm" data-i18n="adv.telemetryRecoverBtn">Recuperar credencial</button>
+      </div>
+
+      <form class="tele-form" id="telemetryForm" hidden autocomplete="off" novalidate>
+        <label class="tele-label" for="telemetryCode" data-i18n="adv.telemetryCodeLabel">Código de recuperación</label>
+        <div class="tele-field">
+          <input type="text" id="telemetryCode" maxlength="64" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="telemetryCodeHelp telemetryResult" data-i18n-placeholder="adv.telemetryCodePlaceholder" placeholder="0123 4567 89ab cdef…">
+          <button type="submit" class="tele-btn tele-btn-primary" id="telemetryConfirm" disabled data-i18n="adv.telemetryCodeConfirm">Confirmar</button>
+          <button type="button" class="btn-refresh" id="telemetryCancel" data-i18n="adv.telemetryCodeCancel">Cancelar</button>
+        </div>
+        <div class="tele-hint" id="telemetryCodeHelp" data-i18n="adv.telemetryCodeHelp">32 caracteres: números y letras de la a a la f. Caduca a los 60 minutos y solo sirve una vez.</div>
+      </form>
+      <div class="tele-result" id="telemetryResult" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
   <!-- ═══ PANEL 1: RATE LIMITING ═══ -->
   <div class="panel panel-rate">
     <div class="panel-title"><img class="icon-inline" src="icons/flash_on.svg" alt=""> <span data-i18n="adv.rlTitle">Rate Limiting de TTS</span></div>

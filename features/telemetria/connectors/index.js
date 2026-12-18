@@ -13,4 +13,6 @@ module.exports = [
   require('./settings'),
   require('./blocked-words'),
   require('./auth'),
+  require('./queue-health'),
+  require('./primera-sesion'),
 ];

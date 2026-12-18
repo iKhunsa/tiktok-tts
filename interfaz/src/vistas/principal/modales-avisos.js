@@ -202,6 +202,7 @@ function maybeShowOnboarding() {
   setTimeout(() => {
     localStorage.setItem(ONBOARDING_KEY, '1'); // se marca al mostrarse, no antes
     document.getElementById('onboardingWelcomeModal').classList.add('show');
+    trackUi('ui:onboarding-shown', 'welcome');
   }, 900);
 }
 

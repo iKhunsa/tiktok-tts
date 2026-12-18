@@ -5,14 +5,16 @@
 // barato mientras runtime.enabled sea false, asi que enganchar temprano es
 // seguro y evita que /electron-shell tenga que coordinar el orden.
 const runtime = require('./runtime');
-const { track, creatorCache, markPlatform, platformsUsed } = runtime;
+const { track, creatorCache, markPlatform, platformsUsed, queueHealth, registrarPrimeraSesion } = runtime;
 const connectors = require('./connectors');
 const { accountDataDir } = require('../../core/account-data-path');
+const { getEstado } = require('./routes/get-estado');
+const { postRecuperar } = require('./routes/post-recuperar');
 
 module.exports = {
   name: 'telemetria',
 
-  register({ bus, logger }) {
+  register({ app, bus, logger }) {
     bus.on('account:changed', ({ current } = {}) => {
       require('./runtime').switchCreatorDataDir(accountDataDir());
       require('./runtime').setAccountId(current);
@@ -20,7 +22,7 @@ module.exports = {
     let attached = 0;
     for (const connector of connectors) {
       try {
-        connector.attach(bus, track, { creatorCache, platformsUsed, markPlatform, isEnabled: () => runtime.enabled, logger });
+        connector.attach(bus, track, { creatorCache, platformsUsed, markPlatform, queueHealth, registrarPrimeraSesion, isEnabled: () => runtime.enabled, logger });
         attached++;
       } catch (error) {
         logger.log(
@@ -29,6 +31,9 @@ module.exports = {
         );
       }
     }
-    return { rutas: 0, listeners: attached };
+    // Pantalla Ajustes -> Telemetria. Como todo /api/*, solo desde esta maquina.
+    app.get('/api/telemetria/estado', getEstado(runtime));
+    app.post('/api/telemetria/recuperar', postRecuperar(runtime, logger));
+    return { rutas: 2, listeners: attached };
   },
 };

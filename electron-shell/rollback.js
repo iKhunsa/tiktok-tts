@@ -4,7 +4,9 @@ const { listarReleases, compararVersiones } = require('./github-releases');
 const { descargarInstalador, ejecutarInstalador } = require('./instalar-version');
 const { rolDeSesion } = require('./rol-de-sesion');
 const { tagsPermitidos } = require('./tags-permitidos');
+const crypto = require('crypto');
 const { leerEstado, guardarEstado } = require('./estado-actualizacion');
+const { canalDeVersion } = require('./canal-de-version');
 
 async function listarVersionesAnteriores(app) {
   const releases = await listarReleases();
@@ -29,7 +31,15 @@ async function rollbackAVersion(app, version, onProgress, bus) {
   if (!objetivo) throw new Error('version_no_encontrada');
 
   const destino = await descargarInstalador(app, objetivo.asset, onProgress);
-  if (bus) fijarVersionDejada(app, bus, releases);
+  if (bus) {
+    fijarVersionDejada(app, bus, releases);
+    // Volver atras no es un intento de actualizacion (la version baja): se anota como un evento propio.
+    // La app se cierra enseguida, y su cierre normal envia la cola.
+    bus.emit('update:rolled-back', {
+      attempt_id: crypto.randomUUID(), from: app.getVersion(), to: objetivo.version,
+      channel: canalDeVersion(objetivo.version), mode: 'rollback', at: new Date().toISOString(),
+    });
+  }
   // Mismo motivo que en updater.js#installUpdate: no se espera al instalador
   // (necesita que soltemos el .exe) y no hace falta `app.relaunch()` -- el
   // instalador se reabre solo con `--force-run` (ver instalar-version.js).
