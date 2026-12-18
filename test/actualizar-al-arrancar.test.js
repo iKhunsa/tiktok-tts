@@ -12,7 +12,7 @@ const http = require('node:http');
 const { decidirActualizacion, reconciliarEstado, PAUSA_MS } = require('../electron-shell/decidir-actualizacion');
 const { actualizarAlArrancar } = require('../electron-shell/actualizar-al-arrancar');
 const { descargarInstalador } = require('../electron-shell/instalar-version');
-const { idiomaDe } = require('../electron-shell/textos-actualizando');
+const { idiomaDe, cargarTextos, rutaDeLocales } = require('../electron-shell/textos-actualizando');
 const { limpiarInstaladores } = require('../electron-shell/limpiar-instaladores');
 
 const release = (version, tag = null) => ({ version, tag, asset: { name: `Setup-${version}.exe`, size: 4, browser_download_url: 'x' } });
@@ -136,4 +136,21 @@ test('limpieza: borra instaladores de versiones iguales o anteriores y conserva 
   const borrados = limpiarInstaladores({ getPath: () => carpeta, getVersion: () => '1.0.0' });
   assert.equal(borrados, 3);
   assert.deepEqual(fs.readdirSync(carpeta).sort(), ['TikLiveTTS-Setup-1.1.0.exe.part', 'otro.exe']);
+});
+
+test('textos: se cargan del idioma del sistema y la ruta funciona tanto en dev como empaquetado', () => {
+  const crearLocales = (raiz) => {
+    fs.mkdirSync(raiz, { recursive: true });
+    fs.writeFileSync(path.join(raiz, 'es.json'), JSON.stringify({ update: { arranque: { titulo: 'Instalando v{version}', descargando: '{hecho} de {total}', preparando: 'Preparando' } } }));
+  };
+  const dev = fs.mkdtempSync(path.join(os.tmpdir(), 'dev-'));
+  crearLocales(path.join(dev, 'interfaz', 'dist', 'locales'));
+  const empaquetado = fs.mkdtempSync(path.join(os.tmpdir(), 'pkg-'));
+  crearLocales(path.join(empaquetado, 'public', 'locales'));
+  for (const base of [dev, empaquetado]) {
+    const t = cargarTextos({ getLocale: () => 'es-MX' }, rutaDeLocales(base));
+    assert.equal(t.titulo('1.2.3'), 'Instalando v1.2.3');
+    assert.equal(t.descargando(1048576, 2097152, 50), '1 MB de 2 MB · 50 %');
+    assert.equal(t.preparando, 'Preparando');
+  }
 });
