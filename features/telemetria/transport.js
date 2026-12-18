@@ -57,6 +57,9 @@ class Transport {
       return true;
     } finally {
       this.sending = false;
+      // Lo que no se pudo enviar queda en disco: sobrevive a un cierre brusco o a
+      // reiniciar la app (la cola ya esta acotada en Buffer).
+      if (this.buffer.size) this.buffer.persist();
     }
   }
 

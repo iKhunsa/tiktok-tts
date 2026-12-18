@@ -151,6 +151,31 @@ test('tras la pausa los eventos conservados se entregan una sola vez', async () 
   } finally { srv.close(); }
 });
 
+test('la cola retenida por un 401 sobrevive a un reinicio y se entrega una sola vez', async () => {
+  let authorized = false;
+  const accepted = [];
+  const srv = await fakeServer((req, body) => {
+    if (!authorized) return [401, { error: 'Unauthorized' }];
+    accepted.push(...body.events.map((e) => e.name));
+    return [202, { ok: true }];
+  });
+  try {
+    const first = makeTransport(srv.url, { secret: null, items: 3 });
+    assert.equal(await first.transport.flush({ retries: 0 }), false);
+    // Cierre brusco: no hubo shutdown() ni persist() explicito, solo el flush fallido.
+    const dataDir = path.dirname(first.buffer.file);
+    const restarted = new EventBuffer(dataDir, silentLogger());
+    assert.equal(restarted.size, 3, 'los eventos retenidos estaban en disco');
+
+    authorized = true;
+    const identity = { machineId: 'm1', sessionId: 's2', os: {}, ingestSecret: null };
+    const transport = new Transport({ url: srv.url, token: 'tok', buffer: restarted, identity, logger: silentLogger() });
+    assert.equal(await transport.flush({ retries: 0 }), true);
+    assert.deepEqual(accepted, ['e0', 'e1', 'e2'], 'una sola vez, en orden');
+    assert.equal(new EventBuffer(dataDir, silentLogger()).size, 0, 'cola vacia tambien en disco');
+  } finally { srv.close(); }
+});
+
 test('otros 4xx (payload invalido) siguen descartando el lote: reintentar no lo arregla', async () => {
   const srv = await fakeServer(() => [400, { error: 'invalido' }]);
   try {
