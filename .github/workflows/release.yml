@@ -76,12 +76,13 @@ jobs:
           $existentes = @($todos | Where-Object { $_.tag_name -eq $tag })
           if ($existentes.Count -gt 0) { Write-Host "Ya existe el release de $tag (id $($existentes[0].id)): se reutiliza"; exit 0 }
           $titulo = $tag.TrimStart('v')
-          gh release create $tag --draft --verify-tag --title $titulo --notes-from-tag
-          if ($LASTEXITCODE -ne 0) {
-            Write-Host "Sin anotacion de tag: se crea el release sin notas"
-            gh release create $tag --draft --verify-tag --title $titulo --notes ""
-            if ($LASTEXITCODE -ne 0) { throw "No se pudo crear el release de $tag" }
-          }
+          # Notas = el mensaje del tag anotado (el que se pasa a alpha.sh/beta.sh/stable.sh). Se lee de la API:
+          # `--notes-from-tag` depende del git local del runner y salia con el mensaje del commit.
+          $ref = gh api "repos/${{ github.repository }}/git/ref/tags/$tag" | ConvertFrom-Json
+          $notas = ''
+          if ($ref.object.type -eq 'tag') { $notas = (gh api "repos/${{ github.repository }}/git/tags/$($ref.object.sha)" | ConvertFrom-Json).message.Trim() }
+          gh release create $tag --draft --verify-tag --title $titulo --notes $notas
+          if ($LASTEXITCODE -ne 0) { throw "No se pudo crear el release de $tag" }
 
       # Instalador "un clic" (con ventana de progreso) SOLO en alpha/beta: una estable sale con el instalador asistido de siempre.
       - name: Build & publish installer
