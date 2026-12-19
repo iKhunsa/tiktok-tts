@@ -306,7 +306,8 @@ function recortarData(data) {
   for (const [k, v] of Object.entries(data)) {
     if (k === 'stack') continue;
     if (CAMPOS_IDENTIDAD.includes(k)) continue;
-    if (typeof v === 'string') out[k] = sanear(v).slice(0, 300);
+    // De stderr importa el final, que es donde esta el motivo.
+    if (typeof v === 'string') out[k] = k === 'stderrTail' ? sanear(v).slice(-600) : sanear(v).slice(0, 300);
     else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v;
   }
   return Object.keys(out).length ? out : undefined;
@@ -460,6 +461,8 @@ ${sanear(String(stack))}`;
     detalle: { funcion: e.function || null, fuente: src || null, texto: sanearMensajeEvento(e), error: sanear(String((e.data && e.data.error) || '')) },
     estado_app: estadoApp(),
   };
+  const datos = recortarData(e.data);
+  if (datos) contexts.datos = datos;
   const cola = colaLog(logger);
   if (cola) contexts.log_cola = { texto: cola };
 

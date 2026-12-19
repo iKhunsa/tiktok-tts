@@ -16,6 +16,7 @@ auth-tokens.json
 auth-session.json
 platform-config.json
 config.json
+releases-cache.json
 sounds-config.json
 webhook-config.json
 webhook-config.generated.json

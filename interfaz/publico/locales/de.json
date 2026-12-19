@@ -2434,7 +2434,7 @@
       },
       "nuevo-seguidor": {
         "titulo": "Alert für neue Follower",
-        "desc": "Erscheint, wenn dir jemand folgt"
+        "desc": "Meldet TikTok-Follows sowie Twitch und Kick, wenn dein Konto verknüpft ist"
       },
       "bits": {
         "titulo": "Bits-Alert",
