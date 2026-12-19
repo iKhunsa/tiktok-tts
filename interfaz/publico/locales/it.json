@@ -1476,6 +1476,7 @@
     "nicknameTaken": "Questo nickname è già in uso.",
     "invalidNickname": "Nickname non valido.",
     "plataformaTomada": "Hai già un altro account di questa piattaforma collegato. Scollegalo prima.",
+    "sinNavegador": "Windows non ha un browser predefinito. Scegline uno e riprova.",
     "invalidPlatformToken": "Non è stato possibile verificare l'accesso. Riprova.",
     "invalidCredentials": "Email o password errati.",
     "serviceUnavailable": "Servizio account non disponibile. Riprova tra poco.",

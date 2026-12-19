@@ -2,6 +2,7 @@ import { appSettings } from '../../nucleo/estado/ajustes-app.js';
 import { t } from '../../nucleo/i18n/i18n.js';
 import { showToast } from '../../componentes/toast.js';
 import { switchView } from './vistas-router.js';
+import { canalesGuardadosPorPlataforma } from './plataformas.js';
 import { driverTourDefaults } from './tours/index.js';
 import { spCancelCapture, spResetDeleteBtn } from './soundpad.js';
 import { trackUi } from '../../nucleo/telemetria-ui.js';
@@ -100,7 +101,7 @@ export async function submitBugReport() {
     const res = await fetch('/api/report-bug', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ discordNick, email: email || undefined, description, extra: extra || undefined, appVersion: appVersion || undefined }),
+      body: JSON.stringify({ discordNick, email: email || undefined, description, extra: extra || undefined, appVersion: appVersion || undefined, canales: canalesGuardadosPorPlataforma() }),
     });
     const { logFile, reportId } = await res.json().catch(() => ({}));
     if (!res.ok && !logFile) throw new Error('report-bug failed');

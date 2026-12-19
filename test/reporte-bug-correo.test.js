@@ -29,7 +29,7 @@ test('comprimirLog devuelve un gzip legible del log', async () => {
   assert.match(texto, /linea 2 token=\[REDACTADO\]/);
 });
 
-const { enlacesCanales, canalesParaDiscord } = require('../features/reporte-bug/canales-vinculados');
+const { enlacesCanales, canalesVinculados, canalesParaDiscord } = require('../features/reporte-bug/canales-vinculados');
 
 test('enlacesCanales arma el enlace directo de cada plataforma', () => {
   const enlaces = enlacesCanales({
@@ -47,6 +47,13 @@ test('enlacesCanales arma el enlace directo de cada plataforma', () => {
 });
 
 test('canalesParaDiscord avisa cuando no hay canales y enlaza cuando si', () => {
-  assert.strictEqual(canalesParaDiscord(enlacesCanales(null)), 'Sin canales conectados');
+  assert.strictEqual(canalesParaDiscord(enlacesCanales(null)), 'Sin canales vinculados');
   assert.match(canalesParaDiscord(enlacesCanales({ kick: ['fran'] })), /\*\*Kick\*\* \[fran\]\(https:\/\/kick\.com\/fran\)/);
+});
+
+test('canalesVinculados lleva los guardados sin stream y descarta los invalidos', () => {
+  const bus = new (require('events'))();
+  bus.on('canales:lista', (respond) => respond({ tiktok: ['fran'], kick: [] }));
+  const enlaces = canalesVinculados(bus, { tiktok: ['fran'], twitch: ['fran_tv'], kick: ['a](http://mal'], youtube: 'no-es-lista' });
+  assert.deepStrictEqual(enlaces.map((e) => e.url), ['https://www.tiktok.com/@fran', 'https://www.twitch.tv/fran_tv']);
 });

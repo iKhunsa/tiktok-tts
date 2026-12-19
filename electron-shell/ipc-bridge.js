@@ -103,8 +103,8 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
     require('./updater').installUpdate();
   });
 
-  ipcMain.on('check-for-updates', () => {
-    require('./updater').checkForUpdates();
+  ipcMain.on('check-for-updates', (event) => {
+    require('./updater').checkForUpdates(event.sender);
   });
 
   ipcMain.on('confirm-update-download', () => {

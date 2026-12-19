@@ -1476,6 +1476,7 @@
     "nicknameTaken": "Esse apelido já está em uso.",
     "invalidNickname": "Apelido inválido.",
     "plataformaTomada": "Você já tem outra conta desta plataforma vinculada. Desvincule-a primeiro.",
+    "sinNavegador": "O Windows não tem um navegador padrão. Escolha um e tente novamente.",
     "invalidPlatformToken": "Não foi possível validar o login. Tente de novo.",
     "invalidCredentials": "Email ou senha incorretos.",
     "serviceUnavailable": "Serviço de contas indisponível. Tente novamente em breve.",

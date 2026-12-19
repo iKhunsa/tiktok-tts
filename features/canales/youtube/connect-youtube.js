@@ -4,7 +4,7 @@ const { parseYoutubeTarget } = require('./parse-target');
 const { stopYoutubeChat } = require('./stop-chat');
 const { WATCHDOG_TIMEOUT_MS, clearWatchdogTimer, armWatchdog, nextConfirmBackoffMs } = require('./chat-watchdog');
 const { assertNoConexionEnCurso } = require('../connecting-lock');
-const { reconnectDelayMs } = require('../reconnect-delay');
+const { scheduleBackoffReconnect, cancelReconnect } = require('../schedule-reconnect');
 
 // `fetchLivePage` es la MISMA llamada que `LiveChat#start()` hace por dentro
 // para obtener apiKey/clientVersion/continuation (ver node_modules/youtube-chat
@@ -25,33 +25,11 @@ async function confirmYoutubeStillLive(target) {
   }
 }
 
-function clearReconnectTimer(map, channel) {
-  const timer = map.get(channel);
-  if (timer) clearTimeout(timer);
-  map.delete(channel);
-}
-
 function scheduleReconnect(deps, target, attempt, reason) {
-  const { state, bus, logger } = deps;
-  if (!state.youtubeReconnectDesired.has(target.key)) return;
-  const delay = reconnectDelayMs(attempt);
-  logger.log(
-    'warn', 'canales', 'canales/youtube/connect-youtube.js#connectYoutube', 'canales.youtube.reconectando',
-    `Reconectando YouTube ${target.key}, intento ${attempt + 1} (motivo: ${reason})`,
-    { channel: target.key, intento: attempt + 1, delayMs: delay, motivo: reason }
-  );
-  bus.emit('canal:estado', { platform: 'youtube', channel: target.key, state: 'reconectando', attempt: attempt + 1, delayMs: delay });
-  const timer = setTimeout(() => {
-    state.youtubeReconnectTimers.delete(target.key);
-    connectYoutube(deps, target.key, attempt + 1).catch((e) => {
-      logger.log(
-        'error', 'canales', 'canales/youtube/connect-youtube.js#connectYoutube', 'canales.youtube.reconexion_fallida',
-        `Fallo reconexion de YouTube ${target.key}: ${e.message}`, { channel: target.key, error: e.message, stack: e.stack }
-      );
-      scheduleReconnect(deps, target, attempt + 1, reason);
-    });
-  }, delay);
-  state.youtubeReconnectTimers.set(target.key, timer);
+  scheduleBackoffReconnect(deps, {
+    platform: 'youtube', channel: target.key, attempt, reason, wanted: deps.state.youtubeReconnectDesired, timers: deps.state.youtubeReconnectTimers,
+    connect: (next) => connectYoutube(deps, target.key, next),
+  });
 }
 
 function forceReconnect(deps, target, liveChat, attempt, reason) {
@@ -84,7 +62,7 @@ async function connectYoutubeLocked(deps, target, attempt) {
   const { state, bus, logger } = deps;
   const { LiveChat } = require('youtube-chat');
 
-  clearReconnectTimer(state.youtubeReconnectTimers, target.key);
+  cancelReconnect(state.youtubeReconnectTimers, target.key);
   clearWatchdogTimer(state.youtubeWatchdogTimers, target.key);
 
   if (state.youtubeChannels.has(target.key)) {
@@ -192,11 +170,11 @@ function disconnectYoutube(deps, channelOrId) {
   const target = parseYoutubeTarget(channelOrId);
   if (!target) return;
   state.youtubeReconnectDesired.delete(target.key);
-  clearReconnectTimer(state.youtubeReconnectTimers, target.key);
+  cancelReconnect(state.youtubeReconnectTimers, target.key);
   clearWatchdogTimer(state.youtubeWatchdogTimers, target.key);
   const liveChat = state.youtubeChannels.get(target.key);
   if (liveChat) stopYoutubeChat(liveChat, 'disconnect');
   state.youtubeChannels.delete(target.key);
 }
 
-module.exports = { connectYoutube, disconnectYoutube, clearReconnectTimer, clearWatchdogTimer, confirmYoutubeStillLive };
+module.exports = { connectYoutube, disconnectYoutube, clearWatchdogTimer, confirmYoutubeStillLive };

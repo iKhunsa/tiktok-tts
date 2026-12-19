@@ -3,34 +3,13 @@
 const { cleanTwitchChannel } = require('./clean-channel');
 const { armWatchdog, clearWatchdog, WATCHDOG_TIMEOUT_MS } = require('../stale-watchdog');
 const { assertNoConexionEnCurso } = require('../connecting-lock');
-const { reconnectDelayMs } = require('../reconnect-delay');
-
-function clearReconnectTimer(map, channel) {
-  const timer = map.get(channel);
-  if (timer) clearTimeout(timer);
-  map.delete(channel);
-}
+const { scheduleBackoffReconnect, cancelReconnect } = require('../schedule-reconnect');
 
 function scheduleReconnect(deps, channel, attempt) {
-  const { state, bus, logger } = deps;
-  if (!state.twitchReconnectDesired.has(channel)) return;
-  const delay = reconnectDelayMs(attempt);
-  logger.log(
-    'warn', 'canales', 'canales/twitch/connect-twitch.js#scheduleReconnect', 'canales.twitch.reconectando',
-    `Reconectando Twitch ${channel}, intento ${attempt + 1}`, { channel, intento: attempt + 1, delayMs: delay }
-  );
-  bus.emit('canal:estado', { platform: 'twitch', channel, state: 'reconectando', attempt: attempt + 1, delayMs: delay });
-  const timer = setTimeout(() => {
-    state.twitchReconnectTimers.delete(channel);
-    connectTwitch(deps, channel, attempt + 1).catch((err) => {
-      logger.log(
-        'error', 'canales', 'canales/twitch/connect-twitch.js#scheduleReconnect', 'canales.twitch.reconexion_fallida',
-        `Fallo reconexion de Twitch ${channel}: ${err.message}`, { channel, error: err.message, stack: err.stack }
-      );
-      scheduleReconnect(deps, channel, attempt + 1);
-    });
-  }, delay);
-  state.twitchReconnectTimers.set(channel, timer);
+  scheduleBackoffReconnect(deps, {
+    platform: 'twitch', channel, attempt, wanted: deps.state.twitchReconnectDesired, timers: deps.state.twitchReconnectTimers,
+    connect: (next) => connectTwitch(deps, channel, next),
+  });
 }
 
 /**
@@ -65,7 +44,7 @@ async function connectTwitch(deps, channelInput, attempt = 0) {
 async function connectTwitchLocked(deps, tmi, channel, attempt) {
   const { state, bus, logger } = deps;
   const staleKey = `twitch:${channel}`;
-  clearReconnectTimer(state.twitchReconnectTimers, channel);
+  cancelReconnect(state.twitchReconnectTimers, channel);
   clearWatchdog(state, staleKey);
 
   if (state.twitchChannels.has(channel)) {
@@ -172,7 +151,7 @@ function disconnectTwitch(deps, channelInput) {
   const { state } = deps;
   const channel = cleanTwitchChannel(channelInput);
   state.twitchReconnectDesired.delete(channel);
-  clearReconnectTimer(state.twitchReconnectTimers, channel);
+  cancelReconnect(state.twitchReconnectTimers, channel);
   clearWatchdog(state, `twitch:${channel}`);
   const client = state.twitchChannels.get(channel);
   if (client) {
@@ -183,4 +162,4 @@ function disconnectTwitch(deps, channelInput) {
   return undefined;
 }
 
-module.exports = { connectTwitch, disconnectTwitch, clearReconnectTimer };
+module.exports = { connectTwitch, disconnectTwitch };

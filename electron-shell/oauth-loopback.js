@@ -10,7 +10,7 @@
 // antemano en su panel de desarrollador — nunca puerto dinamico para esos dos.
 
 const http = require('http');
-const { shell } = require('electron');
+const { openExternalWithFallback } = require('./open-external');
 const { construirPaginaCallback } = require('./oauth-callback-page');
 
 const TIMEOUT_MS = 5 * 60 * 1000;
@@ -43,18 +43,27 @@ function autenticarConLoopback({ puerto = 0, host = '127.0.0.1', construirAuthUr
       } else {
         res.end(HTML_LISTO);
       }
-      server.close();
+      cerrar();
       if (error) return reject(new Error(error));
       if (!code) return reject(new Error('no se recibio code'));
       resolve({ code, redirectUri });
     });
 
+    const abortar = (err) => { cerrar(); reject(err); };
+    // Puerto fijo de Twitch/Kick ocupado: sin este listener seria un crash.
+    server.on('error', abortar);
+
     server.listen(puerto, '127.0.0.1', () => {
       redirectUri = `http://${host}:${server.address().port}`;
-      shell.openExternal(construirAuthUrl(redirectUri));
+      openExternalWithFallback(construirAuthUrl(redirectUri))
+        .catch((err) => abortar(new Error(`SIN_NAVEGADOR: ${err.message}`)));
     });
 
-    setTimeout(() => { server.close(); reject(new Error('timeout')); }, TIMEOUT_MS);
+    const vencimiento = setTimeout(() => abortar(new Error('timeout')), TIMEOUT_MS);
+    function cerrar() {
+      clearTimeout(vencimiento);
+      server.close();
+    }
   });
 }
 

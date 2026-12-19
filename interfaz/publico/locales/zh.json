@@ -1476,6 +1476,7 @@
     "nicknameTaken": "该昵称已被使用。",
     "invalidNickname": "昵称无效。",
     "plataformaTomada": "你已绑定该平台的另一个账号，请先解绑。",
+    "sinNavegador": "Windows 未设置默认浏览器。请设置后重试。",
     "invalidPlatformToken": "无法验证登录，请重试。",
     "invalidCredentials": "邮箱或密码错误。",
     "serviceUnavailable": "账户服务不可用。请稍后重试。",

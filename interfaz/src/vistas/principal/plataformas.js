@@ -433,6 +433,11 @@ export function canalesGuardados(platform) {
   return loadPlatformChannels()[platform] || [];
 }
 
+/** { tiktok: ['a'], twitch: [], ... } -- lo adjunta el reporte de bug. */
+export function canalesGuardadosPorPlataforma() {
+  return Object.fromEntries(PLATFORMS.map((platform) => [platform, canalesGuardados(platform).map((entry) => entry.channel)]));
+}
+
 /**
  * Suma una 2da cuenta de TikTok sin pisar la que ya hay (a diferencia de
  * guardarCanal, que reemplaza) -- capado en MAX_TIKTOK_CHANNELS. El backend

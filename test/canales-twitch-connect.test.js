@@ -128,8 +128,8 @@ test('reconexion tras disconnect: el log trae el motivo real, nunca "undefined"'
       t.mock.timers.tick(1000);                 // dispara el callback del retry
       for (let i = 0; i < 10; i++) await Promise.resolve(); // flush del reject async
 
-      const fail = d.logger.entries.find((e) => e.event === 'canales.twitch.reconexion_fallida');
-      assert.ok(fail, 'se logueo reconexion_fallida');
+      const fail = d.logger.entries.find((e) => e.event === 'canales.twitch.reintento_fallido');
+      assert.ok(fail, 'se logueo reintento_fallido');
       assert.equal(fail.data.error, 'Unable to connect.');
       assert.ok(!fail.message.includes('undefined'), fail.message);
       assert.ok(d.state.twitchReconnectTimers.has('kintsu99'), 'el fallo agenda el siguiente intento');

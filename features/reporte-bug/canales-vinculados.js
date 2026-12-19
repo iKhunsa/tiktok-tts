@@ -23,16 +23,35 @@ function enlacesCanales(lista) {
     (lista?.[clave] || []).map((canal) => ({ plataforma: nombre, canal, url: url(canal) })));
 }
 
-/** Pregunta al dominio canales (por el bus) que canales tiene vinculados el usuario ahora. */
-function canalesVinculados(bus) {
+// Viene del cliente y termina en un enlace de Discord: solo handles e ids.
+const CANAL_VALIDO = /^@?[\p{L}\p{N}_.-]{1,64}$/u;
+const MAX_CANALES_POR_PLATAFORMA = 5;
+
+function canalesValidos(canales) {
+  return Array.isArray(canales) ? canales.filter((c) => typeof c === 'string' && CANAL_VALIDO.test(c)) : [];
+}
+
+function canalesConectados(bus) {
   let lista = null;
   try { bus.emit('canales:lista', (v) => { lista = v; }); } catch (_) { /* sin bus: sin canales */ }
-  return enlacesCanales(lista);
+  return lista;
+}
+
+/**
+ * Canales guardados en la cuenta (los manda la interfaz, incluye Twitch/Kick por
+ * OAuth) mas los conectados ahora: asi el reporte los lleva tambien sin stream.
+ */
+function canalesVinculados(bus, guardados) {
+  const conectados = canalesConectados(bus);
+  return enlacesCanales(Object.fromEntries(PLATAFORMAS.map(({ clave }) => {
+    const todos = [...canalesValidos(guardados?.[clave]), ...(conectados?.[clave] || [])];
+    return [clave, [...new Set(todos)].slice(0, MAX_CANALES_POR_PLATAFORMA)];
+  })));
 }
 
 /** Texto para el embed de Discord: una linea por canal con enlace markdown. */
 function canalesParaDiscord(enlaces) {
-  if (!enlaces.length) return 'Sin canales conectados';
+  if (!enlaces.length) return 'Sin canales vinculados';
   return enlaces.map((e) => `**${e.plataforma}** [${e.canal}](${e.url})`).join('\n').slice(0, 1000);
 }
 

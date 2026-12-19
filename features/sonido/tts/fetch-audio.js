@@ -7,7 +7,7 @@
 //  1. CACHE en disco — frases que se repiten (saludos, nombres de regalos,
 //     nicks) se leen una sola vez de Google; despues salen del archivo. Menos
 //     peticiones = menos rate-limit + respuesta instantanea.
-//  2. RETRY — hasta 2 reintentos ante body vacio / error de red / timeout
+//  2. RETRY — hasta 2 reintentos ante body vacio / error de red (no timeout)
 //     (fallos transitorios). Los HTTP 4xx no se reintentan.
 //  3. BACKOFF — si Google falla en serie, se deja de pegarle: 3 fallos
 //     seguidos → pausa 5s, despues 15s, despues 60s. Mientras esta en pausa,
@@ -31,7 +31,7 @@ const MIN_AUDIO_BYTES = 1024;        // menos que esto = respuesta vacia/basura
 const MAX_GOOGLE_CHARS = 200;        // limite real (no configurable) de google-tts-api#getAudioUrl; mas que esto tira RangeError
 const MAX_ATTEMPTS = 3;              // 1 intento + 2 reintentos
 const RETRY_DELAY_MS = 400;
-const HTTP_TIMEOUT_MS = 15000;
+const HTTP_TIMEOUT_MS = 10000;
 
 // Backoff — estado a nivel modulo (una sola instancia de TTS por proceso).
 const BACKOFF_STEPS_MS = [5000, 15000, 60000];
@@ -154,7 +154,8 @@ function pedirAGoogle(texto, lang, slow, signal = null) {
   });
 }
 
-const REINTENTABLE = new Set(['EMPTY', 'NET', 'TIMEOUT', 'DECODE', 'HTTP']);
+// TIMEOUT queda fuera: reintentarlo multiplica la espera y atasca la cola.
+const REINTENTABLE = new Set(['EMPTY', 'NET', 'DECODE', 'HTTP']);
 
 /**
  * @param {{ text: string, voice?: string, slow?: boolean, logger?: object }} opts

@@ -1152,6 +1152,7 @@
     "nicknameTaken": "That nickname is already taken.",
     "invalidNickname": "Invalid nickname.",
     "plataformaTomada": "You already have another account from this platform linked. Unlink it first.",
+    "sinNavegador": "Windows has no default browser. Choose one and try again.",
     "invalidPlatformToken": "Couldn't verify the login. Try again.",
     "invalidCredentials": "Wrong email or password.",
     "serviceUnavailable": "Account service unavailable. Try again shortly.",
