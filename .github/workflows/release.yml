@@ -55,6 +55,15 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.TIKLIVETTS_PACKAGES_TOKEN }}
 
+      # Un secreto que falta se hornea como "" sin fallar: asi salio 1.13.0 sin enviar ningun log por correo.
+      - name: Check report secrets
+        shell: pwsh
+        env:
+          REPORTES_APP_KEY: ${{ secrets.REPORTES_APP_KEY }}
+          BUG_WEBHOOK: ${{ secrets.DISCORD_BUG_REPORT_WEBHOOK }}
+        run: |
+          if (-not $env:REPORTES_APP_KEY -or -not $env:BUG_WEBHOOK) { throw 'Falta REPORTES_APP_KEY o DISCORD_BUG_REPORT_WEBHOOK en los secretos del repo' }
+
       - name: Write bakeable configs from secrets
         shell: pwsh
         run: |
@@ -63,8 +72,53 @@ jobs:
           @{ appKey = "${{ secrets.APTABASE_APP_KEY }}"; host = "https://aptabase.tiklivetts.es" } | ConvertTo-Json | Set-Content aptabase-config.generated.json
           @{ googleClientId = "${{ secrets.GOOGLE_CLIENT_ID }}"; twitchClientId = "${{ secrets.TWITCH_CLIENT_ID }}"; kickClientId = "${{ secrets.KICK_CLIENT_ID }}" } | ConvertTo-Json | Set-Content oauth-config.generated.json
 
+      # Un solo release, en borrador, por tag, creado ANTES de construir. Si no existe, electron-builder lo crea
+      # desde cada subida en paralelo (.exe, .blockmap, latest.yml) y salian VARIOS releases con los archivos
+      # repartidos. Sigue siendo borrador: publicarlo (gh release edit) es el paso manual de siempre.
+      - name: Create the draft release (one per tag)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $todos = gh api "repos/${{ github.repository }}/releases?per_page=50" | ConvertFrom-Json
+          $existentes = @($todos | Where-Object { $_.tag_name -eq $tag })
+          if ($existentes.Count -gt 0) { Write-Host "Ya existe el release de $tag (id $($existentes[0].id)): se reutiliza"; exit 0 }
+          $titulo = $tag.TrimStart('v')
+          # Notas = el mensaje del tag anotado (el que se pasa a alpha.sh/beta.sh/stable.sh). Se lee de la API:
+          # `--notes-from-tag` depende del git local del runner y salia con el mensaje del commit.
+          $ref = gh api "repos/${{ github.repository }}/git/ref/tags/$tag" | ConvertFrom-Json
+          $notas = ''
+          if ($ref.object.type -eq 'tag') { $notas = (gh api "repos/${{ github.repository }}/git/tags/$($ref.object.sha)" | ConvertFrom-Json).message.Trim() }
+          gh release create $tag --draft --verify-tag --title $titulo --notes $notas
+          if ($LASTEXITCODE -ne 0) { throw "No se pudo crear el release de $tag" }
+
+      # Instalador "un clic" (con ventana de progreso) SOLO en alpha/beta: una estable sale con el instalador asistido de siempre.
       - name: Build & publish installer
-        run: npm run build:electron -- --publish always
+        shell: pwsh
+        run: |
+          $extra = @()
+          if ("${{ github.ref_name }}" -match '-(alpha|beta)\.') { $extra += '-c.nsis.oneClick=true' }
+          npm run build:electron -- --publish always @extra
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      # Falla en voz alta si el release no quedo bien (varios releases para el tag, o faltan archivos),
+      # en vez de dejar un borrador roto que nadie ve hasta que alguien intenta publicarlo.
+      - name: Verify the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $todos = gh api "repos/${{ github.repository }}/releases?per_page=50" | ConvertFrom-Json
+          $mios = @($todos | Where-Object { $_.tag_name -eq $tag })
+          if ($mios.Count -ne 1) { throw "Hay $($mios.Count) releases para $tag (debe haber 1). Borra los duplicados y publica el que tenga los archivos completos." }
+          $exe = @($mios[0].assets | Where-Object { $_.name -like '*.exe' })
+          $yml = @($mios[0].assets | Where-Object { $_.name -eq 'latest.yml' })
+          if ($exe.Count -ne 1 -or $exe[0].size -lt 100MB) { throw "Falta el instalador .exe o pesa de menos en el release de $tag." }
+          if ($yml.Count -ne 1) { throw "Falta latest.yml en el release de $tag." }
+          $publicar = if ($tag -match '-(alpha|beta)\.') { "gh release edit $tag --draft=false --prerelease" } else { "gh release edit $tag --draft=false --latest" }
+          "### Release $tag listo (en borrador)`n`n$([math]::Round($exe[0].size / 1MB)) MB. Para publicarlo:`n`n``$publicar``" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          Write-Host "OK: $tag tiene un unico release con el instalador y latest.yml. Publicar: $publicar"
