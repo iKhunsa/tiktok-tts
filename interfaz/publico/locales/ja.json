@@ -2434,7 +2434,7 @@
       },
       "nuevo-seguidor": {
         "titulo": "新規フォロワーアラート",
-        "desc": "誰かがフォローすると表示"
+        "desc": "TikTokのフォローを通知。アカウントを連携するとTwitchとKickにも対応"
       },
       "bits": {
         "titulo": "Bits アラート",

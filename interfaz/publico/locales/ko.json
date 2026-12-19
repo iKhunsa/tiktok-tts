@@ -2434,7 +2434,7 @@
       },
       "nuevo-seguidor": {
         "titulo": "새 팔로워 알림",
-        "desc": "누군가 팔로우하면 표시"
+        "desc": "TikTok 팔로우 알림. 계정을 연결하면 Twitch와 Kick도 지원"
       },
       "bits": {
         "titulo": "Bits 알림",

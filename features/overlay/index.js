@@ -164,7 +164,7 @@ module.exports = {
         bus.emit('ws:broadcast', {
           type: 'superchat', platform, user: cleanNick(authorName, null), ttsUser: resolveSpokenName(authorName, null),
           amount: raw.amount || '', color: raw.color || '', sticker: (raw.sticker && raw.sticker.url) || null,
-          channel, timestamp: Date.now(),
+          channel, avatar: (raw.author && raw.author.thumbnail && raw.author.thumbnail.url) || null, timestamp: Date.now(),
         });
         addDonation(deps, { user: cleanNick(authorName, null), platform, usd: donationUsd({ platform, kind: 'superchat', amount: raw.amount }) });
       }

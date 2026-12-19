@@ -2434,7 +2434,7 @@
       },
       "nuevo-seguidor": {
         "titulo": "Alerta de novo seguidor",
-        "desc": "Aparece quando alguém começa a seguir você"
+        "desc": "Avisa de seguidores do TikTok, e da Twitch e Kick se você vinculou a conta"
       },
       "bits": {
         "titulo": "Alerta de Bits",

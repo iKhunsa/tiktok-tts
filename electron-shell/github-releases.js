@@ -7,6 +7,12 @@
 // de electron-updater: ese solo deja mirar UN canal fijo a la vez, y acá
 // necesitamos que el rol "admin" vea estable+beta+alpha sumados, no uno solo.
 
+const fs = require('fs');
+const path = require('path');
+const { DATA_BASE } = require('../core/paths');
+
+const CACHE = path.join(DATA_BASE, 'releases-cache.json');
+
 const REPO = 'iKhunsa/tiktok-tts'; // mismo owner/repo que package.json#build.publish
 
 // Comparador semver simple (X.Y.Z[-tag.N]) — una estable siempre es mas
@@ -33,7 +39,19 @@ function tagDe(version) {
   return m ? m[1].toLowerCase() : null;
 }
 
+// Sin token GitHub da 60 peticiones por hora y por IP (y sin autenticacion un 304
+// por ETag tambien cuenta): ante un fallo se usa la ultima lista que si llego.
 async function listarReleases() {
+  try {
+    const releases = await pedirReleases();
+    try { fs.writeFileSync(CACHE, JSON.stringify(releases)); } catch (_) { /* sin cache, sigue igual */ }
+    return releases;
+  } catch (err) {
+    try { return JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch (_) { throw err; }
+  }
+}
+
+async function pedirReleases() {
   const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`, {
     headers: { Accept: 'application/vnd.github+json' },
   });
