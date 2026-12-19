@@ -1476,6 +1476,7 @@
     "nicknameTaken": "Dieser Nickname ist bereits vergeben.",
     "invalidNickname": "Ungültiger Nickname.",
     "plataformaTomada": "Du hast bereits ein anderes Konto dieser Plattform verknüpft. Hebe zuerst die Verknüpfung auf.",
+    "sinNavegador": "Windows hat keinen Standardbrowser. Lege einen fest und versuche es erneut.",
     "invalidPlatformToken": "Der Login konnte nicht überprüft werden. Versuch es erneut.",
     "invalidCredentials": "Falsche E-Mail oder Passwort.",
     "serviceUnavailable": "Kontodienst nicht verfügbar. Versuche es bald erneut.",

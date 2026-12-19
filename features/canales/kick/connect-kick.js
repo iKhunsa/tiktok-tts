@@ -10,7 +10,7 @@ const {
 } = require('./centrifugo');
 const { armKickWatchdog, clearKickWatchdog, WATCHDOG_TIMEOUT_MS } = require('./stale-watchdog');
 const { assertNoConexionEnCurso } = require('../connecting-lock');
-const { reconnectDelayMs } = require('../reconnect-delay');
+const { scheduleBackoffReconnect, cancelReconnect } = require('../schedule-reconnect');
 
 // Conexion directa al chat de Kick desde Node: resuelve el chatroom.id via la
 // API publica de kick.com, pide un token de invitado y se suscribe por
@@ -19,12 +19,6 @@ const { reconnectDelayMs } = require('../reconnect-delay');
 
 const SUBSCRIBE_TIMEOUT_MS = 20000; // evita que la Promise quede colgada si Kick nunca confirma la suscripcion.
 const REFRESH_MARGIN_S = 120; // renueva el token 2 min antes de que caduque.
-
-function clearKickReconnect(map, slug) {
-  const timer = map.get(slug);
-  if (timer) clearTimeout(timer);
-  map.delete(slug);
-}
 
 function teardownEntry(entry) {
   if (!entry) return;
@@ -37,26 +31,10 @@ function teardownEntry(entry) {
 }
 
 function scheduleReconnect(deps, slug, attempt, reason) {
-  const { state, bus, logger } = deps;
-  if (!state.kickReconnectDesired.has(slug)) return;
-  const delay = reconnectDelayMs(attempt);
-  logger.log(
-    'warn', 'canales', 'canales/kick/connect-kick.js#scheduleReconnect', 'canales.kick.reconectando',
-    `Reconectando Kick ${slug}, intento ${attempt + 1} (motivo: ${reason})`,
-    { slug, intento: attempt + 1, delayMs: delay, motivo: reason }
-  );
-  bus.emit('canal:estado', { platform: 'kick', channel: slug, state: 'reconectando', attempt: attempt + 1, delayMs: delay });
-  const timer = setTimeout(() => {
-    state.kickReconnectTimers.delete(slug);
-    connectKick(deps, slug, attempt + 1).catch((e) => {
-      logger.log(
-        'error', 'canales', 'canales/kick/connect-kick.js#scheduleReconnect', 'canales.kick.reconexion_fallida',
-        `Fallo la reconexion de Kick ${slug}: ${e.message}`, { slug, error: e.message, stack: e.stack }
-      );
-      scheduleReconnect(deps, slug, attempt + 1, reason);
-    });
-  }, delay);
-  state.kickReconnectTimers.set(slug, timer);
+  scheduleBackoffReconnect(deps, {
+    platform: 'kick', channel: slug, attempt, reason, wanted: deps.state.kickReconnectDesired, timers: deps.state.kickReconnectTimers,
+    connect: (next) => connectKick(deps, slug, next),
+  });
 }
 
 async function connectKick(deps, channelOrSlug, attempt = 0) {
@@ -76,7 +54,7 @@ async function connectKick(deps, channelOrSlug, attempt = 0) {
 async function connectKickLocked(deps, slug, attempt) {
   const { state, bus, logger } = deps;
 
-  clearKickReconnect(state.kickReconnectTimers, slug);
+  cancelReconnect(state.kickReconnectTimers, slug);
   clearKickWatchdog(state.kickWatchdogTimers, slug);
 
   const previo = state.kickChannels.get(slug);
@@ -229,7 +207,7 @@ function disconnectKick(deps, channelOrSlug) {
   const { state } = deps;
   const slug = cleanKickSlug(channelOrSlug);
   state.kickReconnectDesired.delete(slug);
-  clearKickReconnect(state.kickReconnectTimers, slug);
+  cancelReconnect(state.kickReconnectTimers, slug);
   clearKickWatchdog(state.kickWatchdogTimers, slug);
   const entry = state.kickChannels.get(slug);
   if (entry) teardownEntry(entry);

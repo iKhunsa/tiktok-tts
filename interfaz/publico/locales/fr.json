@@ -1476,6 +1476,7 @@
     "nicknameTaken": "Ce pseudo est déjà pris.",
     "invalidNickname": "Pseudo invalide.",
     "plataformaTomada": "Tu as déjà un autre compte de cette plateforme lié. Dissocie-le d'abord.",
+    "sinNavegador": "Windows n’a pas de navigateur par défaut. Choisissez-en un et réessayez.",
     "invalidPlatformToken": "Impossible de vérifier la connexion. Réessaie.",
     "invalidCredentials": "Email ou mot de passe incorrect.",
     "serviceUnavailable": "Service de comptes indisponible. Réessayez bientôt.",

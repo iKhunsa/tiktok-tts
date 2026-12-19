@@ -33,6 +33,10 @@ async function conLogOAuth(logger, plataforma, baile) {
     } else if (motivo === 'timeout') {
       logger.log('warn', 'electron-shell', ARCHIVO, 'electron_shell.oauth.timeout',
         `Login ${plataforma}: sin respuesta del navegador (timeout)`, { plataforma });
+    } else if (motivo.startsWith('SIN_NAVEGADOR')) {
+      // Configuracion del equipo, no un fallo de la app: no va a telemetria.
+      logger.log('warn', 'electron-shell', ARCHIVO, 'electron_shell.oauth.sin_navegador',
+        `Login ${plataforma}: Windows no tiene navegador predeterminado`, { plataforma });
     } else {
       logger.log('error', 'electron-shell', ARCHIVO, 'electron_shell.oauth.fallido',
         `Login ${plataforma} fallo: ${motivo}`, { plataforma, error: err instanceof Error ? err : new Error(motivo) });

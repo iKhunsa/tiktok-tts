@@ -148,8 +148,10 @@ function setupAutoUpdater({ app, bus, logger, getMainWindow, getTray, buildTrayM
 
 // Chequeo manual (botón "Buscar actualizaciones" de la UI) — mismo flujo que
 // el automatico del arranque, re-evaluando el rol de cuenta por si cambio.
-function checkForUpdates() {
-  return chequear();
+// Sin empaquetar no hubo setupAutoUpdater: se contesta a quien pregunto.
+async function checkForUpdates(solicitante) {
+  if (_bus) return chequear();
+  solicitante.send('update-event', { type: 'not-available' });
 }
 
 // Silencioso + `--force-run` (ver instalar-version.js): el instalador

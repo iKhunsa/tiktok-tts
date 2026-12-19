@@ -11,8 +11,8 @@ import { showToast } from '../../../componentes/toast.js';
 async function autenticarConPlataformaUI(disparar) {
   try {
     return await disparar();
-  } catch (_) {
-    showToast(t('errors.generic'));
+  } catch (err) {
+    showToast(t(err?.message?.includes('SIN_NAVEGADOR') ? 'errors.sinNavegador' : 'errors.generic'));
     return null;
   }
 }

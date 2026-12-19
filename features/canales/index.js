@@ -1,6 +1,7 @@
 'use strict';
 
 const { createChannelState } = require('./state/channel-maps');
+const { stopYoutubeChat } = require('./youtube/stop-chat');
 const { createRateLimiterState, connectRateLimiter } = require('./rate-limit');
 const { saveReplay } = require('./obs/save-replay');
 const obsReplayContract = require('../../core/contracts/obs-replay');
@@ -183,7 +184,7 @@ module.exports = {
     state.youtubeReconnectTimers.clear();
 
     for (const c of state.youtubeChannels.values()) {
-      try { c.stop('shutdown'); c.removeAllListeners(); } catch (_) { /* best-effort */ }
+      stopYoutubeChat(c, 'shutdown');
     }
     state.youtubeChannels.clear();
     state.youtubeReconnectDesired.clear();

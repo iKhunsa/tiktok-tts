@@ -64,7 +64,7 @@ export function crearArrastre(marco, iframe, overlay) {
         desplazaX: limitar(inicio.desplazaX + (evento.clientX - inicio.x) / marco.clientWidth),
         desplazaY: limitar(inicio.desplazaY + (evento.clientY - inicio.y) / marco.clientHeight),
       };
-      const raiz = iframe.contentDocument?.documentElement.style;
+      const raiz = iframe.contentDocument?.documentElement?.style; // null mientras recarga
       raiz?.setProperty('--dx', `${destino.desplazaX * 100}vw`);
       raiz?.setProperty('--dy', `${destino.desplazaY * 100}vh`);
     },

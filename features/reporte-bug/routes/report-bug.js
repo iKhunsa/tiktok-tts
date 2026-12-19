@@ -19,7 +19,7 @@ try { fallbackAppVersion = require('../../../package.json').version; } catch (_)
 /** Migracion de POST /api/report-bug (backend-viejo/server.js:2093). */
 function reportBug(logger, bus) {
   return async (req, res) => {
-    const { discordNick, email, description, extra, appVersion: clientAppVersion } = req.body || {};
+    const { discordNick, email, description, extra, appVersion: clientAppVersion, canales: canalesGuardados } = req.body || {};
     if (!discordNick || !email || !description) {
       return res.status(400).json({ error: 'Faltan campos requeridos' });
     }
@@ -38,7 +38,7 @@ function reportBug(logger, bus) {
 
     const reportId = nuevoIdReporte();
     const webhookUrl = getBugReportWebhookUrl(logger);
-    const canales = canalesVinculados(bus);
+    const canales = canalesVinculados(bus, canalesGuardados);
     const cuenta = cuentaActual(bus);
     const correoPromise = enviarLogPorCorreo(
       logger,
