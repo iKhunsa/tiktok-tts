@@ -5,7 +5,8 @@ import { CHATS_POR_PLATAFORMA } from '../../../../compartido/estilo/esquemas.js'
 export const CATEGORIAS = [
   { id: 'chat', icono: 'chat', color: '#2f6fed', overlays: ['chat', 'chat-tiktok', 'chat-twitch', 'chat-youtube', 'chat-kick'] },
   { id: 'seguidores', icono: 'people', color: '#7c4dff', overlays: ['social', 'nuevo-seguidor'] },
-  { id: 'regalos', icono: 'card_giftcard', color: '#e6532e', overlays: ['alertas', 'donadores', 'meta-donaciones', 'bits', 'kicks', 'superchat', 'supersticker'] },
+  { id: 'metas', icono: 'emoji_events', color: '#16a34a', overlays: ['meta-donaciones', 'meta-seguidores'] },
+  { id: 'regalos', icono: 'card_giftcard', color: '#e6532e', overlays: ['alertas', 'donadores', 'bits', 'kicks', 'superchat', 'supersticker'] },
   { id: 'suscripciones', icono: 'card_membership', color: '#c23fb0', overlays: ['suscripcion', 'renovacion'] },
   { id: 'interacciones', icono: 'favorite', color: '#e0245e', overlays: ['likes', 'alertas-social', 'contador-likes', 'compartido'] },
   { id: 'audiencia', icono: 'groups', color: '#0e9f8a', overlays: ['viewers', 'entrada'] },
@@ -27,6 +28,7 @@ export const PLATAFORMAS_OVERLAY = {
   alertas: ['tiktok'],
   donadores: ['tiktok'],
   'meta-donaciones': ['tiktok', 'twitch', 'youtube', 'kick'],
+  'meta-seguidores': ['tiktok'],
   bits: ['twitch'],
   kicks: ['kick'],
   superchat: ['youtube'],
@@ -49,6 +51,7 @@ export const OVERLAYS_GENERADOS = [
   ...Object.entries(EVENTOS_ALERTA).map(([id, { icono, pendiente }]) => ({ id, icono, pendiente: !!pendiente, medida: '440 × 130 px' })),
   { id: 'contador-likes', icono: 'favorite', pendiente: false, medida: '360 × 110 px' },
   { id: 'meta-donaciones', icono: 'emoji_events', pendiente: false, medida: '420 × 140 px' },
+  { id: 'meta-seguidores', icono: 'people', pendiente: false, medida: '420 × 140 px' },
   { id: 'musica', icono: 'music_note', pendiente: false, medida: '420 × 100 px' },
   ...Object.keys(CHATS_POR_PLATAFORMA).map((id) => ({ id, icono: 'chat', pendiente: false, medida: '420 × 720 px' })),
 ];

@@ -754,7 +754,9 @@
       "monedaMeta": "Currency symbol",
       "formatoMeta": "Main figure",
       "iconoMeta": "Icon",
-      "mostrarUltimo": "Show who donated last"
+      "mostrarUltimo": "Show who donated last",
+      "metaSeguidores": "Target followers",
+      "mostrarUltimoSeguidor": "Show latest follower"
     },
     "opcion": {
       "300": "Thin",
@@ -2333,6 +2335,7 @@
       "exportarTodasHecho": "Scenes exported",
       "exportarError": "Couldn't export the scene",
       "importarEscena": "Import scene",
+      "importarSinRecursos": "Scene imported, but {n} resources are missing in this account (GIF, sound or .epik design)",
       "importarHecho": "{escenas} scene(s) imported, {capas} layer(s) ({omitidas} skipped)",
       "importarError": "Couldn't import the file",
       "importarFormatoInvalido": "This isn't a valid TikLiveTTS scene file",
@@ -2370,7 +2373,8 @@
         "texto": "Text",
         "formas": "Shapes",
         "mas": "More"
-      }
+      },
+      "capaNoCargada": "Couldn't load: {nombre}"
     },
     "verDestacado": "View featured",
     "cat": {
@@ -2409,6 +2413,10 @@
       "teclado": {
         "titulo": "Keyboard & mouse",
         "desc": "The keys and buttons you press, live"
+      },
+      "metas": {
+        "titulo": "Goals",
+        "desc": "Donation and follower progress bars"
       }
     },
     "ov": {
@@ -2475,6 +2483,10 @@
       "meta-donaciones": {
         "titulo": "Donation goal",
         "desc": "Progress bar toward your donation goal, counting every platform"
+      },
+      "meta-seguidores": {
+        "titulo": "Follower goal",
+        "desc": "Progress bar toward your TikTok follower goal"
       }
     },
     "alerta": {

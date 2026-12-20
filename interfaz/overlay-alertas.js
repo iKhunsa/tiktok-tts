@@ -3,15 +3,13 @@ import { leerParametros, aplicarParametrosVisuales, intParam } from './compartid
 import { iniciarAccesibilidadOverlay } from './compartido/accesibilidad.js';
 import { registrarErroresOverlay } from './compartido/registrar-errores.js';
 import { escaparHtml } from './compartido/escapar-html.js';
-import { crearColaAlertas, programarRetiro, PLATFORM_META } from './compartido/cola-alertas.js';
+import { colocarAlerta, crearColaAlertas, PLATFORM_META } from './compartido/cola-alertas.js';
 import { esVistaPrevia } from './compartido/vista-previa.js';
 import { iniciarFuenteAlerta } from './compartido/fuente-alerta.js';
 import { cargarImagenesRegalo, imagenRegalo as rutaImagenRegalo } from './compartido/imagen-regalo.js';
 import { iniciarOverlayFijo } from './compartido/estilo/aplicar-overlay-fijo.js';
 import { crearFotoConIcono } from './compartido/foto-con-icono.js';
 import { crearImagenGifAlerta } from './compartido/imagen-gif-alerta.js';
-import { reproducirSonidoAlerta } from './compartido/sonido-alerta.js';
-import { aplicarPosicionTexto } from './compartido/posicion-texto-alerta.js';
 import { cargarRecurso, etiquetaRegalo, recursoDeEvento } from './compartido/recurso-plataforma.js';
 import { elegirEntrada } from './compartido/epik/anfitrion.js';
 
@@ -48,10 +46,7 @@ function nativo() {
     }
     const gif = crearImagenGifAlerta(cfgFijo.gifAlerta, cfgFijo);
     if (gif) card.firstElementChild.replaceWith(gif);
-    aplicarPosicionTexto(card, cfgFijo);
-    document.body.appendChild(card);
-    if (!vistaPrevia) reproducirSonidoAlerta(cfgFijo);
-    programarRetiro(card, d.duration || alertDur, done, cfgFijo.animacionSalida);
+    colocarAlerta(card, { cfg: cfgFijo, vistaPrevia, duracion: d.duration || alertDur, alTerminar: done });
   }
 
   function showAlert(gift, done) {
@@ -75,10 +70,7 @@ function nativo() {
     info.innerHTML = `<div class="action-label">${t('overlayStr.giftReceived')}</div><div class="gift-name">${escaparHtml(nombreRegalo)}</div><div class="username">${t('overlayStr.giftFrom', { user: escaparHtml(gift.user) })}</div>${gift.usdValue && cfgFijo.mostrarMonto !== 'no' ? `<div class="usd-value">≈ $${escaparHtml(String(gift.usdValue))} USD</div>` : ''}`;
     card.appendChild(info);
     if ((gift.repeatCount || 1) > 1) { const badge = document.createElement('div'); badge.className = 'qty-badge'; badge.textContent = 'x' + gift.repeatCount; card.appendChild(badge); }
-    aplicarPosicionTexto(card, cfgFijo);
-    document.body.appendChild(card);
-    if (!vistaPrevia) reproducirSonidoAlerta(cfgFijo);
-    if (!vistaPrevia) programarRetiro(card, gift.duration || alertDur, done, cfgFijo.animacionSalida); // la vista previa deja la tarjeta fija
+    colocarAlerta(card, { cfg: cfgFijo, vistaPrevia, duracion: gift.duration || alertDur, alTerminar: done });
   }
 
   const cola = crearColaAlertas(showAlert);

@@ -14,3 +14,13 @@ export const camposMeta = () => [
   { clave: 'iconoMeta', param: 'ic', tipo: 'opcion', def: 'trofeo', opciones: Object.keys(ICONOS_META), opcionesTraducidas: Object.keys(ICONOS_META), iconos: ICONOS_META, ui: 'botones', etiqueta: 'iconoMeta', grupo: 'base' },
   { clave: 'mostrarUltimo', param: 'ult', tipo: 'bool', def: true, grupo: 'base' },
 ];
+
+// La meta de seguidores es la misma tarjeta sin dinero: la cifra son seguidores (solo TikTok informa el total).
+const PROPIOS_SEGUIDORES = {
+  meta: { def: 1000, etiqueta: 'metaSeguidores' },
+  iconoMeta: { def: 'corazon' },
+  mostrarUltimo: { etiqueta: 'mostrarUltimoSeguidor' },
+};
+export const camposMetaSeguidores = () => camposMeta()
+  .filter(({ clave }) => clave !== 'moneda')
+  .map((campo) => ({ ...campo, ...PROPIOS_SEGUIDORES[campo.clave] }));

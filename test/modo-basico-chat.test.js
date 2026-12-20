@@ -57,9 +57,9 @@ test('el modo se lee con basico por defecto y no falla sin almacenamiento', asyn
 });
 
 test('el editor unificado recupera la disposicion clasica y los acordeones son solo de la tarjeta', () => {
-  const editor = leer('interfaz/src/vistas/principal/overlays-catalogo/editor-canvas.js');
+  const editor = leer('interfaz/src/vistas/principal/overlays-catalogo/editor-inspector.js');
   assert.match(editor, /fijarDisposicion\(id, 'clasico'\)/);
-  assert.match(editor, /fijarDisposicion\(seleccionado, 'tarjeta'\)/);
+  assert.match(editor, /fijarDisposicion\(estado\.seleccionado, 'tarjeta'\)/);
   const montar = leer(`${CAMPOS}/montar.js`);
   assert.match(montar, /dataset\.disposicion !== 'clasico'/);
   const css = leer('interfaz/src/estilos/campos-overlay.css');

@@ -5,11 +5,10 @@ import { sincronizarCamposOverlay } from '../campos-overlay/sincronizar.js';
 import { fijarValorOverlay } from './posicion-escena.js';
 import { listarGifs } from '../gif-buscador/api.js';
 import { permitirArrastreGif } from '../gif-buscador/arrastrar-gif.js';
-import { formatoActual } from '../lienzo-overlay.js';
+import { formatoActual, limitar } from '../lienzo-overlay.js';
 import { idCapaGif, prepararCapaGif, srcAbsoluta } from './gif-capas.js';
 
 const ANCHO_BASE = 0.2; // fraccion del ancho de la fuente que ocupa una capa GIF a tamano 100 % (overlay-gif.html)
-const limitar = (valor) => Math.min(1, Math.max(-1, Math.round(valor * 1000) / 1000));
 
 function elemento(etiqueta, clase, texto) {
   const el = document.createElement(etiqueta);

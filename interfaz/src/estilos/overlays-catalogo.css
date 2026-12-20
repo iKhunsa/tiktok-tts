@@ -468,6 +468,10 @@ body.reduce-motion .ovl-vista, body.reduce-motion .ovl-vista::backdrop { animati
 .edi-mano .edi-seleccion { cursor: grab; }
 .edi-mano-arrastrando .edi-seleccion { cursor: grabbing; }
 .edi-seleccion { position: absolute; inset: 0; z-index: 1000; touch-action: none; }
+/* Guias de alineacion: aparecen y desaparecen sin animacion, siguen al puntero. */
+.edi-guia { position: absolute; z-index: 1002; pointer-events: none; background: #ff2d8d; }
+.edi-guia.x { top: 0; bottom: 0; width: 1px; margin-left: -.5px; }
+.edi-guia.y { left: 0; right: 0; height: 1px; margin-top: -.5px; }
 .edi-biblioteca { flex-shrink: 0; height: 278px; display: flex; flex-direction: column; margin: 0 16px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; }
 .edi-biblioteca-cabecera { padding: 10px 12px; border-bottom: 1px solid var(--border); }
 /* Plegar la biblioteca: queda una franja con solo el boton, el canvas gana el alto. */

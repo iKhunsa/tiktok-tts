@@ -62,7 +62,7 @@ export async function iniciar(overlay, nativo) {
   const cola = crearColaAlertas((d, alTerminar) => {
     const duracion = d.duration || duracionBase;
     epik.enviar('alerta', alertaPublica(d, duracion, epik.cfg.gifAlerta));
-    if (epik.vistaPrevia) return;
+    if (epik.vistaPrevia) return alTerminar(); // queda fija hasta la proxima prueba, que la reemplaza
     reproducirSonidoAlerta(epik.cfg); // el sonido elegido en el editor suena tambien con una skin .epik
     setTimeout(() => {
       epik.enviar('alerta', null);

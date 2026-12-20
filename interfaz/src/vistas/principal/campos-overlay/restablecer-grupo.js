@@ -17,6 +17,7 @@ function restablecer(boton) {
   const { cfgOverlay: overlay, cfgResetGrupo: grupo } = boton.dataset;
   cancelarConfirmacion(boton);
   const defaults = JSON.parse(JSON.stringify(valoresPorDefecto(camposDeGrupo(overlay, grupo))));
+  delete defaults.capaZ; // el orden de capas solo se cambia desde el editor: restablecer no lo toca
   for (const [clave, valor] of Object.entries(defaults)) fijarValorOverlay(overlay, clave, valor);
   updateOverlayUrl(overlay);
   saveSettings();

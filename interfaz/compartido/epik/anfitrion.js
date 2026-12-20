@@ -6,6 +6,7 @@ import { leerParametros } from '../parametros.js';
 import { esVistaPrevia } from '../vista-previa.js';
 import { iniciarAccesibilidadOverlay } from '../accesibilidad.js';
 import { registrarErroresOverlay } from '../registrar-errores.js';
+import { colocarDiseno } from './colocar-diseno.js';
 import { reportarFallo } from '../reportar-fallo.js';
 import { esquemaEpik, esSkinEpik, idDeSkin } from './skin-epik.js';
 
@@ -57,7 +58,8 @@ export async function montarEpik({ id, tipo, overlay = tipo, cfgBase, textos, pa
   }
 
   const propios = leerConfig(esquemaEpik(manifest.campos), params);
-  const config = { tipo, overlay, idioma: idiomaOverlay(), medida: manifest.medida, ...cfgBase, ...propios };
+  // El desplazamiento lo aplica la app sobre el iframe (colocarDiseno): al diseno le llega en 0 para no moverse dos veces.
+  const config = { tipo, overlay, idioma: idiomaOverlay(), medida: manifest.medida, ...cfgBase, ...propios, desplazaX: 0, desplazaY: 0 };
 
   const marco = document.createElement('iframe');
   // color-scheme igual al del documento del diseno: si difieren, el navegador pinta el iframe opaco (blanco).
@@ -67,6 +69,10 @@ export async function montarEpik({ id, tipo, overlay = tipo, cfgBase, textos, pa
   marco.setAttribute('allow', 'autoplay');
   marco.src = `${base}${manifest.entrada || 'index.html'}`;
   document.body.replaceChildren(marco);
+  colocarDiseno(marco, cfgBase, (escala) => {
+    config.escala = escala;
+    if (listo) mandar({ epik: 1, tipo: 'config', datos: { config, textos } });
+  });
 
   // Hasta el primer `listo` se guarda todo en orden (mensajes de chat que llegan juntos); si el diseno se
   // recarga despues, se le reenvia lo ultimo de cada tipo.

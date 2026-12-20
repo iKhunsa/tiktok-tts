@@ -1,9 +1,11 @@
 import { appSettings, saveSettings } from '../../../nucleo/estado/ajustes-app.js';
 import { ESQUEMAS, DEFAULTS_OVERLAYS } from '../../../../compartido/estilo/esquemas.js';
 import { esCapaGif } from '../../../../compartido/estilo/campos-gif.js';
-import { prepararCapaGif } from './gif-capas.js';
-import { apiGifs } from '../gif-buscador/api.js';
+import { apiGifs, apiSonidos } from '../gif-buscador/api.js';
 import { t } from '../../../nucleo/i18n/i18n.js';
+import { esSkinEpik, idDeSkin } from '../../../../compartido/epik/skin-epik.js';
+import { urlsDeEscena } from '../configurador-overlays.js';
+import { prepararCapaGif, srcAbsoluta } from './gif-capas.js';
 import { showToast } from '../../../componentes/toast.js';
 
 // Exportar/importar escenas del editor de canvas, para hacer respaldo, llevarlas a otra cuenta o pasarselas a
@@ -12,6 +14,7 @@ import { showToast } from '../../../componentes/toast.js';
 // base64 -de otro modo la imagen solo existiria en la computadora de quien exporto.
 const FORMATO_APP = 'tiklivetts-escena';
 const VERSION = 1;
+const CAMPOS_CON_ARCHIVO = ['gifAlerta', 'sonidoAlerta']; // recursos de la biblioteca que usa una alerta
 
 const slug = (texto) => (texto || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'escena';
 
@@ -25,16 +28,15 @@ async function archivoComoBase64(blob) {
   return window.btoa(binario);
 }
 
-/** Si la capa es gif/imagen: si es un archivo de esta cuenta se embeben sus bytes; si es un enlace externo alcanza con la URL. */
-async function medioDeCapa(id, ajustes) {
-  if (!esCapaGif(id) || !ajustes.src) return undefined;
-  const esLocal = new URL(ajustes.src, location.origin).origin === location.origin;
+/** Un archivo de esta cuenta viaja con sus bytes; de un enlace externo alcanza con la URL. */
+async function medioDe(src) {
+  const esLocal = new URL(src, location.origin).origin === location.origin;
   if (!esLocal) return { tipo: 'enlace' };
   try {
-    const respuesta = await fetch(ajustes.src);
+    const respuesta = await fetch(src);
     if (!respuesta.ok) throw new Error('no_encontrado');
     const blob = await respuesta.blob();
-    const nombreArchivo = new URL(ajustes.src, location.origin).pathname.split('/').pop() || 'archivo';
+    const nombreArchivo = new URL(src, location.origin).pathname.split('/').pop() || 'archivo';
     return { tipo: 'local', mime: blob.type || 'application/octet-stream', nombreArchivo, datosBase64: await archivoComoBase64(blob) };
   } catch (_) {
     return { tipo: 'local', advertencia: 'archivo_no_encontrado' };
@@ -43,8 +45,9 @@ async function medioDeCapa(id, ajustes) {
 
 async function capaDeExport(escenaObj, id) {
   const ajustes = ajustesDeCapa(escenaObj, id);
-  const medio = await medioDeCapa(id, ajustes);
-  return { id, nombreCapa: escenaObj.nombres?.[id], bloqueada: !!escenaObj.bloqueadas?.includes(id), ajustes, ...(medio ? { medio } : {}) };
+  const medio = esCapaGif(id) && ajustes.src ? await medioDe(ajustes.src) : undefined;
+  const archivos = Object.fromEntries(await Promise.all(CAMPOS_CON_ARCHIVO.filter((campo) => ajustes[campo]).map(async (campo) => [campo, await medioDe(ajustes[campo])])));
+  return { id, nombreCapa: escenaObj.nombres?.[id], bloqueada: !!escenaObj.bloqueadas?.includes(id), ajustes, archivos, ...(medio ? { medio } : {}) };
 }
 
 async function escenaDeExport(escenaObj) {
@@ -73,10 +76,10 @@ export async function exportarEscenas(indices) {
 }
 
 /** Decodifica el base64 embebido y lo sube con el mismo endpoint que ya usan Media/Mis GIFs: la cuenta que importa se queda con un recurso propio, nunca con el id/archivo original. */
-async function subirArchivoLocal(medio, esMedia) {
+async function subirArchivoLocal(medio, biblioteca) {
   const bytes = Uint8Array.from(window.atob(medio.datosBase64), (c) => c.charCodeAt(0));
   const archivo = new window.File([bytes], medio.nombreArchivo || 'archivo', { type: medio.mime });
-  if (esMedia) {
+  if (biblioteca === 'imagenes') {
     const formulario = new FormData();
     formulario.append('imagenes', archivo);
     const respuesta = await fetch('/api/imagenes', { method: 'POST', body: formulario });
@@ -84,7 +87,7 @@ async function subirArchivoLocal(medio, esMedia) {
     if (!respuesta.ok || !resultado.items?.length) throw new Error(resultado.codigo || 'sin_archivo');
     return resultado.items[0];
   }
-  const { items } = await apiGifs.subir([archivo]);
+  const { items } = await (biblioteca === 'sonidos' ? apiSonidos : apiGifs).subir([archivo]);
   if (!items?.length) throw new Error('sin_archivo');
   return items[0];
 }
@@ -104,13 +107,35 @@ async function remaparCapaGif(capa) {
   if (!esMedia && capa.medio?.tipo === 'enlace') item = await importarEnlaceGif(capa.ajustes.src, capa.nombreCapa || 'GIF');
   else {
     if (capa.medio?.tipo !== 'local' || !capa.medio.datosBase64) throw new Error('sin_archivo');
-    item = await subirArchivoLocal(capa.medio, esMedia);
+    item = await subirArchivoLocal(capa.medio, esMedia ? 'imagenes' : 'gifs');
   }
   const idNuevo = esMedia ? `gif:m${item.id}` : `gif:${item.id}`;
   const srcNuevo = new URL(item.src, location.origin).href;
   prepararCapaGif(idNuevo, srcNuevo);
   Object.assign(appSettings.capasGif[idNuevo], capa.ajustes, { src: srcNuevo });
   return idNuevo;
+}
+
+/**
+ * GIF y sonido de una alerta, y su diseno .epik: deja los ajustes apuntando a recursos de ESTA cuenta.
+ * Devuelve cuantos faltan (los .epik no viajan en el archivo: son paquetes instalados aparte).
+ */
+async function traerRecursos(ajustes, archivos = {}) {
+  let faltan = 0;
+  for (const campo of CAMPOS_CON_ARCHIVO) {
+    const medio = archivos[campo];
+    if (!ajustes[campo] || !medio || medio.tipo === 'enlace') continue;
+    try {
+      if (!medio.datosBase64) throw new Error('sin_archivo');
+      const biblioteca = new URL(ajustes[campo], location.origin).pathname.split('/')[1]; // gifs, sonidos o imagenes
+      ajustes[campo] = srcAbsoluta(await subirArchivoLocal(medio, biblioteca));
+    } catch (_) {
+      ajustes[campo] = '';
+      faltan += 1;
+    }
+  }
+  if (esSkinEpik(ajustes.skin) && !(await fetch(`/epik/${idDeSkin(ajustes.skin)}/manifest.json`)).ok) faltan += 1;
+  return faltan;
 }
 
 // Si ya existe una escena con el mismo nombre, se distingue (mismo criterio que "Duplicar", que usa " (2)").
@@ -125,6 +150,7 @@ async function importarEscenaDatos(escenaDatos) {
   const bloqueadas = [];
   const ajustes = {};
   let omitidas = 0;
+  let faltan = 0;
   for (const capa of escenaDatos.capas ?? []) {
     try {
       let id = capa.id;
@@ -133,6 +159,7 @@ async function importarEscenaDatos(escenaDatos) {
         ajustes[id] = appSettings.capasGif[id];
       } else if (ESQUEMAS[id]) {
         ajustes[id] = { ...globalThis.structuredClone(DEFAULTS_OVERLAYS[id]), ...capa.ajustes };
+        faltan += await traerRecursos(ajustes[id], capa.archivos);
       } else {
         omitidas += 1;
         continue;
@@ -147,8 +174,9 @@ async function importarEscenaDatos(escenaDatos) {
   appSettings.escenas.push({
     id: window.crypto.randomUUID().slice(0, 8), nombre: nombreEscenaLibre(escenaDatos.nombre) || '',
     ids, nombres, bloqueadas, formato: escenaDatos.formato, ajustes,
+    urls: urlsDeEscena(ids, (id) => ajustes[id]), // el enlace de OBS sirve sin abrir antes la escena
   });
-  return { capas: ids.length, omitidas };
+  return { capas: ids.length, omitidas, faltan };
 }
 
 /** Importa un archivo exportado con exportarEscenas. Siempre aditivo: agrega escena(s) nuevas, nunca toca las que ya existen ni los ajustes globales. */
@@ -162,13 +190,16 @@ export async function importarArchivo(file) {
   try {
     let capas = 0;
     let omitidas = 0;
+    let faltan = 0;
     for (const escenaDatos of datos.escenas) {
       const resultado = await importarEscenaDatos(escenaDatos);
       capas += resultado.capas;
       omitidas += resultado.omitidas;
+      faltan += resultado.faltan;
     }
     saveSettings();
-    showToast(t('overlayCat.editor.importarHecho', { escenas: datos.escenas.length, capas, omitidas }));
+    if (faltan) showToast(t('overlayCat.editor.importarSinRecursos', { n: faltan }), 'error');
+    else showToast(t('overlayCat.editor.importarHecho', { escenas: datos.escenas.length, capas, omitidas }));
     return true;
   } catch (_) {
     showToast(t('overlayCat.editor.importarError'), 'error');

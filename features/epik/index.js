@@ -7,6 +7,7 @@ const express = require('express');
 const mcpRegistry = require('../../core/contracts/mcp-registry');
 const store = require('./store');
 const { politicaEpik } = require('./content-policy');
+const { conMedidor } = require('./medidor');
 
 const MAX_SUBIDA = '30mb';
 
@@ -96,8 +97,10 @@ module.exports = {
         'X-Content-Type-Options': 'nosniff',
         'Cache-Control': 'no-cache',
       });
+      const extension = path.extname(req.params[0] || 'index.html');
+      if (extension === '.html') return res.type(extension).send(conMedidor((instalado ? fs.readFileSync(ruta) : deTienda).toString('utf8')));
       if (instalado) return res.sendFile(ruta);
-      res.type(path.extname(req.params[0] || 'index.html')).send(deTienda);
+      res.type(extension).send(deTienda);
     });
 
     mcpRegistry.registerTool({

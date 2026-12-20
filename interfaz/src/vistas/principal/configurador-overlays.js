@@ -12,6 +12,14 @@ import { esCapaGif, urlCapaGif } from '../../../compartido/estilo/campos-gif.js'
 import { queryEpik } from './epik/estado.js';
 import { ajustesOverlay, editandoEscena } from './overlays-catalogo/posicion-escena.js';
 
+// Varios overlays comparten pagina y se distinguen por un parametro fijo.
+function paginaDe(type) {
+  if (EVENTOS_ALERTA[type]) return `overlay-evento.html?evento=${type}`;
+  if (CHATS_POR_PLATAFORMA[type]) return `overlay-chat.html?platforms=${CHATS_POR_PLATAFORMA[type]}`;
+  if (type === 'meta-seguidores') return 'overlay-meta-donaciones.html?tipo=seguidores';
+  return `overlay-${type}.html`;
+}
+
 export function buildOverlayUrl(type, ajustes = appSettings.overlays[type]) {
   if (esCapaGif(type)) return urlCapaGif(location.origin, ajustes);
   // Lo guardado puede traer una skin premium (editor de canvas, plan vencido...): sin Pro no sale hacia OBS ni la
@@ -20,12 +28,14 @@ export function buildOverlayUrl(type, ajustes = appSettings.overlays[type]) {
   const aplicados = ajustesSegunPlan(ESQUEMAS[type], ajustes, tieneAccesoPro(), almacenSesion.getState().entitlements, almacenSesion.getState().licenciasSkins);
   // Con una skin .epik se suman sus ajustes propios (x.<clave>).
   const query = [construirQuery(ESQUEMAS[type], aplicados), queryEpik(type, aplicados)].filter(Boolean).join('&');
-  // Las alertas de evento comparten pagina: ?evento= elige cual es.
-  if (EVENTOS_ALERTA[type]) return `${location.origin}/overlay-evento.html?evento=${type}${query ? `&${query}` : ''}`;
-  if (CHATS_POR_PLATAFORMA[type]) return `${location.origin}/overlay-chat.html?platforms=${CHATS_POR_PLATAFORMA[type]}${query ? `&${query}` : ''}`;
-  const base = `${location.origin}/overlay-${type}.html`;
-  return query ? `${base}?${query}` : base;
+  const pagina = paginaDe(type);
+  return `${location.origin}/${pagina}${query ? `${pagina.includes('?') ? '&' : '?'}${query}` : ''}`;
 }
+
+/** Direcciones relativas de una escena, de abajo hacia arriba (a igual profundidad, por orden de llegada). */
+export const urlsDeEscena = (ids, ajustesDe) => ids
+  .toSorted((a, b) => (ajustesDe(a)?.capaZ ?? 0) - (ajustesDe(b)?.capaZ ?? 0))
+  .map((id) => { const { pathname, search } = new URL(buildOverlayUrl(id, ajustesDe(id))); return pathname + search; });
 
 const RETARDO_VISTA_PREVIA_MS = 250;
 const temporizadoresVistaPrevia = new Map();
@@ -167,6 +177,7 @@ const TESTS_OVERLAY = {
   viewers: testViewers,
   'contador-likes': testTopLikers,
   'meta-donaciones': testMeta,
+  'meta-seguidores': () => testSocialAlert('follow'),
   musica: () => testEvento({ type: 'music-test' }),
 };
 

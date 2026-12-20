@@ -91,7 +91,7 @@ let tarjeta = null;
 let reproduciendo = false;
 let temporizadorRepeticion = null;
 
-function cerrarTarjeta() {
+export function cerrarTarjeta() {
   clearTimeout(temporizadorRepeticion);
   tarjeta?.remove();
   tarjeta = null;

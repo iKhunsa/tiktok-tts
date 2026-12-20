@@ -44,7 +44,8 @@ export function pintarLienzos() {
   });
 }
 
-const limitar = (valor) => Math.round(Math.min(1, Math.max(-1, valor)) * 1000) / 1000;
+// 5 decimales: con 3, un pixel del lienzo (0,0005) se perdia al redondear.
+export const limitar = (valor) => Math.round(Math.min(1, Math.max(-1, valor)) * 100000) / 100000;
 
 // Mientras se arrastra solo se mueve el iframe por CSS: guardar en cada paso recargaria la vista previa.
 // Devuelve los tres pasos del gesto para que lo maneje cualquier superficie (la capa propia o el editor de canvas).

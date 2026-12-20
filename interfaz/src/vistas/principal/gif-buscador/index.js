@@ -58,7 +58,11 @@ export function iniciarGifBuscador(contenedor) {
   aplicarTraducciones(contenedor);
   // Cada GIF anadido desde el navegador aparece en la biblioteca sin tener que abrirla.
   window.electronAPI?.gifBrowser?.onImportado(({ modo }) => { if (modo !== 'sonido') biblioteca.recargar(); });
-  biblioteca.recargar();
+}
+
+/** El editor se abre (ya con sesion): antes del login el servidor responde 401 y saltaba un aviso al arrancar. */
+export function alAbrirEditorGif() {
+  partes?.biblioteca.recargar();
 }
 
 /** La seccion pasa a verse: reabre el navegador (o la guia) donde estaba. */

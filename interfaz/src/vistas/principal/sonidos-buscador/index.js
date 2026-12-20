@@ -76,7 +76,11 @@ export function iniciarSonidosBuscador(contenedor) {
   window.electronAPI?.gifBrowser?.onImportado(({ modo }) => { if (modo === 'sonido') biblioteca.recargar(); });
   // El volumen que el usuario deja en la ventana del navegador se recuerda para la proxima vez.
   window.electronAPI?.gifBrowser?.onVolumen(({ volumen }) => { appSettings.sonidosVolumen = volumen; saveSettings(); });
-  biblioteca.recargar();
+}
+
+/** El editor se abre (ya con sesion): ver alAbrirEditorGif. */
+export function alAbrirEditorSonidos() {
+  partes?.biblioteca.recargar();
 }
 
 /** La seccion pasa a verse: reabre el navegador (o la guia) donde estaba. */

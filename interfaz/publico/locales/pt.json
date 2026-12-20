@@ -754,7 +754,9 @@
       "monedaMeta": "Símbolo da moeda",
       "formatoMeta": "Valor principal",
       "iconoMeta": "Ícone",
-      "mostrarUltimo": "Mostrar quem doou por último"
+      "mostrarUltimo": "Mostrar quem doou por último",
+      "metaSeguidores": "Meta de seguidores (número)",
+      "mostrarUltimoSeguidor": "Mostrar o último seguidor"
     },
     "opcion": {
       "300": "Fina",
@@ -2333,6 +2335,7 @@
       "exportarTodasHecho": "Cenas exportadas",
       "exportarError": "Não foi possível exportar a cena",
       "importarEscena": "Importar cena",
+      "importarSinRecursos": "Cena importada, mas faltam {n} recursos nesta conta (GIF, som ou design .epik)",
       "importarHecho": "{escenas} cena(s) importada(s), {capas} camada(s) ({omitidas} ignorada(s))",
       "importarError": "Não foi possível importar o arquivo",
       "importarFormatoInvalido": "Este arquivo não é uma cena válida do TikLiveTTS",
@@ -2370,7 +2373,8 @@
         "texto": "Texto",
         "formas": "Formas",
         "mas": "Mais"
-      }
+      },
+      "capaNoCargada": "Não foi possível carregar: {nombre}"
     },
     "verDestacado": "Ver destaque",
     "cat": {
@@ -2409,6 +2413,10 @@
       "teclado": {
         "titulo": "Teclado e mouse",
         "desc": "As teclas e botões que você pressiona, em tempo real"
+      },
+      "metas": {
+        "titulo": "Metas",
+        "desc": "Barras de progresso de doações e seguidores"
       }
     },
     "ov": {
@@ -2475,6 +2483,10 @@
       "meta-donaciones": {
         "titulo": "Meta de doações",
         "desc": "Barra de progresso até a sua meta de doações, somando todas as plataformas"
+      },
+      "meta-seguidores": {
+        "titulo": "Meta de seguidores",
+        "desc": "Barra de progresso até sua meta de seguidores do TikTok"
       }
     },
     "alerta": {

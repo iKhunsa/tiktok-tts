@@ -131,11 +131,20 @@ test('la vista previa del chat atenúa las plataformas excluidas y el chat de un
   assert.match(readFileSync(resolve(raiz, 'interfaz/overlay-chat.css'), 'utf8'), /\.msg-excluido \{ filter: /);
 });
 
-test('las alertas de la vista previa quedan fijas; en vivo se retiran como siempre', () => {
-  for (const archivo of ['overlay-alertas.js', 'overlay-alertas-social.js']) {
-    const fuente = readFileSync(resolve(raiz, `interfaz/${archivo}`), 'utf8');
-    assert.match(fuente, /if \(!vistaPrevia\) programarRetiro\(card,/, `${archivo}: la vista previa debe saltarse el retiro`);
-    assert.doesNotMatch(fuente, /repetirMuestra|setInterval/, `${archivo}: la vista previa no debe repetir alertas en bucle`);
+test('las alertas de la vista previa quedan fijas, no bloquean la cola y la siguiente las reemplaza', async () => {
+  const { colocarAlerta, crearColaAlertas } = await importar('interfaz/compartido/cola-alertas.js');
+  const enPantalla = [];
+  globalThis.document = {
+    querySelector: () => enPantalla[0] && { remove: () => enPantalla.shift() },
+    body: { append: (tarjeta) => enPantalla.push(tarjeta) },
+  };
+  try {
+    const cola = crearColaAlertas((nombre, alTerminar) => colocarAlerta({ nombre, classList: { toggle() {} } }, { cfg: {}, vistaPrevia: true, alTerminar }));
+    cola.encolar('muestra');
+    cola.encolar('prueba');
+    assert.deepEqual(enPantalla.map((tarjeta) => tarjeta.nombre), ['prueba']);
+  } finally {
+    delete globalThis.document;
   }
 });
 

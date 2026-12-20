@@ -34,6 +34,8 @@ export async function iniciarReproduccionOverlay(arrancar) {
   let iniciado = false;
   async function revisar() {
     const acceso = await leerAccesoOverlays();
+    // App cerrada u ocupada: se conserva lo que hay. Recargar ahora dejaria la Browser Source en una pagina de error.
+    if (iniciado && acceso.disponible === false) return;
     const resuelto = resolverReproduccion(original, acceso);
     const firma = JSON.stringify([resuelto, acceso.cuenta]);
     if (anterior && firma !== anterior && iniciado) {

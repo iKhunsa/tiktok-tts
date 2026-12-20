@@ -3,14 +3,12 @@ import { leerParametros, aplicarParametrosVisuales, intParam } from './compartid
 import { iniciarAccesibilidadOverlay } from './compartido/accesibilidad.js';
 import { registrarErroresOverlay } from './compartido/registrar-errores.js';
 import { escaparHtml } from './compartido/escapar-html.js';
-import { crearColaAlertas, programarRetiro } from './compartido/cola-alertas.js';
+import { colocarAlerta, crearColaAlertas, PLATFORM_META } from './compartido/cola-alertas.js';
 import { esVistaPrevia } from './compartido/vista-previa.js';
 import { iniciarFuenteAlerta } from './compartido/fuente-alerta.js';
 import { iniciarOverlayFijo } from './compartido/estilo/aplicar-overlay-fijo.js';
 import { crearFotoConIcono } from './compartido/foto-con-icono.js';
 import { crearImagenGifAlerta } from './compartido/imagen-gif-alerta.js';
-import { reproducirSonidoAlerta } from './compartido/sonido-alerta.js';
-import { aplicarPosicionTexto } from './compartido/posicion-texto-alerta.js';
 import { logoPlataforma } from './compartido/recurso-plataforma.js';
 import { elegirEntrada } from './compartido/epik/anfitrion.js';
 
@@ -22,16 +20,6 @@ function nativo() {
   const vistaPrevia = esVistaPrevia(params);
   aplicarParametrosVisuales(params);
   const alertDur = intParam(params, 'dur', 4000);
-
-  // PLATFORM_META aca es distinto al de overlay-alertas.js (agrega tiktok con
-  // otro color de marca): esta tarjeta la puede disparar follow/share desde
-  // cualquier plataforma, no solo eventos con "meta" propio como sub/cheer.
-  const PLATFORM_META = {
-    tiktok: { label: 'TIKTOK', color: '#ff0050' },
-    twitch: { label: 'TWITCH', color: '#9146FF' },
-    youtube: { label: 'YOUTUBE', color: '#FF0000' },
-    kick: { label: 'KICK', color: '#53FC18' },
-  };
 
   function makeDefaultIcon(isFollow, platform) {
     const d = document.createElement('div');
@@ -70,10 +58,7 @@ function nativo() {
     badge.textContent = isFollow ? '💜 Follow' : '🔗 Share';
     card.appendChild(badge);
 
-    aplicarPosicionTexto(card, cfgFijo);
-    document.body.appendChild(card);
-    if (!vistaPrevia) reproducirSonidoAlerta(cfgFijo);
-    if (!vistaPrevia) programarRetiro(card, event.duration || alertDur, alTerminar, cfgFijo.animacionSalida); // la vista previa deja la tarjeta fija
+    colocarAlerta(card, { cfg: cfgFijo, vistaPrevia, duracion: event.duration || alertDur, alTerminar });
   }
 
   const cola = crearColaAlertas(showAlert);

@@ -754,7 +754,9 @@
       "monedaMeta": "통화 기호",
       "formatoMeta": "주요 숫자",
       "iconoMeta": "아이콘",
-      "mostrarUltimo": "마지막 후원자 표시"
+      "mostrarUltimo": "마지막 후원자 표시",
+      "metaSeguidores": "목표 팔로워 수",
+      "mostrarUltimoSeguidor": "최근 팔로워 표시"
     },
     "opcion": {
       "300": "가늘게",
@@ -2333,6 +2335,7 @@
       "exportarTodasHecho": "장면을 내보냈습니다",
       "exportarError": "장면을 내보낼 수 없습니다",
       "importarEscena": "장면 가져오기",
+      "importarSinRecursos": "장면을 가져왔지만 이 계정에 리소스 {n}개가 없습니다(GIF, 사운드 또는 .epik 디자인)",
       "importarHecho": "{escenas}개 장면, {capas}개 레이어 가져옴 ({omitidas}개 건너뜀)",
       "importarError": "파일을 가져올 수 없습니다",
       "importarFormatoInvalido": "유효한 TikLiveTTS 장면 파일이 아닙니다",
@@ -2370,7 +2373,8 @@
         "texto": "텍스트",
         "formas": "도형",
         "mas": "더보기"
-      }
+      },
+      "capaNoCargada": "불러오지 못했습니다: {nombre}"
     },
     "verDestacado": "추천 보기",
     "cat": {
@@ -2409,6 +2413,10 @@
       "teclado": {
         "titulo": "키보드와 마우스",
         "desc": "실시간으로 누르는 키와 버튼"
+      },
+      "metas": {
+        "titulo": "목표",
+        "desc": "후원 및 팔로워 진행 막대"
       }
     },
     "ov": {
@@ -2475,6 +2483,10 @@
       "meta-donaciones": {
         "titulo": "후원 목표",
         "desc": "모든 플랫폼의 후원을 합산한 목표 진행 막대"
+      },
+      "meta-seguidores": {
+        "titulo": "팔로워 목표",
+        "desc": "TikTok 팔로워 목표까지의 진행 막대"
       }
     },
     "alerta": {

@@ -47,8 +47,8 @@ export function iniciarTiradores(resalte, { idSeleccionado, iframeDe, alMover, a
       gesto = null;
       fijarValorOverlay(id, 'escala', Math.round(escala * factor * 100) / 100);
       saveSettings();
-      alConfirmar(id);
       updateOverlayUrl(id);
+      alConfirmar(id);
       sincronizarCamposOverlay(id);
     };
     tirador.addEventListener('pointerup', soltar);

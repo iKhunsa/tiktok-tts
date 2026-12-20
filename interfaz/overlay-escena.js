@@ -1,6 +1,7 @@
 import { leerAccesoOverlays } from './compartido/acceso-reproduccion.js';
 import { transicionar, TIPOS_TRANSICION } from './compartido/transiciones-escena.js';
 import { registrarErroresOverlay } from './compartido/registrar-errores.js';
+import { clavesDeCapas } from './compartido/claves-de-capas.js';
 // Una escena del editor de canvas en una sola Browser Source. ?e=<id> es estatico: las capas (direcciones relativas de
 // overlays, de abajo hacia arriba) se leen del respaldo de ajustes y se revisan cada segundo, asi mover una capa en el
 // editor se ve en OBS sin recargar. ?e=dinamica sigue la escena activa (appSettings.escenaActivaId), que cambia con
@@ -22,16 +23,26 @@ const alCargar = (marco) => new Promise((resolver) => { marco.addEventListener('
 function crearCapa() {
   const elemento = raiz.appendChild(document.createElement('div'));
   elemento.className = 'capa';
-  const marcos = [];
+  const marcos = new Map(); // clave de la capa -> iframe
   /** Pone los marcos de `destinos`; devuelve una promesa que se cumple cuando cargaron los que cambiaron. */
   function aplicar(destinos) {
     destinos = destinos.filter((d) => /^\/overlay-(?!escena)[\w-]+\.html(\?|$)/.test(d));
     const cargas = [];
-    destinos.forEach((d, i) => { // solo se recarga el marco cuya direccion cambio
-      if (!marcos[i]) elemento.append(marcos[i] = document.createElement('iframe'));
-      if (marcos[i].getAttribute('src') !== d) { cargas.push(alCargar(marcos[i])); marcos[i].src = d; }
+    const sobran = new Set(marcos.keys());
+    // Un marco no se mueve ni se recarga mientras su capa no cambie (moverlo en el DOM tambien lo recarga): apila el z-index.
+    clavesDeCapas(destinos).forEach((clave, i) => {
+      let marco = marcos.get(clave);
+      if (!marco) {
+        marco = document.createElement('iframe');
+        marcos.set(clave, marco);
+        cargas.push(alCargar(marco));
+        marco.src = destinos[i];
+        elemento.append(marco);
+      }
+      marco.style.zIndex = i;
+      sobran.delete(clave);
     });
-    while (marcos.length > destinos.length) marcos.pop().remove();
+    sobran.forEach((clave) => { marcos.get(clave).remove(); marcos.delete(clave); });
     return Promise.all(cargas);
   }
   return { elemento, aplicar };
@@ -54,11 +65,16 @@ async function cambiarConTransicion(urls, transicion) {
   }
 }
 
+const FALLOS_PARA_VACIAR = 3; // un fallo suelto no borra la escena: las capas volverian a cargar desde cero
+let fallos = 0;
+
 async function leer() {
   if (enTransicion) return;
   try {
     const respuesta = await fetch(`/api/overlays/escena?e=${encodeURIComponent(id)}&v=2`, { cache: 'no-store' });
-    const datos = respuesta.ok ? await respuesta.json() : {};
+    if (!respuesta.ok && respuesta.status !== 403) throw new Error(`escena ${respuesta.status}`); // 403: sin plan, se vacia ya
+    const datos = await respuesta.json();
+    fallos = 0;
     if (datos.build) {
       buildInicial ??= datos.build;
       if (datos.build !== buildInicial) { location.reload(); return; }
@@ -68,12 +84,15 @@ async function leer() {
     if (!cambioDeEscena || !TIPOS_TRANSICION.includes(datos.transicion?.tipo)) { actual.aplicar(datos.urls || []); return; }
     enTransicion = true;
     await cambiarConTransicion(datos.urls || [], datos.transicion);
-  } catch (_) { actual.aplicar([]); } finally { enTransicion = false; }
+  } catch (_) {
+    if (++fallos >= FALLOS_PARA_VACIAR) actual.aplicar([]);
+  } finally { enTransicion = false; }
 }
 
 async function actualizar() {
   if (id) return leer();
   const acceso = await leerAccesoOverlays();
+  if (acceso.disponible === false) return;
   actual.aplicar(acceso.pro ? params.getAll('l') : []);
 }
 actualizar();

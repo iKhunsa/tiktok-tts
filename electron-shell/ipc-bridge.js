@@ -7,6 +7,7 @@ const { autenticarConGoogle } = require('./google-auth');
 const { autenticarConTwitch } = require('./twitch-auth');
 const { autenticarConKick } = require('./kick-auth');
 const { conLogOAuth } = require('./log-oauth');
+const { crearAtajosDobles } = require('./atajo-doble');
 const { verificarFollowTiktok } = require('./verificar-follow-tiktok');
 const { guardarWallpaper } = require('./guardar-wallpaper');
 
@@ -263,22 +264,23 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
   // ── Atajos por escena — cambian la "escena activa" para la URL dinámica de OBS ──
   const sceneShortcuts = new Map(); // escenaId -> normalizedShortcut
 
-  const quitarAtajoDeEscena = (escenaId, atajo) => {
-    if (isUiohookActive()) unregisterUiohookShortcut(`escena:${escenaId}`);
-    else { try { globalShortcut.unregister(atajo); } catch (_) { /* best-effort */ } }
+  const atajosDeEscena = crearAtajosDobles({ globalShortcut });
+  const idDeEscena = (escenaId) => `escena:${escenaId}`;
+  const quitarAtajoDeEscena = (escenaId) => {
+    atajosDeEscena.quitar(idDeEscena(escenaId));
     sceneShortcuts.delete(escenaId);
   };
 
   // Registra `atajo` para la escena; devuelve null si quedo registrado o el motivo si no.
   const ponerAtajoDeEscena = (escenaId, atajo) => {
+    let entregado = false;
     const alActivar = () => {
       const win = getMainWindow();
-      const entregado = !!win && !win.isDestroyed();
+      entregado = !!win && !win.isDestroyed();
       if (entregado) win.webContents.send('scene-shortcut', escenaId);
-      logger?.log(entregado ? 'info' : 'warn', 'electron-shell', 'electron-shell/ipc-bridge.js#scene-shortcut', 'electron_shell.atajo_escena.activado', entregado ? 'Atajo de escena activado' : 'Atajo de escena activado sin ventana principal', { escenaId, shortcut: atajo, entregado });
     };
-    if (isUiohookActive()) return registerUiohookShortcut(`escena:${escenaId}`, atajo, alActivar) ? null : 'Atajo no soportado por uiohook';
-    try { return globalShortcut.register(atajo, alActivar) ? null : 'Windows no permitió registrar este atajo'; } catch (error) { return error.message; }
+    const alRegistrarVias = (vias) => logger?.log(entregado ? 'info' : 'warn', 'electron-shell', 'electron-shell/ipc-bridge.js#scene-shortcut', 'electron_shell.atajo_escena.activado', entregado ? 'Atajo de escena activado' : 'Atajo de escena activado sin ventana principal', { escenaId, shortcut: atajo, entregado, vias });
+    return atajosDeEscena.poner(idDeEscena(escenaId), atajo, alActivar, alRegistrarVias);
   };
 
   ipcMain.handle('register-scene-shortcut', (_event, { escenaId, shortcut }) => {
@@ -290,7 +292,7 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
 
     const anterior = sceneShortcuts.get(escenaId);
     if (!shortcut) {
-      if (anterior) quitarAtajoDeEscena(escenaId, anterior);
+      if (anterior) quitarAtajoDeEscena(escenaId);
       return { ok: true, shortcut: null };
     }
 
@@ -310,14 +312,8 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
     }
     if (normalizeShortcut('CommandOrControl+Shift+M') === normalized) return fallo('conflict');
 
-    // El nuevo se registra primero; con uiohook reemplaza al anterior (mismo id), con globalShortcut el anterior se suelta despues.
-    if (anterior !== normalized || isUiohookActive()) {
-      const error = ponerAtajoDeEscena(escenaId, normalized);
-      if (error) return fallo(error);
-      if (anterior && anterior !== normalized && !isUiohookActive()) {
-        try { globalShortcut.unregister(anterior); } catch (_) { /* best-effort */ }
-      }
-    }
+    const error = ponerAtajoDeEscena(escenaId, normalized);
+    if (error) return fallo(error);
 
     sceneShortcuts.set(escenaId, normalized);
     logger?.log('info', 'electron-shell', 'electron-shell/ipc-bridge.js#register-scene-shortcut', 'electron_shell.atajo_escena.registrado', 'Atajo de escena registrado', { escenaId, shortcut: normalized, uiohook: isUiohookActive() });
@@ -325,12 +321,7 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
   });
 
   ipcMain.handle('unregister-scene-shortcut', (_event, escenaId) => {
-    const prev = sceneShortcuts.get(escenaId);
-    if (prev) {
-      if (isUiohookActive()) unregisterUiohookShortcut(`escena:${escenaId}`);
-      else { try { globalShortcut.unregister(prev); } catch (_) { /* best-effort */ } }
-      sceneShortcuts.delete(escenaId);
-    }
+    if (sceneShortcuts.has(escenaId)) quitarAtajoDeEscena(escenaId);
     return { ok: true };
   });
 
@@ -343,13 +334,7 @@ function attachIpcBridge({ app, bus, logger, getMainWindow, globalShortcut }) {
       }
       soundpadShortcuts.clear();
     },
-    clearSceneShortcuts: () => {
-      for (const [escenaId, sc] of sceneShortcuts) {
-        if (isUiohookActive()) unregisterUiohookShortcut(`escena:${escenaId}`);
-        else { try { globalShortcut.unregister(sc); } catch (_) { /* best-effort */ } }
-      }
-      sceneShortcuts.clear();
-    },
+    clearSceneShortcuts: () => { for (const escenaId of [...sceneShortcuts.keys()]) quitarAtajoDeEscena(escenaId); },
   };
 }
 

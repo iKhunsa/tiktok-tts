@@ -2,15 +2,13 @@ import { cargarLocaleOverlay, t, aplicarI18nOverlay } from './compartido/i18n-ov
 import { leerParametros, aplicarParametrosVisuales, intParam } from './compartido/parametros.js';
 import { iniciarAccesibilidadOverlay } from './compartido/accesibilidad.js';
 import { registrarErroresOverlay } from './compartido/registrar-errores.js';
-import { crearColaAlertas, programarRetiro, PLATFORM_META } from './compartido/cola-alertas.js';
+import { colocarAlerta, crearColaAlertas, PLATFORM_META } from './compartido/cola-alertas.js';
 import { iniciarFuenteAlerta, maxPendientesDe } from './compartido/fuente-alerta.js';
 import { esVistaPrevia } from './compartido/vista-previa.js';
 import { EVENTOS_ALERTA } from './compartido/eventos-alerta.js';
 import { iniciarOverlayFijo } from './compartido/estilo/aplicar-overlay-fijo.js';
 import { crearFotoConIcono } from './compartido/foto-con-icono.js';
 import { crearImagenGifAlerta } from './compartido/imagen-gif-alerta.js';
-import { reproducirSonidoAlerta } from './compartido/sonido-alerta.js';
-import { aplicarPosicionTexto } from './compartido/posicion-texto-alerta.js';
 import { cargarRecurso, recursoDeEvento } from './compartido/recurso-plataforma.js';
 import { elegirEntrada } from './compartido/epik/anfitrion.js';
 
@@ -64,10 +62,7 @@ function nativo() {
     const valorInsignia = alerta.insignia?.(evento);
     if (valorInsignia) tarjeta.append(crearElemento('insignia', String(valorInsignia)));
 
-    aplicarPosicionTexto(tarjeta, cfgFijo);
-    document.body.append(tarjeta);
-    if (!vistaPrevia) reproducirSonidoAlerta(cfgFijo);
-    if (!vistaPrevia) programarRetiro(tarjeta, evento.duration || duracion, alTerminar, cfgFijo.animacionSalida); // la vista previa deja la tarjeta fija
+    colocarAlerta(tarjeta, { cfg: cfgFijo, vistaPrevia, duracion: evento.duration || duracion, alTerminar });
   }
 
   const cola = crearColaAlertas(mostrarAlerta, { maxPendientes: maxPendientesDe(idAlerta) });

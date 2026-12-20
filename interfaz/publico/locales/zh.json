@@ -754,7 +754,9 @@
       "monedaMeta": "货币符号",
       "formatoMeta": "主要数字",
       "iconoMeta": "图标",
-      "mostrarUltimo": "显示最近的捐赠者"
+      "mostrarUltimo": "显示最近的捐赠者",
+      "metaSeguidores": "目标粉丝数",
+      "mostrarUltimoSeguidor": "显示最新粉丝"
     },
     "opcion": {
       "300": "细",
@@ -2333,6 +2335,7 @@
       "exportarTodasHecho": "场景已导出",
       "exportarError": "无法导出场景",
       "importarEscena": "导入场景",
+      "importarSinRecursos": "场景已导入，但此账号缺少 {n} 个资源（GIF、声音或 .epik 设计）",
       "importarHecho": "已导入 {escenas} 个场景，{capas} 个图层（跳过 {omitidas} 个）",
       "importarError": "无法导入文件",
       "importarFormatoInvalido": "该文件不是有效的 TikLiveTTS 场景文件",
@@ -2370,7 +2373,8 @@
         "texto": "文字",
         "formas": "形状",
         "mas": "更多"
-      }
+      },
+      "capaNoCargada": "无法加载：{nombre}"
     },
     "verDestacado": "查看推荐",
     "cat": {
@@ -2409,6 +2413,10 @@
       "teclado": {
         "titulo": "键盘和鼠标",
         "desc": "实时显示你按下的按键"
+      },
+      "metas": {
+        "titulo": "目标",
+        "desc": "打赏和粉丝进度条"
       }
     },
     "ov": {
@@ -2475,6 +2483,10 @@
       "meta-donaciones": {
         "titulo": "捐赠目标",
         "desc": "汇总所有平台的捐赠目标进度条"
+      },
+      "meta-seguidores": {
+        "titulo": "粉丝目标",
+        "desc": "朝着 TikTok 粉丝目标前进的进度条"
       }
     },
     "alerta": {

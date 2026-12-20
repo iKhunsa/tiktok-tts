@@ -2,7 +2,7 @@ import { camposAnimacion, camposChat } from './campos-chat.js';
 import { camposRanking } from './campos-ranking.js';
 import { camposOverlayFijo } from './campos-overlay-fijo.js';
 import { camposMusica } from './campos-musica.js';
-import { camposMeta } from './campos-meta.js';
+import { camposMeta, camposMetaSeguidores } from './campos-meta.js';
 import { valoresPorDefecto } from './query.js';
 import { EVENTOS_ALERTA } from '../eventos-alerta.js';
 
@@ -101,6 +101,7 @@ const BASE = {
   'contador-likes': [colorAcento, opacidadFondo(0.8), ...camposOverlayFijo({ texto: false })],
   // GIF y sonido son los mismos campos ocultos de las alertas: sus paneles del editor se activan solos al verlos aqui.
   'meta-donaciones': [...camposMeta(), campoGifAlerta(), ...camposGifAlertaMedida(), ...camposSonidoAlerta(), colorAcento, opacidadFondo(0.85), ...camposOverlayFijo({ texto: false })],
+  'meta-seguidores': [...camposMetaSeguidores(), campoGifAlerta(), ...camposGifAlertaMedida(), ...camposSonidoAlerta(), colorAcento, opacidadFondo(0.85), ...camposOverlayFijo({ texto: false })],
   teclado: [
     { clave: 'tema', param: 'tema', tipo: 'opcion', def: 'oscuro', opciones: ['oscuro', 'claro'], opcionesTraducidas: ['oscuro', 'claro'], ui: 'botones', grupo: 'base' },
     { clave: 'posicionMouse', param: 'mp', tipo: 'opcion', def: 'derecha', opciones: ['derecha', 'izquierda'], opcionesTraducidas: ['derecha', 'izquierda'], ui: 'botones', grupo: 'base' },

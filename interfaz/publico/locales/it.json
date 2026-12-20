@@ -754,7 +754,9 @@
       "monedaMeta": "Simbolo della valuta",
       "formatoMeta": "Cifra principale",
       "iconoMeta": "Icona",
-      "mostrarUltimo": "Mostra chi ha donato per ultimo"
+      "mostrarUltimo": "Mostra chi ha donato per ultimo",
+      "metaSeguidores": "Follower da raggiungere",
+      "mostrarUltimoSeguidor": "Mostra l'ultimo follower"
     },
     "opcion": {
       "300": "Sottile",
@@ -2333,6 +2335,7 @@
       "exportarTodasHecho": "Scene esportate",
       "exportarError": "Impossibile esportare la scena",
       "importarEscena": "Importa scena",
+      "importarSinRecursos": "Scena importata, ma mancano {n} risorse in questo account (GIF, suono o design .epik)",
       "importarHecho": "{escenas} scena/e importata/e, {capas} livello/i ({omitidas} saltato/i)",
       "importarError": "Impossibile importare il file",
       "importarFormatoInvalido": "Questo file non è una scena valida di TikLiveTTS",
@@ -2370,7 +2373,8 @@
         "texto": "Testo",
         "formas": "Forme",
         "mas": "Altro"
-      }
+      },
+      "capaNoCargada": "Impossibile caricare: {nombre}"
     },
     "verDestacado": "Vedi in evidenza",
     "cat": {
@@ -2409,6 +2413,10 @@
       "teclado": {
         "titulo": "Tastiera e mouse",
         "desc": "I tasti e i pulsanti che premi in diretta"
+      },
+      "metas": {
+        "titulo": "Obiettivi",
+        "desc": "Barre di avanzamento di donazioni e follower"
       }
     },
     "ov": {
@@ -2475,6 +2483,10 @@
       "meta-donaciones": {
         "titulo": "Obiettivo donazioni",
         "desc": "Barra di avanzamento verso il tuo obiettivo di donazioni, con tutte le piattaforme"
+      },
+      "meta-seguidores": {
+        "titulo": "Obiettivo follower",
+        "desc": "Barra di avanzamento verso il tuo obiettivo di follower su TikTok"
       }
     },
     "alerta": {

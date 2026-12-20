@@ -754,7 +754,9 @@
       "monedaMeta": "Symbole de la devise",
       "formatoMeta": "Chiffre principal",
       "iconoMeta": "Icône",
-      "mostrarUltimo": "Afficher le dernier donateur"
+      "mostrarUltimo": "Afficher le dernier donateur",
+      "metaSeguidores": "Nombre d'abonnés visé",
+      "mostrarUltimoSeguidor": "Afficher le dernier abonné"
     },
     "opcion": {
       "300": "Fine",
@@ -2333,6 +2335,7 @@
       "exportarTodasHecho": "Scènes exportées",
       "exportarError": "Impossible d'exporter la scène",
       "importarEscena": "Importer une scène",
+      "importarSinRecursos": "Scène importée, mais {n} ressources manquent sur ce compte (GIF, son ou design .epik)",
       "importarHecho": "{escenas} scène(s) importée(s), {capas} calque(s) ({omitidas} ignoré(s))",
       "importarError": "Impossible d'importer le fichier",
       "importarFormatoInvalido": "Ce fichier n'est pas une scène TikLiveTTS valide",
@@ -2370,7 +2373,8 @@
         "texto": "Texte",
         "formas": "Formes",
         "mas": "Plus"
-      }
+      },
+      "capaNoCargada": "Impossible de charger : {nombre}"
     },
     "verDestacado": "Voir la sélection",
     "cat": {
@@ -2409,6 +2413,10 @@
       "teclado": {
         "titulo": "Clavier et souris",
         "desc": "Les touches et boutons que vous appuyez, en direct"
+      },
+      "metas": {
+        "titulo": "Objectifs",
+        "desc": "Barres de progression des dons et des abonnés"
       }
     },
     "ov": {
@@ -2475,6 +2483,10 @@
       "meta-donaciones": {
         "titulo": "Objectif de dons",
         "desc": "Barre de progression vers votre objectif de dons, toutes plateformes confondues"
+      },
+      "meta-seguidores": {
+        "titulo": "Objectif d'abonnés",
+        "desc": "Barre de progression vers votre objectif d'abonnés TikTok"
       }
     },
     "alerta": {

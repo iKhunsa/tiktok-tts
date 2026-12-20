@@ -754,7 +754,9 @@
       "monedaMeta": "通貨記号",
       "formatoMeta": "メインの数字",
       "iconoMeta": "アイコン",
-      "mostrarUltimo": "最後に寄付した人を表示"
+      "mostrarUltimo": "最後に寄付した人を表示",
+      "metaSeguidores": "目標フォロワー数",
+      "mostrarUltimoSeguidor": "最新のフォロワーを表示"
     },
     "opcion": {
       "300": "細い",
@@ -2333,6 +2335,7 @@
       "exportarTodasHecho": "シーンを書き出しました",
       "exportarError": "シーンを書き出せませんでした",
       "importarEscena": "シーンを読み込む",
+      "importarSinRecursos": "シーンを読み込みましたが、このアカウントに {n} 件の素材がありません（GIF、サウンド、.epik デザイン）",
       "importarHecho": "{escenas} 件のシーン、{capas} 件のレイヤーを読み込みました（{omitidas} 件はスキップ）",
       "importarError": "ファイルを読み込めませんでした",
       "importarFormatoInvalido": "これは有効なTikLiveTTSシーンファイルではありません",
@@ -2370,7 +2373,8 @@
         "texto": "テキスト",
         "formas": "図形",
         "mas": "その他"
-      }
+      },
+      "capaNoCargada": "読み込めませんでした：{nombre}"
     },
     "verDestacado": "おすすめを見る",
     "cat": {
@@ -2409,6 +2413,10 @@
       "teclado": {
         "titulo": "キーボードとマウス",
         "desc": "リアルタイムで押しているキー"
+      },
+      "metas": {
+        "titulo": "目標",
+        "desc": "寄付とフォロワーの進捗バー"
       }
     },
     "ov": {
@@ -2475,6 +2483,10 @@
       "meta-donaciones": {
         "titulo": "寄付ゴール",
         "desc": "全プラットフォームの寄付を合計したゴールの進捗バー"
+      },
+      "meta-seguidores": {
+        "titulo": "フォロワー目標",
+        "desc": "TikTokのフォロワー目標までの進捗バー"
       }
     },
     "alerta": {

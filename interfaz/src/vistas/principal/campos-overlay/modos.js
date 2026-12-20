@@ -14,7 +14,7 @@ export const BASICOS_POR_OVERLAY = {
   ...compartir(BASICOS_ALERTA, ['alertas', 'nuevo-seguidor', 'compartido', 'entrada', 'bits', 'kicks', 'superchat', 'supersticker', 'suscripcion', 'renovacion']),
   'alertas-social': ['imagenAlerta', 'color', 'bg', 'escala', 'fuente'], // sin `dur`: no tiene duracion propia
   ...compartir(BASICOS_CONTADOR, ['viewers', 'contador-likes']),
-  'meta-donaciones': ['meta', 'tituloMeta', 'formatoMeta', 'iconoMeta', 'color', 'bg', 'escala'],
+  ...compartir(['meta', 'tituloMeta', 'formatoMeta', 'iconoMeta', 'color', 'bg', 'escala'], ['meta-donaciones', 'meta-seguidores']),
   social: ['layout', ...ASPECTO],
   creditos: ['speed', ...ASPECTO],
   teclado: ['tema', ...ASPECTO],

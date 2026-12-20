@@ -53,3 +53,38 @@ export async function iniciarFuenteMeta({ vistaPrevia, metaDemo, alCambio, alCon
     if (mensaje.type === 'config-updated') alConfig(mensaje.config || {});
   });
 }
+
+async function pedirSeguidores() {
+  try {
+    const stats = await (await fetch('/api/overlay-stats')).json();
+    return (Number(stats.baseFollowerCount) || 0) + (Number(stats.followCount) || 0);
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Mismos datos para la meta de seguidores: `raised` es el total de seguidores del canal de TikTok conectado (la base
+ * de la sala mas los follows en vivo, como el contador de seguidores). Twitch y Kick no informan su total.
+ */
+export async function iniciarFuenteSeguidores({ vistaPrevia, metaDemo, alCambio, alConfig }) {
+  let raised = await pedirSeguidores();
+  const demo = vistaPrevia && raised === 0;
+  if (demo) raised = Math.round(metaDemo * DEMO_INICIAL);
+  alCambio({ raised });
+
+  const sumar = ({ user, avatar, platform, test }) => {
+    raised += 1;
+    alCambio({ raised, lastDonor: { user, avatar, platform }, justAdded: 1, test });
+  };
+  if (demo) {
+    let turno = 0;
+    setInterval(() => sumar(DONANTES_DEMO[turno++ % DONANTES_DEMO.length]), PAUSA_DEMO_MS);
+  }
+
+  conectarWSOverlay(async (mensaje) => {
+    if (mensaje.type === 'follow' && mensaje.platform === 'tiktok') sumar(mensaje);
+    if (mensaje.type === 'follower-base') { raised = await pedirSeguidores(); alCambio({ raised }); }
+    if (mensaje.type === 'config-updated') alConfig(mensaje.config || {});
+  });
+}

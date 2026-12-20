@@ -1,3 +1,6 @@
+import { aplicarPosicionTexto } from './posicion-texto-alerta.js';
+import { reproducirSonidoAlerta } from './sonido-alerta.js';
+
 /**
  * Cola de alertas con auto-dismiss, compartida por overlay-alertas.html
  * (regalos/subs/cheers/raids) y overlay-alertas-social.html (follow/share).
@@ -23,6 +26,19 @@ export function crearColaAlertas(mostrar, { maxPendientes = Infinity } = {}) {
   }
 
   return { encolar };
+}
+
+/**
+ * Pone la tarjeta de una alerta en pantalla. En vivo suena y se retira sola; en la vista previa queda fija y la
+ * siguiente (una prueba del editor) la reemplaza, asi que la cola no espera por ella.
+ */
+export function colocarAlerta(tarjeta, { cfg, vistaPrevia, duracion, alTerminar }) {
+  aplicarPosicionTexto(tarjeta, cfg);
+  if (vistaPrevia) document.querySelector('.alert-card')?.remove();
+  document.body.append(tarjeta);
+  if (vistaPrevia) { alTerminar(); return; }
+  reproducirSonidoAlerta(cfg);
+  programarRetiro(tarjeta, duracion, alTerminar, cfg.animacionSalida);
 }
 
 /** Programa el retiro de una tarjeta tras `dur` ms, con red de seguridad

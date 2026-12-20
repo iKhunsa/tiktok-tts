@@ -754,7 +754,9 @@
       "monedaMeta": "Währungssymbol",
       "formatoMeta": "Hauptzahl",
       "iconoMeta": "Symbol",
-      "mostrarUltimo": "Letzten Spender anzeigen"
+      "mostrarUltimo": "Letzten Spender anzeigen",
+      "metaSeguidores": "Angestrebte Follower",
+      "mostrarUltimoSeguidor": "Neuesten Follower anzeigen"
     },
     "opcion": {
       "300": "Dünn",
@@ -2333,6 +2335,7 @@
       "exportarTodasHecho": "Szenen exportiert",
       "exportarError": "Die Szene konnte nicht exportiert werden",
       "importarEscena": "Szene importieren",
+      "importarSinRecursos": "Szene importiert, aber in diesem Konto fehlen {n} Ressourcen (GIF, Ton oder .epik-Design)",
       "importarHecho": "{escenas} Szene(n) importiert, {capas} Ebene(n) ({omitidas} übersprungen)",
       "importarError": "Die Datei konnte nicht importiert werden",
       "importarFormatoInvalido": "Diese Datei ist keine gültige TikLiveTTS-Szene",
@@ -2370,7 +2373,8 @@
         "texto": "Text",
         "formas": "Formen",
         "mas": "Mehr"
-      }
+      },
+      "capaNoCargada": "Konnte nicht geladen werden: {nombre}"
     },
     "verDestacado": "Empfehlung ansehen",
     "cat": {
@@ -2409,6 +2413,10 @@
       "teclado": {
         "titulo": "Tastatur & Maus",
         "desc": "Die Tasten und Maustasten, die du live drückst"
+      },
+      "metas": {
+        "titulo": "Ziele",
+        "desc": "Fortschrittsbalken für Spenden und Follower"
       }
     },
     "ov": {
@@ -2475,6 +2483,10 @@
       "meta-donaciones": {
         "titulo": "Spendenziel",
         "desc": "Fortschrittsbalken zu deinem Spendenziel, über alle Plattformen"
+      },
+      "meta-seguidores": {
+        "titulo": "Follower-Ziel",
+        "desc": "Fortschrittsbalken zu deinem TikTok-Follower-Ziel"
       }
     },
     "alerta": {
