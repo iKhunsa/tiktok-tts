@@ -1,11 +1,14 @@
 'use strict';
 
-/* global window, document */ // avisarCaja no corre en Node: se sirve como texto dentro de la pagina del .epik
+/* global window, document, URLSearchParams */ // avisarCaja no corre en Node: se sirve como texto dentro de la pagina del .epik
 
 // El diseno corre aislado (sandbox) y solo el sabe donde dibuja: este script, que la app anade a su pagina al
 // servirla, avisa la caja de lo que se ve dentro de `.epik-lienzo` cada vez que cambia. Asi vale para cualquier
 // .epik ya empaquetado. El lienzo suele ser mayor que el dibujo: solo se usa entero si no hay nada pintado.
 function avisarCaja() {
+  // Solo el editor selecciona y mide: en OBS la pagina llega sin `preview=1` y no se revisa nada.
+  if (new URLSearchParams(window.location.search).get('preview') !== '1') return;
+
   const pinta = (elemento, estilo) => /^(img|video|canvas|svg)$/i.test(elemento.tagName)
     || [...elemento.childNodes].some((nodo) => nodo.nodeType === 3 && nodo.textContent.trim())
     || estilo.backgroundImage !== 'none' || estilo.backgroundColor !== 'rgba(0, 0, 0, 0)'

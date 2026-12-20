@@ -3,7 +3,7 @@ import { leerConfig } from '../estilo/query.js';
 import { ESQUEMAS } from '../estilo/esquemas.js';
 import { cargarLocaleOverlay, idiomaOverlay, t } from '../i18n-overlay.js';
 import { leerParametros } from '../parametros.js';
-import { esVistaPrevia } from '../vista-previa.js';
+import { esVistaPrevia, urlConVistaPrevia } from '../vista-previa.js';
 import { iniciarAccesibilidadOverlay } from '../accesibilidad.js';
 import { registrarErroresOverlay } from '../registrar-errores.js';
 import { colocarDiseno } from './colocar-diseno.js';
@@ -67,7 +67,9 @@ export async function montarEpik({ id, tipo, overlay = tipo, cfgBase, textos, pa
   marco.title = manifest.nombre || id;
   marco.setAttribute('sandbox', 'allow-scripts');
   marco.setAttribute('allow', 'autoplay');
-  marco.src = `${base}${manifest.entrada || 'index.html'}`;
+  const pagina = `${base}${manifest.entrada || 'index.html'}`;
+  // En vista previa la pagina tambien lo sabe: enciende el medidor del editor (features/epik/medidor.js).
+  marco.src = esVistaPrevia(params) ? urlConVistaPrevia(pagina) : pagina;
   document.body.replaceChildren(marco);
   colocarDiseno(marco, cfgBase, (escala) => {
     config.escala = escala;

@@ -43,3 +43,17 @@ test('la app anade a cada .epik el script que avisa donde dibuja', () => {
   assert.match(pagina, /epik-lienzo/);
   assert.doesNotThrow(() => new Function(pagina.split('<script>')[1].split('</script>')[0]), 'el script inyectado es valido');
 });
+
+test('el medidor solo trabaja en la vista previa: en OBS no revisa el diseno', () => {
+  const { conMedidor } = require('../features/epik/medidor');
+  const script = conMedidor('').split('<script>')[1].split('</script>')[0];
+  const relojes = (search) => {
+    let total = 0;
+    new Function('window', 'setInterval', script)({ location: { search } }, () => { total += 1; });
+    return total;
+  };
+  assert.equal(relojes(''), 0);
+  assert.equal(relojes('?preview=1'), 1);
+  const anfitrion = readFileSync(resolve(raiz, 'interfaz/compartido/epik/anfitrion.js'), 'utf8');
+  assert.match(anfitrion, /esVistaPrevia\(params\) \? urlConVistaPrevia\(pagina\) : pagina/);
+});
