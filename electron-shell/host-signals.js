@@ -8,13 +8,13 @@ const NETWORK_POLL_MS = 5000;
 const MAX_EVENTS_PER_SESSION = 50;
 
 function startHostSignals({ app, powerMonitor, net, logger, pollMs = NETWORK_POLL_MS }) {
-  let sent = 0;
+  const sent = {}; // tope por estado: los cortes de red no tapan una caida de proceso
   let online = net.isOnline();
   let suspendedAt = null;
 
   function record(estado, data = {}) {
-    if (sent >= MAX_EVENTS_PER_SESSION) return;
-    sent += 1;
+    sent[estado] = (sent[estado] || 0) + 1;
+    if (sent[estado] > MAX_EVENTS_PER_SESSION) return;
     logger.log('info', 'electron-shell', SOURCE, 'electron_shell.equipo.estado', `Equipo: ${estado}`, { estado, ...data });
   }
 
@@ -28,7 +28,7 @@ function startHostSignals({ app, powerMonitor, net, logger, pollMs = NETWORK_POL
     record('reanudacion', { segundos, online: net.isOnline() });
   };
   const onChildGone = (_event, details) => {
-    record('proceso_caido', { tipo: String(details.type), motivo: String(details.reason) });
+    record('proceso_caido', { tipo: String(details.type), motivo: String(details.reason), codigo: details.exitCode });
   };
 
   powerMonitor.on('suspend', onSuspend);
