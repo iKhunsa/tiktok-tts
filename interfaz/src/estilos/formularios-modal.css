@@ -77,6 +77,8 @@ body.reduce-motion .modal-overlay.show > .fm-modal:not(.idea-modal-content) { an
 .fm-field :is(input, textarea):focus { border-color: var(--brand-a40); box-shadow: 0 0 0 3px var(--brand-a12); }
 .fm-field :is(input, textarea):disabled { opacity: .55; }
 .fm-required { color: var(--brand); margin-left: 3px; }
+.fm-field textarea[aria-invalid="true"] { border-color: var(--danger); }
+.fm-error { font-size: var(--text-xs); line-height: 1.5; color: var(--danger); }
 .fm-modal .idea-char-count { align-self: flex-end; font-size: var(--text-3xs); line-height: 1.5; color: var(--text-muted); }
 .fm-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fm-gap); }
 

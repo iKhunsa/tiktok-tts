@@ -21,6 +21,11 @@
 ### Voix
 - Le volume de la voix monte jusqu’à 200 % : le bouton **Augmenter le volume** ouvre la plage de 101 à 200 % (au-delà de 100 %, le son peut saturer).
 
+### Suggérer des idées
+- Le formulaire de suggestions ne demande plus votre Discord ni votre e-mail.
+- Seule l’idée est obligatoire, avec au moins 40 caractères ; « Quel problème voulez-vous résoudre ? » devient facultatif.
+- Si l’idée est trop courte, un avertissement propre à l’app sous le champ (dans votre langue) remplace celui du navigateur.
+
 ### Éditeur de canevas et overlays
 - Les calques se déplacent avec les flèches du clavier (de 10 en 10 avec Maj) et s’alignent grâce à des guides pendant le glissement.
 - Nouvelle catégorie **Objectifs**, avec l’objectif d’abonnés (TikTok uniquement).

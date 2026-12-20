@@ -7,7 +7,8 @@ const { postIdeasWebhook } = require('../features/sugerencias/discord/post-webho
 const express = require('express');
 const { reportOverlayIdea, validateOverlayIdea } = require('../features/sugerencias/routes/report-overlay-idea');
 
-const valid = { problema: '  problema  ', idea: 'idea', appSimilar: 'app', discord: 'nick', email: 'a@b.co' };
+const largo = (texto) => texto.padEnd(40, '.');
+const valid = { problema: `  ${largo('problema')}  `, idea: largo('idea'), appSimilar: 'app' };
 const logger = { log() {} };
 
 function response() {
@@ -17,8 +18,11 @@ function response() {
 afterEach(resetRateLimit);
 
 test('valida los campos obligatorios y recorta texto', () => {
-  assert.equal(validateIdea({ ...valid, idea: ' ' }).errorKey, 'errors.ideasRequired');
+  assert.equal(validateIdea({ ...valid, idea: ' ' }).errorKey, 'errors.ideasTooShort');
+  assert.equal(validateIdea({ ...valid, problema: '' }).value.problema, '');
   assert.equal(validateIdea({ ...valid, idea: 'x'.repeat(3000) }).value.idea.length, 2000);
+  assert.equal(validateIdea({ ...valid, idea: 'copia a X' }).errorKey, 'errors.ideasTooShort');
+  assert.equal(validateIdea({ ...valid, discord: 'nick', email: 'a@b.co' }).value.discord, undefined);
 });
 
 test('arma un embed dentro de los límites de Discord', () => {
@@ -43,7 +47,7 @@ test('un foro de Discord recibe thread_name; un canal normal reintenta sin hilo'
   try {
     global.fetch = async (_url, options) => { payloads.push(JSON.parse(options.body)); return reply(204); };
     await postIdeasWebhook('mock-url', buildEmbed(valid), { threadName: buildThreadName(valid) });
-    assert.equal(payloads[0].thread_name, 'Idea: idea');
+    assert.equal(payloads[0].thread_name, `Idea: ${valid.idea}`);
 
     payloads.length = 0;
     global.fetch = async (_url, options) => {

@@ -27,6 +27,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y e
 ### Voz
 - El volumen de la voz llega hasta 200 %: el botón **Aumentar volumen** abre el tramo de 101 a 200 % (por encima de 100 % puede distorsionarse).
 
+### Sugerir ideas
+- El formulario de sugerencias ya no pide tu Discord ni tu email.
+- Solo es obligatorio explicar la idea, con al menos 40 caracteres; «¿Qué problema querés resolver?» pasó a ser opcional.
+- Si la idea es muy corta, un aviso propio bajo el campo (en tu idioma) reemplaza al del navegador.
+
 ### Editor de canvas y overlays
 - Las capas se mueven con las flechas del teclado (con Shift, de 10 en 10) y se alinean con guías al arrastrarlas.
 - Nueva categoría **Metas**, con la meta de seguidores (solo TikTok).

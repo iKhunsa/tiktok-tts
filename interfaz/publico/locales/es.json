@@ -72,6 +72,8 @@
     "problemPlaceholder": "Contanos qué te pasa hoy.",
     "ideaLabel": "¿Cuál es tu idea?",
     "ideaPlaceholder": "Explicanos qué te gustaría que hiciera TikLiveTTS.",
+
+    "minHint": "Contanos con tus palabras: explicá tu idea con al menos 40 caracteres para que podamos entenderla bien.",
     "similarLabel": "¿Conocés una app con algo parecido?",
     "optional": "(opcional)",
     "similarPlaceholder": "Nombre o enlace",
@@ -1511,6 +1513,8 @@
     "overlayIdeaRequired": "Contanos tu idea y dejanos tu Discord o tu email.",
     "overlayIdeaImage": "La imagen debe ser PNG, JPG, GIF o WebP y pesar hasta 8 MB.",
     "ideasRequired": "Completá los campos obligatorios de la idea.",
+
+    "ideasTooShort": "Explicá tu idea con un poco más de detalle: necesita al menos 40 caracteres.",
     "ideasRateLimited": "Esperá un minuto antes de enviar otra idea.",
     "ideasUnavailable": "Las sugerencias no están disponibles temporalmente.",
     "ideasSendFailed": "No se pudo enviar la idea. Probá de nuevo.",

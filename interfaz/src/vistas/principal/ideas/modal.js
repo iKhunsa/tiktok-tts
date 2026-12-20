@@ -26,6 +26,7 @@ export function openIdeaModal(tipo) {
   document.getElementById('ideaForm').hidden = esOverlay;
   document.getElementById('overlayIdeaForm').hidden = !esOverlay;
   document.getElementById('ideaThanks').hidden = true;
+  limpiarAvisoIdea();
   document.getElementById('ideaModalTitleText').dataset.i18n = esOverlay ? 'ideas.overlayTitle' : 'ideas.title';
   document.getElementById('ideaModalSubtitle').dataset.i18n = esOverlay ? 'ideas.overlaySubtitle' : 'ideas.subtitle';
   document.getElementById('ideaModalSubtitle').hidden = !esOverlay;
@@ -72,20 +73,30 @@ async function enviar(form, button, url, crearPeticion) {
   }
 }
 
+// Aviso propio en lugar del tooltip nativo del navegador (que sale en el idioma del sistema).
+function marcarIdeaCorta(campo) {
+  const aviso = document.getElementById('ideaDescriptionError');
+  aviso.textContent = t('errors.ideasTooShort');
+  aviso.hidden = false;
+  campo.setAttribute('aria-invalid', 'true');
+  campo.focus();
+}
+
+function limpiarAvisoIdea() {
+  document.getElementById('ideaDescriptionError').hidden = true;
+  document.getElementById('ideaDescription').removeAttribute('aria-invalid');
+}
+
 export async function submitIdea(event) {
   event?.preventDefault();
   if (submitting) return;
   const form = document.getElementById('ideaForm');
-  if (!form.reportValidity()) return;
+  const campoIdea = document.getElementById('ideaDescription');
   const fields = {
     problema: document.getElementById('ideaProblem').value.trim(), idea: document.getElementById('ideaDescription').value.trim(),
     appSimilar: document.getElementById('ideaSimilarApp').value.trim(),
-    discord: document.getElementById('ideaDiscord').value.trim(), email: document.getElementById('ideaEmail').value.trim(),
   };
-  if (!fields.problema || !fields.idea) {
-    showToast(t('ideas.errorRequired'));
-    return;
-  }
+  if (fields.idea.length < campoIdea.minLength) return marcarIdeaCorta(campoIdea);
   await enviar(form, document.getElementById('ideaSubmitBtn'), '/api/ideas', (appVersion) => ({
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...fields, appVersion, language: idiomaActual() }),
@@ -143,6 +154,7 @@ function mostrarImagenOverlay(input) {
 
 document.addEventListener('input', (event) => {
   if (event.target.matches('#ideaProblem, #ideaDescription, #overlayIdeaText')) updateCounters();
+  if (event.target.id === 'ideaDescription' && event.target.value.trim().length >= event.target.minLength) limpiarAvisoIdea();
 });
 document.addEventListener('change', (event) => {
   if (event.target.id === 'overlayIdeaImage') mostrarImagenOverlay(event.target);

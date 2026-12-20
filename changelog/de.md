@@ -21,6 +21,11 @@
 ### Stimme
 - Die Sprachlautstärke reicht jetzt bis 200 %: Die Schaltfläche **Lautstärke erhöhen** öffnet den Bereich von 101 bis 200 % (über 100 % kann es verzerren).
 
+### Ideen vorschlagen
+- Das Vorschlagsformular fragt nicht mehr nach deinem Discord oder deiner E-Mail.
+- Nur die Idee selbst ist Pflicht, mit mindestens 40 Zeichen; „Welches Problem möchtest du lösen?“ ist jetzt optional.
+- Ist die Idee zu kurz, ersetzt ein eigener Hinweis unter dem Feld (in deiner Sprache) den des Browsers.
+
 ### Canvas-Editor und Overlays
 - Ebenen lassen sich mit den Pfeiltasten bewegen (mit Umschalt in 10er-Schritten) und rasten beim Ziehen an Hilfslinien ein.
 - Neue Kategorie **Ziele** mit dem Follower-Ziel (nur TikTok).

@@ -21,6 +21,11 @@
 ### Voz
 - O volume da voz agora chega a 200%: o botão **Aumentar volume** abre a faixa de 101 a 200% (acima de 100% pode distorcer).
 
+### Sugerir ideias
+- O formulário de sugestões já não pede o seu Discord nem o seu email.
+- Só é obrigatório explicar a ideia, com pelo menos 40 caracteres; «Que problema quer resolver?» passou a ser opcional.
+- Se a ideia for muito curta, um aviso próprio sob o campo (no seu idioma) substitui o do navegador.
+
 ### Editor de canvas e overlays
 - As camadas se movem com as setas do teclado (de 10 em 10 com Shift) e se alinham com guias ao arrastar.
 - Nova categoria **Metas**, com a meta de seguidores (somente TikTok).

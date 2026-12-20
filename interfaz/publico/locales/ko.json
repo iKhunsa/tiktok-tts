@@ -51,6 +51,8 @@
     "problemPlaceholder": "현재 어떤 일이 일어나는지 알려주세요.",
     "ideaLabel": "아이디어가 무엇인가요?",
     "ideaPlaceholder": "TikLiveTTS가 무엇을 하면 좋을지 설명해 주세요.",
+
+    "minHint": "본인의 말로 설명해 주세요. 아이디어를 잘 이해할 수 있도록 40자 이상 작성해 주세요.",
     "similarLabel": "비슷한 기능이 있는 앱을 아시나요?",
     "optional": "(선택 사항)",
     "similarPlaceholder": "이름 또는 링크",
@@ -1491,6 +1493,8 @@
     "overlayIdeaRequired": "아이디어를 알려주시고 Discord 또는 이메일을 남겨주세요.",
     "overlayIdeaImage": "이미지는 PNG, JPG, GIF 또는 WebP이고 8 MB 이하여야 합니다.",
     "ideasRequired": "필수 아이디어 항목을 작성해 주세요.",
+
+    "ideasTooShort": "아이디어를 조금 더 자세히 설명해 주세요. 40자 이상이어야 합니다.",
     "ideasRateLimited": "다른 아이디어를 보내기 전에 1분 기다려 주세요.",
     "ideasUnavailable": "제안 기능을 일시적으로 사용할 수 없습니다.",
     "ideasSendFailed": "아이디어를 보낼 수 없습니다. 다시 시도해 주세요.",

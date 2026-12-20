@@ -21,6 +21,11 @@
 ### Voz
 - El volumen de la voz llega hasta 200 %: el botón **Aumentar volumen** abre el tramo de 101 a 200 % (por encima de 100 % puede distorsionarse).
 
+### Sugerir ideas
+- El formulario de sugerencias ya no pide tu Discord ni tu email.
+- Solo es obligatorio explicar la idea, con al menos 40 caracteres; «¿Qué problema querés resolver?» pasó a ser opcional.
+- Si la idea es muy corta, un aviso propio bajo el campo (en tu idioma) reemplaza al del navegador.
+
 ### Editor de canvas y overlays
 - Las capas se mueven con las flechas del teclado (con Shift, de 10 en 10) y se alinean con guías al arrastrarlas.
 - Nueva categoría **Metas**, con la meta de seguidores (solo TikTok).
@@ -41,3 +46,4 @@
 - Diagnóstico de equipo: la caída de un proceso guarda el código de salida y tiene tope propio (#87).
 - servicio-cuentas: PR #8 desplegado (volver a vincular renueva tokens y suscripciones).
 - beta.6: editor de canvas dividido en módulos; el medidor de .epik solo corre en la vista previa (#96-#106).
+- beta.7: sugerencias: el servidor valida el mínimo de 40 caracteres en la idea y ya no envía datos de contacto al webhook.

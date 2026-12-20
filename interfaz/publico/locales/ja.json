@@ -51,6 +51,8 @@
     "problemPlaceholder": "今何が起きているか教えてください。",
     "ideaLabel": "あなたのアイデアは？",
     "ideaPlaceholder": "TikLiveTTS にしてほしいことを説明してください。",
+
+    "minHint": "ご自身の言葉で説明してください。アイデアをよく理解できるよう、40文字以上で入力してください。",
     "similarLabel": "似た機能のアプリを知っていますか？",
     "optional": "（任意）",
     "similarPlaceholder": "名前またはリンク",
@@ -1491,6 +1493,8 @@
     "overlayIdeaRequired": "アイデアを入力し、Discord またはメールを記入してください。",
     "overlayIdeaImage": "画像は PNG、JPG、GIF、WebP で 8 MB までです。",
     "ideasRequired": "必須のアイデア項目を入力してください。",
+
+    "ideasTooShort": "アイデアをもう少し詳しく説明してください。40文字以上必要です。",
     "ideasRateLimited": "次のアイデアを送る前に1分待ってください。",
     "ideasUnavailable": "提案は一時的に利用できません。",
     "ideasSendFailed": "アイデアを送信できませんでした。もう一度お試しください。",

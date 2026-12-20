@@ -5,7 +5,9 @@ const { postIdeasWebhook } = require('../discord/post-webhook');
 
 const APP_VERSION = require('../../../package.json').version;
 const MAX_INPUT = 2000;
-// Se deja margen para nombres, título y pie: cuatro campos largos + discord/email nunca superan 6000.
+// Mínimo para que la idea venga explicada con palabras propias (debe coincidir con minlength en index.html).
+const MIN_INPUT = 40;
+// Se deja margen para nombres, título y pie: tres campos largos nunca superan 6000.
 const MAX_EMBED_VALUE = 900;
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -20,16 +22,14 @@ function validateIdea(body) {
   const idea = {
     problema: trimText(body?.problema), idea: trimText(body?.idea),
     appSimilar: trimText(body?.appSimilar),
-    discord: trimText(body?.discord, 40), email: trimText(body?.email, 254),
   };
-  if (!idea.problema || !idea.idea) return { errorKey: 'errors.ideasRequired' };
+  if (idea.idea.length < MIN_INPUT) return { errorKey: 'errors.ideasTooShort' };
   return { value: idea };
 }
 function buildEmbed(idea, { appVersion = 'unknown', language = 'es' } = {}) {
-  const fields = [['Problema', idea.problema], ['Idea', idea.idea]];
+  const fields = [['Idea', idea.idea]];
+  if (idea.problema) fields.unshift(['Problema', idea.problema]);
   if (idea.appSimilar) fields.push(['App similar', idea.appSimilar]);
-  if (idea.discord) fields.push(['Discord', idea.discord]);
-  if (idea.email) fields.push(['Email', idea.email]);
   return {
     title: 'Nueva sugerencia para TikLiveTTS', color: 16766720,
     fields: fields.map(([name, value]) => ({ name: truncateEmbed(name, 256), value: truncateEmbed(value) })),

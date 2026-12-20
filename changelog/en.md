@@ -21,6 +21,11 @@
 ### Voice
 - Voice volume now goes up to 200%: the **Boost volume** button opens the 101 to 200% range (above 100% it may distort).
 
+### Suggest ideas
+- The suggestion form no longer asks for your Discord or email.
+- Only the idea itself is required, with at least 40 characters; "What problem do you want to solve?" is now optional.
+- If the idea is too short, a notice of our own under the field (in your language) replaces the browser one.
+
 ### Canvas editor and overlays
 - Layers move with the arrow keys (10 at a time with Shift) and snap to alignment guides while dragging.
 - New **Goals** category, with the follower goal (TikTok only).

@@ -21,6 +21,11 @@
 ### Voce
 - Il volume della voce ora arriva al 200%: il pulsante **Aumenta volume** apre l’intervallo da 101 a 200% (oltre il 100% può distorcere).
 
+### Suggerire idee
+- Il modulo dei suggerimenti non chiede più il tuo Discord né la tua email.
+- È obbligatorio solo spiegare l’idea, con almeno 40 caratteri; «Quale problema vuoi risolvere?» ora è facoltativo.
+- Se l’idea è troppo corta, un avviso nostro sotto il campo (nella tua lingua) sostituisce quello del browser.
+
 ### Editor canvas e overlay
 - I livelli si spostano con le frecce della tastiera (di 10 in 10 con Shift) e si allineano con le guide durante il trascinamento.
 - Nuova categoria **Obiettivi**, con l’obiettivo follower (solo TikTok).

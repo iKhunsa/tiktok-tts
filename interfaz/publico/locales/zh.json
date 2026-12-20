@@ -51,6 +51,8 @@
     "problemPlaceholder": "告诉我们目前发生了什么。",
     "ideaLabel": "你的想法是什么？",
     "ideaPlaceholder": "说明你希望 TikLiveTTS 做什么。",
+
+    "minHint": "请用自己的话描述:想法至少写40个字符,方便我们充分理解。",
     "similarLabel": "你知道有类似功能的应用吗？",
     "optional": "（可选）",
     "similarPlaceholder": "名称或链接",
@@ -1491,6 +1493,8 @@
     "overlayIdeaRequired": "请告诉我们你的想法，并留下 Discord 或邮箱。",
     "overlayIdeaImage": "图片必须是 PNG、JPG、GIF 或 WebP，且不超过 8 MB。",
     "ideasRequired": "请完成必填想法字段。",
+
+    "ideasTooShort": "请把想法描述得更详细一些:至少需要40个字符。",
     "ideasRateLimited": "请等待一分钟再发送想法。",
     "ideasUnavailable": "建议暂时不可用。",
     "ideasSendFailed": "无法发送想法，请重试。",
