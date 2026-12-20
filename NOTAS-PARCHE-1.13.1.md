@@ -24,4 +24,5 @@
 - CI: un solo release por tag; las notas usan el mensaje del tag.
 - tiktok-live-client 0.1.15: la foto sale del frame; se ignoran los sockets que no son del chat.
 - GlitchTip: los issues llevan los datos del evento; menos ruido en las reconexiones.
+- Diagnóstico de equipo: la caída de un proceso guarda el código de salida y tiene tope propio (#87).
 - servicio-cuentas: PR #8 desplegado (volver a vincular renueva tokens y suscripciones).

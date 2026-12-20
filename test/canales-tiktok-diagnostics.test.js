@@ -85,12 +85,25 @@ test('equipo: suspension, red y proceso caido; stop los retira', async () => {
   const stop = startHostSignals({ app, powerMonitor, net: { isOnline: () => online }, logger, pollMs: 5 });
   powerMonitor.emit('suspend');
   powerMonitor.emit('resume');
-  app.emit('child-process-gone', {}, { type: 'GPU', reason: 'crashed' });
+  app.emit('child-process-gone', {}, { type: 'GPU', reason: 'crashed', exitCode: 139 });
   online = false;
   await new Promise((resolve) => setTimeout(resolve, 40));
   stop();
   powerMonitor.emit('suspend');
   assert.deepEqual(logger.entries.map((e) => e.data.estado), ['suspension', 'reanudacion', 'proceso_caido', 'sin_red']);
+  assert.equal(logger.entries[2].data.codigo, 139);
+});
+
+test('equipo: el tope es por estado, una racha de suspensiones no oculta un proceso caido', () => {
+  const logger = createStubLogger();
+  const app = new EventEmitter();
+  const powerMonitor = new EventEmitter();
+  const stop = startHostSignals({ app, powerMonitor, net: { isOnline: () => true }, logger });
+  for (let i = 0; i < 60; i += 1) powerMonitor.emit('suspend');
+  app.emit('child-process-gone', {}, { type: 'GPU', reason: 'crashed' });
+  stop();
+  assert.equal(logger.entries.length, 51);
+  assert.equal(logger.entries.at(-1).data.estado, 'proceso_caido');
 });
 
 /** Corre un guion del supervisor y devuelve todo lo observable, sin lo de diagnostico. */
