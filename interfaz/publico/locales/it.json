@@ -269,6 +269,8 @@
     "pitchLow": "Grave",
     "pitchHigh": "Acuto",
     "mute": "Muto",
+    "volBoost": "Aumenta volume",
+    "volBoostHint": "Oltre il 100% la voce può risultare distorta.",
     "max": "Massimo",
     "playbackControl": "Controllo riproduzione",
     "pauseShortcut": "Pausa / Riprendi TTS",

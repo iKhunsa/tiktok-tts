@@ -269,6 +269,8 @@
     "pitchLow": "낮음",
     "pitchHigh": "높음",
     "mute": "음소거",
+    "volBoost": "볼륨 증폭",
+    "volBoostHint": "100%를 넘으면 음성이 왜곡될 수 있습니다.",
     "max": "최대",
     "playbackControl": "재생 제어",
     "pauseShortcut": "TTS 일시정지 / 재개",

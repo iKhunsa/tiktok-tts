@@ -269,6 +269,8 @@
     "pitchLow": "低い",
     "pitchHigh": "高い",
     "mute": "ミュート",
+    "volBoost": "音量をブースト",
+    "volBoostHint": "100% を超えると音声が歪むことがあります。",
     "max": "最大",
     "playbackControl": "再生コントロール",
     "pauseShortcut": "TTSの一時停止 / 再開",
