@@ -22,7 +22,7 @@ import { loadRuntimeConfig } from '../../nucleo/estado/config-runtime.js';
 import { connectWS } from '../../nucleo/ws/cliente-ws.js';
 import {
   updateQueueBadge, skipCurrentTTS, togglePauseTts, toggleGlobalTTS,
-  enableEmergencyTTSMode, updateRate, updateVol, updateAnnounceVol, updatePitch,
+  enableEmergencyTTSMode, updateRate, updateVol, toggleVolBoost, updateAnnounceVol, updatePitch,
 } from '../../nucleo/tts/cola-tts.js';
 
 import { t, tErr } from '../../nucleo/i18n/i18n.js';
@@ -144,7 +144,7 @@ Object.assign(window, {
   selectVoice, testVoice,
   // chat / tts
   clearChatAndQueue, skipCurrentTTS, togglePauseTts, toggleGlobalTTS,
-  enableEmergencyTTSMode, updateRate, updateVol, updateAnnounceVol, updatePitch,
+  enableEmergencyTTSMode, updateRate, updateVol, toggleVolBoost, updateAnnounceVol, updatePitch,
   // modales y avisos
   openDonationsModal, closeDonationsModal, openDiscordModal, closeDiscordModal,
   openBugReportModal, closeBugReportModal, submitBugReport, openDictLangModal,
@@ -250,7 +250,7 @@ function iniciarArranque() {
     initChatScrollFollow();
     initSpeakingGoto();
     iniciarVistaChat();
-    document.querySelectorAll('.cfg-field input[type="range"], #rateRange, #volRange, #announceVolRange, #pitchRange').forEach(paintRangeFill);
+    document.querySelectorAll('.cfg-field input[type="range"], #rateRange, #volRange, #volBoostRange, #announceVolRange, #pitchRange').forEach(paintRangeFill);
   });
 
   // ─── INIT (mismo orden que el original) ──────────────────────

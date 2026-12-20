@@ -9,6 +9,7 @@
  * ven el valor actualizado porque ES modules usan live bindings: la
  * reasignacion ocurre en este modulo, que es el unico dueño del binding.
  */
+import { unirVolumen } from '../tts/ganancia.js';
 import { options } from './opciones-lectura.js';
 import { setFieldVal, paintRangeFill } from '../../componentes/campos-formulario.js';
 import { renderChatTogglesState } from '../../vistas/principal/toggles-chat.js';
@@ -34,6 +35,7 @@ export const DEFAULT_SETTINGS = {
   voice: 'es-MX',
   rate: 1.0,
   vol: 1.0,
+  volBoost: 1, // tramo 101-200 % de la voz (1-2), aparte de `vol` (ver nucleo/tts/ganancia.js)
   announceVol: 1.0, // volumen de los anuncios (regalos, entradas, follows, likes, shares) relativo al volumen del TTS
   sonidosVolumen: 50, // volumen de la ventana del navegador de sonidos (0-100): hay sonidos muy fuertes, por eso arranca a la mitad
   pitch: 1.0,
@@ -183,6 +185,22 @@ export async function hidratarAjustesDesdeDisco() {
   } catch (_) { /* sin servidor se sigue con localStorage */ }
 }
 
+/** Pinta el volumen de la voz en la barra normal (0-100 %) y en la de aumento (101-200 %). */
+export function pintarVolumen() {
+  const barra = document.getElementById('volRange');
+  if (!barra) return;
+  const aumento = document.getElementById('volBoostRange');
+  barra.value = Math.min(1, ttsVol);
+  aumento.value = Math.max(1, ttsVol);
+  paintRangeFill(barra);
+  paintRangeFill(aumento);
+  document.getElementById('volVal').textContent = Math.round(ttsVol * 100);
+  if (ttsVol > 1) {
+    document.getElementById('volBoostPanel').hidden = false;
+    document.getElementById('btnVolBoost').setAttribute('aria-expanded', 'true');
+  }
+}
+
 /**
  * Pinta appSettings sobre toda la UI. Toca varias vistas (toggles de
  * chat, overlays, subida de fondo) a proposito — es la funcion "glue"
@@ -191,13 +209,12 @@ export async function hidratarAjustesDesdeDisco() {
  */
 export function applySettings() {
   ttsRate = appSettings.rate;
-  ttsVol = appSettings.vol;
+  ttsVol = unirVolumen(appSettings);
   ttsPitch = appSettings.pitch ?? 1.0;
   const rr = document.getElementById('rateRange');
-  const vr = document.getElementById('volRange');
   const pr = document.getElementById('pitchRange');
   if (rr) { rr.value = ttsRate; document.getElementById('rateVal').textContent = ttsRate.toFixed(1); paintRangeFill(rr); }
-  if (vr) { vr.value = ttsVol; document.getElementById('volVal').textContent = Math.round(ttsVol * 100); paintRangeFill(vr); }
+  pintarVolumen();
   const av = document.getElementById('announceVolRange');
   if (av) { av.value = appSettings.announceVol; document.getElementById('announceVolVal').textContent = Math.round(appSettings.announceVol * 100); paintRangeFill(av); }
   if (pr) { pr.value = ttsPitch; document.getElementById('pitchVal').textContent = ttsPitch.toFixed(2); paintRangeFill(pr); }

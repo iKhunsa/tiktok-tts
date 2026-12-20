@@ -269,6 +269,8 @@
     "pitchLow": "Grave",
     "pitchHigh": "Aiguë",
     "mute": "Muet",
+    "volBoost": "Amplifier le volume",
+    "volBoostHint": "Au-delà de 100 %, la voix peut saturer.",
     "max": "Max",
     "playbackControl": "Contrôle de lecture",
     "pauseShortcut": "Pause / Reprise TTS",

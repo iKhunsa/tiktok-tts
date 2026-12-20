@@ -269,6 +269,8 @@
     "pitchLow": "Low",
     "pitchHigh": "High",
     "mute": "Mute",
+    "volBoost": "Boost volume",
+    "volBoostHint": "Above 100% the voice may sound distorted.",
     "max": "Max",
     "playbackControl": "Playback control",
     "pauseShortcut": "Pause / Resume TTS",

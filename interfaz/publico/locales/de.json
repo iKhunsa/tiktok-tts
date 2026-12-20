@@ -269,6 +269,8 @@
     "pitchLow": "Tief",
     "pitchHigh": "Hoch",
     "mute": "Stumm",
+    "volBoost": "Lautstärke verstärken",
+    "volBoostHint": "Über 100 % kann die Stimme verzerrt klingen.",
     "max": "Max",
     "playbackControl": "Wiedergabesteuerung",
     "pauseShortcut": "TTS pausieren / fortsetzen",

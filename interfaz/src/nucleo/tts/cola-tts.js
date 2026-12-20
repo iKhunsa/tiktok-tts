@@ -10,7 +10,7 @@
  * circular a proposito y seguro: todas las llamadas cruzadas ocurren
  * dentro de cuerpos de funcion, nunca en el top-level de ningun modulo.
  */
-import { appSettings, saveSettings, ttsRate, ttsVol, ttsPitch, setTtsRate, setTtsVol, setTtsPitch, applySettings } from '../estado/ajustes-app.js';
+import { appSettings, saveSettings, ttsRate, ttsVol, ttsPitch, setTtsRate, setTtsVol, setTtsPitch, applySettings, pintarVolumen } from '../estado/ajustes-app.js';
 import { options } from '../estado/opciones-lectura.js';
 import { t } from '../i18n/i18n.js';
 import { showToast } from '../../componentes/toast.js';
@@ -20,6 +20,7 @@ import { getClipsData, getLocalDateStr, obtenerStreamStartTime } from '../../vis
 import { chatFollowSpeaking } from '../../vistas/principal/chat-ui.js';
 import { MAX_QUEUE_SIZE } from '../estado/config-runtime.js';
 import { stopAudio } from './stop-audio.js';
+import { aplicarVolumen, liberarVolumen, separarVolumen } from './ganancia.js';
 import { moderationSession } from '../estado/moderacion-sesion.js';
 import { crearBlobPitchShift } from './pitch-shift.js';
 import { contarTtsLeido } from './contar-tts-leido.js';
@@ -47,6 +48,7 @@ const audioObjectUrls = new WeakMap();
 const pitchShiftedAudios = new WeakSet();
 
 function releaseAudioObjectUrl(audio) {
+  liberarVolumen(audio);
   const url = audioObjectUrls.get(audio);
   if (!url) return;
   audioObjectUrls.delete(audio);
@@ -229,7 +231,7 @@ export async function playAudioBlob(blob, { onEnd, onError, esAnuncio = false } 
   }
 
   const audio = new Audio();
-  audio.volume = volumenDe(esAnuncio);
+  aplicarVolumen(audio, volumenDe(esAnuncio));
   activeAudio = audio;
   activeEsAnuncio = esAnuncio;
 
@@ -288,16 +290,24 @@ export function updateRate(v) {
 
 export function updateVol(v) {
   setTtsVol(parseFloat(v));
-  document.getElementById('volVal').textContent = Math.round(ttsVol * 100);
-  if (activeAudio) activeAudio.volume = volumenDe(activeEsAnuncio);
-  appSettings.vol = ttsVol;
+  pintarVolumen();
+  if (activeAudio) aplicarVolumen(activeAudio, volumenDe(activeEsAnuncio));
+  Object.assign(appSettings, separarVolumen(ttsVol));
   saveSettings();
+}
+
+/** Muestra u oculta el control de 101-200 %. Al cerrarlo, el volumen vuelve a 100 %. */
+export function toggleVolBoost() {
+  const panel = document.getElementById('volBoostPanel');
+  panel.hidden = !panel.hidden;
+  document.getElementById('btnVolBoost').setAttribute('aria-expanded', String(!panel.hidden));
+  if (panel.hidden && ttsVol > 1) updateVol(1);
 }
 
 export function updateAnnounceVol(v) {
   appSettings.announceVol = parseFloat(v);
   document.getElementById('announceVolVal').textContent = Math.round(appSettings.announceVol * 100);
-  if (activeAudio) activeAudio.volume = volumenDe(activeEsAnuncio);
+  if (activeAudio) aplicarVolumen(activeAudio, volumenDe(activeEsAnuncio));
   saveSettings();
 }
 

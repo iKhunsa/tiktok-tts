@@ -1627,7 +1627,7 @@
        tramo vacío = puntos. El % de llenado lo pinta paintRangeFill()
        vía la custom prop --range-pct. Solo Chromium (la app es Electron). */
     .cfg-field input[type="range"],
-    #rateRange, #volRange, #announceVolRange, #pitchRange {
+    #rateRange, #volRange, #volBoostRange, #announceVolRange, #pitchRange {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
@@ -1639,7 +1639,7 @@
     }
     .cfg-field input[type="range"]::-webkit-slider-runnable-track,
     #rateRange::-webkit-slider-runnable-track,
-    #volRange::-webkit-slider-runnable-track,
+    #volRange::-webkit-slider-runnable-track, #volBoostRange::-webkit-slider-runnable-track,
     #announceVolRange::-webkit-slider-runnable-track,
     #pitchRange::-webkit-slider-runnable-track {
       height: 24px;
@@ -1653,7 +1653,7 @@
     }
     .cfg-field input[type="range"]::-webkit-slider-thumb,
     #rateRange::-webkit-slider-thumb,
-    #volRange::-webkit-slider-thumb,
+    #volRange::-webkit-slider-thumb, #volBoostRange::-webkit-slider-thumb,
     #announceVolRange::-webkit-slider-thumb,
     #pitchRange::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -1665,7 +1665,11 @@
       background: #ffffff;
     }
     .cfg-field input[type="range"]:focus,
-    #rateRange:focus, #volRange:focus, #announceVolRange:focus, #pitchRange:focus { outline: none; }
+    #rateRange:focus, #volRange:focus, #volBoostRange:focus, #announceVolRange:focus, #pitchRange:focus { outline: none; }
+
+    #btnVolBoost { margin-top: 10px; }
+    #btnVolBoost[aria-expanded="true"] { border-color: var(--accent); }
+    #volBoostPanel { margin-top: 8px; }
 
     .cfg-field .range-hint {
       font-size: var(--text-3xs);

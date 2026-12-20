@@ -269,6 +269,8 @@
     "pitchLow": "低",
     "pitchHigh": "高",
     "mute": "静音",
+    "volBoost": "增强音量",
+    "volBoostHint": "超过 100% 时语音可能失真。",
     "max": "最大",
     "playbackControl": "播放控制",
     "pauseShortcut": "暂停 / 恢复 TTS",
