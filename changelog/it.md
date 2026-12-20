@@ -1,3 +1,23 @@
+## [1.13.1] — 2026-12-20
+
+### Foto profilo
+- Le foto di TikTok tornano a comparire negli overlay: ora arrivano dal messaggio stesso della diretta.
+- Anche i Super Chat di YouTube mostrano la foto.
+
+### Connessione e account
+- Se Windows non ha un browser predefinito, l’accesso si apre in Edge.
+- Ricollegare Twitch o Kick ora rinnova la connessione; prima non faceva nulla.
+- Nelle Impostazioni c’è un nuovo pannello **Telemetria**: mostra lo stato e il tuo ID di installazione e permette di recuperare la credenziale con un codice di supporto.
+
+### Correzioni
+- Corretta una chiusura inaspettata quando si disconnette YouTube.
+- Corretto l’errore nel trascinare l’anteprima di un overlay.
+- Corretti errori nella lettura di alcuni messaggi di TikTok.
+- Se il servizio vocale non risponde, l’app aspetta meno e passa al messaggio successivo.
+- La ricerca degli aggiornamenti non fallisce più quando GitHub non risponde: usa l’ultimo elenco ottenuto.
+- La segnalazione di bug include i tuoi canali collegati, anche se non sei connesso.
+- La scheda dell’overlay follower indica quali piattaforme inviano l’avviso.
+
 ## [1.13.0] — 2026-12-15
 
 ### Winter Season

@@ -1,0 +1,27 @@
+# Notas del parche 1.13.1 (desde el release público 1.13.0)
+
+### Fotos de perfil
+- Las fotos de TikTok vuelven a aparecer en los overlays: ahora salen del propio mensaje del directo.
+- Los superchats de YouTube también muestran la foto.
+
+### Conexión y cuenta
+- Si Windows no tiene un navegador predeterminado, el inicio de sesión se abre en Edge.
+- Volver a vincular Twitch o Kick ahora renueva la conexión; antes no hacía nada.
+- En Ajustes hay un nuevo panel **Telemetría**: muestra el estado y tu ID de instalación, y permite recuperar la credencial con un código de soporte.
+
+### Arreglos
+- Se corrigió un cierre inesperado al desconectar YouTube.
+- Se corrigió el error al arrastrar la vista previa de un overlay.
+- Se corrigieron errores al leer algunos mensajes de TikTok.
+- Si el servicio de voz no responde, la app espera menos y sigue con el siguiente mensaje.
+- El buscador de actualizaciones ya no falla cuando GitHub no responde: usa la última lista que consiguió.
+- El reporte de bug incluye tus canales vinculados, aunque no estés conectado.
+- La tarjeta del overlay de seguidor aclara qué plataformas envían la alerta.
+
+## Interno (no va a las notas de la app)
+- Actualizador (solo beta y admin): actualización obligatoria al abrir, con ventana de progreso; limpia instaladores viejos; sus fallos llegan a la telemetría.
+- Telemetría: cola fiable con event_id y reintentos, verificación de credencial, salud de la cola, embudo de actualizaciones y de primera sesión.
+- CI: un solo release por tag; las notas usan el mensaje del tag.
+- tiktok-live-client 0.1.15: la foto sale del frame; se ignoran los sockets que no son del chat.
+- GlitchTip: los issues llevan los datos del evento; menos ruido en las reconexiones.
+- servicio-cuentas: PR #8 desplegado (volver a vincular renueva tokens y suscripciones).

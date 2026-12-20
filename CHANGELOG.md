@@ -4,6 +4,26 @@ Todas las novedades relevantes de este proyecto se documentan aquí.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.13.1] — 2026-12-20
+
+### Fotos de perfil
+- Las fotos de TikTok vuelven a aparecer en los overlays: ahora salen del propio mensaje del directo.
+- Los superchats de YouTube también muestran la foto.
+
+### Conexión y cuenta
+- Si Windows no tiene un navegador predeterminado, el inicio de sesión se abre en Edge.
+- Volver a vincular Twitch o Kick ahora renueva la conexión; antes no hacía nada.
+- En Ajustes hay un nuevo panel **Telemetría**: muestra el estado y tu ID de instalación, y permite recuperar la credencial con un código de soporte.
+
+### Arreglos
+- Se corrigió un cierre inesperado al desconectar YouTube.
+- Se corrigió el error al arrastrar la vista previa de un overlay.
+- Se corrigieron errores al leer algunos mensajes de TikTok.
+- Si el servicio de voz no responde, la app espera menos y sigue con el siguiente mensaje.
+- El buscador de actualizaciones ya no falla cuando GitHub no responde: usa la última lista que consiguió.
+- El reporte de bug incluye tus canales vinculados, aunque no estés conectado.
+- La tarjeta del overlay de seguidor aclara qué plataformas envían la alerta.
+
 ## [1.13.0] — 2026-12-15
 
 ### Winter Season
