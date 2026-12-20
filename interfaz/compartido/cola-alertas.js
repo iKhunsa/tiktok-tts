@@ -34,9 +34,13 @@ export function crearColaAlertas(mostrar, { maxPendientes = Infinity } = {}) {
  */
 export function colocarAlerta(tarjeta, { cfg, vistaPrevia, duracion, alTerminar }) {
   aplicarPosicionTexto(tarjeta, cfg);
-  if (vistaPrevia) document.querySelector('.alert-card')?.remove();
+  if (vistaPrevia) {
+    document.querySelector('.alert-card')?.remove();
+    document.body.append(tarjeta);
+    alTerminar();
+    return;
+  }
   document.body.append(tarjeta);
-  if (vistaPrevia) { alTerminar(); return; }
   reproducirSonidoAlerta(cfg);
   programarRetiro(tarjeta, duracion, alTerminar, cfg.animacionSalida);
 }

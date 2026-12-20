@@ -10,6 +10,7 @@ import { urlConVistaPrevia } from '../../../compartido/vista-previa.js';
 import { EVENTOS_ALERTA } from '../../../compartido/eventos-alerta.js';
 import { esCapaGif, urlCapaGif } from '../../../compartido/estilo/campos-gif.js';
 import { queryEpik } from './epik/estado.js';
+import { ordenarPorZ } from '../../../compartido/orden-z.js';
 import { ajustesOverlay, editandoEscena } from './overlays-catalogo/posicion-escena.js';
 
 // Varios overlays comparten pagina y se distinguen por un parametro fijo.
@@ -33,8 +34,7 @@ export function buildOverlayUrl(type, ajustes = appSettings.overlays[type]) {
 }
 
 /** Direcciones relativas de una escena, de abajo hacia arriba (a igual profundidad, por orden de llegada). */
-export const urlsDeEscena = (ids, ajustesDe) => ids
-  .toSorted((a, b) => (ajustesDe(a)?.capaZ ?? 0) - (ajustesDe(b)?.capaZ ?? 0))
+export const urlsDeEscena = (ids, ajustesDe) => ordenarPorZ(ids, (id) => ajustesDe(id)?.capaZ ?? 0)
   .map((id) => { const { pathname, search } = new URL(buildOverlayUrl(id, ajustesDe(id))); return pathname + search; });
 
 const RETARDO_VISTA_PREVIA_MS = 250;
