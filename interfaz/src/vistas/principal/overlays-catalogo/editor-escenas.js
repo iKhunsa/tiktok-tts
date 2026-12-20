@@ -6,7 +6,7 @@ import { ESQUEMAS } from '../../../../compartido/estilo/esquemas.js';
 import { updateOverlayUrl, urlsDeEscena } from '../configurador-overlays.js';
 import { renderizarTodosLosCamposOverlay } from '../campos-overlay/index.js';
 import { pintarLienzos } from '../lienzo-overlay.js';
-import { $, capas, estado, editor, escena, orden, tarjetaDe, crearBoton } from './editor-estado.js';
+import { $, capas, estado, editor, escena, tarjetaDe, crearBoton } from './editor-estado.js';
 import { hacerReordenable } from './reordenar-lista.js';
 import { abrirMenu, cerrarMenu, renombrar } from './editor-menu.js';
 import { agregar, soltar } from './editor-capas.js';
@@ -104,7 +104,7 @@ function eliminarEscena(i) {
 // se guardan en la escena y la pagina las lee de /api/ajustes-ui, asi el enlace no cambia cuando cambia el contenido.
 export function publicarUrlsEscena() {
   const e = escena();
-  if (e) e.urls = urlsDeEscena(orden().filter((id) => !capas.get(id).oculta), ajustesOverlay);
+  if (e) e.urls = urlsDeEscena([...capas.keys()].filter((id) => !capas.get(id).oculta), ajustesOverlay);
 }
 
 // Tutorial del atajo: el menu de la escena activa se abre solo, pegado a su fila, para senalar "Asignar atajo".

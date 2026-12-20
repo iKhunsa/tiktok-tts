@@ -2,15 +2,13 @@ import { saveSettings } from '../../../nucleo/estado/ajustes-app.js';
 import { updateOverlayUrl } from '../configurador-overlays.js';
 import { sincronizarCamposOverlay } from '../campos-overlay/sincronizar.js';
 import { fijarValorOverlay, valorOverlay } from './posicion-escena.js';
+import { ordenarPorZ } from '../../../../compartido/orden-z.js';
 
 /** Profundidad (eje Z) guardada de un overlay: mayor queda por encima. */
 export const zDe = (id) => valorOverlay(id, 'capaZ') ?? 0;
 
-/** Ids de abajo hacia arriba: por capaZ y, a igualdad, por orden de llegada. */
-export const ordenZ = (ids) => ids
-  .map((id, llegada) => [id, llegada])
-  .sort(([a, i], [b, j]) => zDe(a) - zDe(b) || i - j)
-  .map(([id]) => id);
+/** Ids de abajo hacia arriba segun su capaZ en la escena abierta. */
+export const ordenZ = (ids) => ordenarPorZ(ids, zDe);
 
 // Renumera 0..n-1 en el orden pedido y guarda solo lo que cambia.
 function guardarOrden(orden) {

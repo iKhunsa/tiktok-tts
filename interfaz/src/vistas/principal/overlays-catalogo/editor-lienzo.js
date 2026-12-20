@@ -132,7 +132,7 @@ export function iniciarLienzo() {
     const entrada = id && capas.get(id);
     if (!entrada?.arrastre) return;
     superficie.setPointerCapture(evento.pointerId);
-    arrastreActivo = { id, ...gestoImantado(entrada.arrastre, evento, cajaContenido(entrada.iframe), entornoDe(id)) };
+    arrastreActivo = { id, gesto: gestoImantado(entrada.arrastre, evento, cajaContenido(entrada.iframe), entornoDe(id)) };
   });
   superficie.addEventListener('pointermove', (evento) => {
     if (panorama) {
@@ -140,7 +140,9 @@ export function iniciarLienzo() {
       $('ovlEditorEscenario').scrollTop = panorama.arriba - (evento.clientY - panorama.y);
       return;
     }
-    arrastreActivo?.mover(evento); if (arrastreActivo) resaltarEnFotograma();
+    if (!arrastreActivo) return;
+    arrastreActivo.gesto.mover(evento);
+    resaltarEnFotograma();
   });
   superficie.addEventListener('contextmenu', (evento) => {
     const id = capaBajo(evento);
@@ -154,7 +156,7 @@ export function iniciarLienzo() {
       resaltar();
       return;
     }
-    if (arrastreActivo?.soltar()) darPorAplicada(arrastreActivo.id);
+    if (arrastreActivo?.gesto.soltar()) darPorAplicada(arrastreActivo.id);
     arrastreActivo = null;
     setTimeout(resaltar, 500);
   };
