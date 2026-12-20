@@ -18,6 +18,20 @@
 - Le rapport de bug inclut vos chaînes liées, même sans être connecté.
 - La carte de l’overlay d’abonné précise quelles plateformes envoient l’alerte.
 
+### Voix
+- Le volume de la voix monte jusqu’à 200 % : le bouton **Augmenter le volume** ouvre la plage de 101 à 200 % (au-delà de 100 %, le son peut saturer).
+
+### Éditeur de canevas et overlays
+- Les calques se déplacent avec les flèches du clavier (de 10 en 10 avec Maj) et s’alignent grâce à des guides pendant le glissement.
+- Nouvelle catégorie **Objectifs**, avec l’objectif d’abonnés (TikTok uniquement).
+- **Tester** affiche désormais les alertes sur le canevas, et pas seulement le son.
+- Les designs .epik se sélectionnent selon la taille de ce qu’ils dessinent.
+- Les raccourcis clavier pour changer de scène répondent de façon plus fiable.
+- Fermer l’application ne vide plus l’overlay ouvert dans OBS et ne le laisse plus sur une page d’erreur.
+- Masquer, retirer ou réordonner un calque ne recharge plus les autres dans OBS.
+- L’export d’une scène inclut ses GIF et ses sons, et une scène importée a aussitôt son lien OBS.
+- Corrections sur annuler, réinitialiser, supprimer et déplacer des calques, et à la fermeture de l’éditeur.
+
 ## [1.13.0] — 2026-12-15
 
 ### Winter Season

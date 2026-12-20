@@ -18,6 +18,20 @@
 - Der Fehlerbericht enthält deine verknüpften Kanäle, auch wenn du nicht verbunden bist.
 - Die Karte des Follower-Overlays zeigt, welche Plattformen den Alarm senden.
 
+### Stimme
+- Die Sprachlautstärke reicht jetzt bis 200 %: Die Schaltfläche **Lautstärke erhöhen** öffnet den Bereich von 101 bis 200 % (über 100 % kann es verzerren).
+
+### Canvas-Editor und Overlays
+- Ebenen lassen sich mit den Pfeiltasten bewegen (mit Umschalt in 10er-Schritten) und rasten beim Ziehen an Hilfslinien ein.
+- Neue Kategorie **Ziele** mit dem Follower-Ziel (nur TikTok).
+- **Testen** zeigt die Alerts jetzt auf der Leinwand, nicht nur den Ton.
+- .epik-Designs werden nach der Größe dessen ausgewählt, was sie zeichnen.
+- Die Tastenkürzel zum Szenenwechsel reagieren zuverlässiger.
+- Beim Schließen der App wird das in OBS geöffnete Overlay nicht mehr geleert und landet nicht auf einer Fehlerseite.
+- Das Ausblenden, Entfernen oder Umsortieren einer Ebene lädt die anderen in OBS nicht mehr neu.
+- Beim Export einer Szene sind ihre GIFs und Töne enthalten, und eine importierte Szene hat sofort ihren OBS-Link.
+- Korrekturen bei Rückgängig, Zurücksetzen, Löschen und Verschieben von Ebenen sowie beim Schließen des Editors.
+
 ## [1.13.0] — 2026-12-15
 
 ### Winter Season

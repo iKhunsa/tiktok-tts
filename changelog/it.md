@@ -18,6 +18,20 @@
 - La segnalazione di bug include i tuoi canali collegati, anche se non sei connesso.
 - La scheda dell’overlay follower indica quali piattaforme inviano l’avviso.
 
+### Voce
+- Il volume della voce ora arriva al 200%: il pulsante **Aumenta volume** apre l’intervallo da 101 a 200% (oltre il 100% può distorcere).
+
+### Editor canvas e overlay
+- I livelli si spostano con le frecce della tastiera (di 10 in 10 con Shift) e si allineano con le guide durante il trascinamento.
+- Nuova categoria **Obiettivi**, con l’obiettivo follower (solo TikTok).
+- **Prova** ora mostra gli avvisi sul canvas, non solo il suono.
+- I design .epik si selezionano in base alle dimensioni di ciò che disegnano.
+- Le scorciatoie da tastiera per cambiare scena rispondono in modo più affidabile.
+- Chiudendo l’app, l’overlay aperto in OBS non si svuota più né resta su una pagina di errore.
+- Nascondere, rimuovere o riordinare un livello non ricarica più gli altri in OBS.
+- Esportando una scena si includono GIF e suoni, e una scena importata ha subito il link per OBS.
+- Correzioni ad annulla, ripristina, elimina e sposta livelli, e alla chiusura dell’editor.
+
 ## [1.13.0] — 2026-12-15
 
 ### Winter Season

@@ -24,6 +24,20 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y e
 - El reporte de bug incluye tus canales vinculados, aunque no estés conectado.
 - La tarjeta del overlay de seguidor aclara qué plataformas envían la alerta.
 
+### Voz
+- El volumen de la voz llega hasta 200 %: el botón **Aumentar volumen** abre el tramo de 101 a 200 % (por encima de 100 % puede distorsionarse).
+
+### Editor de canvas y overlays
+- Las capas se mueven con las flechas del teclado (con Shift, de 10 en 10) y se alinean con guías al arrastrarlas.
+- Nueva categoría **Metas**, con la meta de seguidores (solo TikTok).
+- **Probar** ahora muestra las alertas en el lienzo, no solo el sonido.
+- Los diseños .epik se seleccionan por el tamaño de lo que dibujan.
+- Los atajos de teclado para cambiar de escena responden de forma más fiable.
+- Al cerrar la app, el overlay abierto en OBS ya no se vacía ni queda en una página de error.
+- Ocultar, quitar o reordenar una capa ya no recarga las demás en OBS.
+- Exportar una escena incluye sus GIF y sonidos, y una escena importada ya tiene enlace para OBS.
+- Correcciones al deshacer, restablecer, borrar y mover capas, y al cerrar el editor.
+
 ## [1.13.0] — 2026-12-15
 
 ### Winter Season

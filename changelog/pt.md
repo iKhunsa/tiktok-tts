@@ -18,6 +18,20 @@
 - O relatório de bug inclui seus canais vinculados, mesmo sem estar conectado.
 - O cartão do overlay de seguidor informa quais plataformas enviam o alerta.
 
+### Voz
+- O volume da voz agora chega a 200%: o botão **Aumentar volume** abre a faixa de 101 a 200% (acima de 100% pode distorcer).
+
+### Editor de canvas e overlays
+- As camadas se movem com as setas do teclado (de 10 em 10 com Shift) e se alinham com guias ao arrastar.
+- Nova categoria **Metas**, com a meta de seguidores (somente TikTok).
+- **Testar** agora mostra os alertas no canvas, não só o som.
+- Os designs .epik são selecionados pelo tamanho do que desenham.
+- Os atalhos de teclado para trocar de cena respondem com mais confiabilidade.
+- Ao fechar o app, o overlay aberto no OBS não fica mais vazio nem em uma página de erro.
+- Ocultar, remover ou reordenar uma camada não recarrega mais as outras no OBS.
+- Exportar uma cena inclui seus GIFs e sons, e uma cena importada já tem link para o OBS.
+- Correções ao desfazer, redefinir, excluir e mover camadas, e ao fechar o editor.
+
 ## [1.13.0] — 2026-12-15
 
 ### Winter Season

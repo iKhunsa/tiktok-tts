@@ -18,6 +18,20 @@
 - The bug report includes your linked channels, even if you are not connected.
 - The follower overlay card now says which platforms send the alert.
 
+### Voice
+- Voice volume now goes up to 200%: the **Boost volume** button opens the 101 to 200% range (above 100% it may distort).
+
+### Canvas editor and overlays
+- Layers move with the arrow keys (10 at a time with Shift) and snap to alignment guides while dragging.
+- New **Goals** category, with the follower goal (TikTok only).
+- **Test** now shows alerts on the canvas, not just the sound.
+- .epik designs are selected by the size of what they actually draw.
+- Keyboard shortcuts for switching scenes respond more reliably.
+- Closing the app no longer blanks the overlay open in OBS or leaves it on an error page.
+- Hiding, removing or reordering a layer no longer reloads the others in OBS.
+- Exporting a scene includes its GIFs and sounds, and an imported scene gets its OBS link right away.
+- Fixes for undo, reset, delete and moving layers, and for closing the editor.
+
 ## [1.13.0] — 2026-12-15
 
 ### Winter Season
